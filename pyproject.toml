@@ -1,0 +1,22 @@
+[project]
+name = "kalshi-liquidity"
+version = "0.1.0"
+description = "Empirical research and predictive modeling of passive liquidity provision on Kalshi"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "polars>=1.10",
+    "pyarrow>=18.0",
+    "scikit-learn>=1.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

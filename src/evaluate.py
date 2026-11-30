@@ -1,0 +1,310 @@
+"""Phase D/E frozen evaluation on untouched Test split (2026-11-15 to 2026-11-22)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import pickle
+
+import matplotlib.pyplot as plt
+import numpy as np
+import polars as pl
+
+from batch import _iter_dates
+from features import FEATURE_COLUMNS
+from research import cluster_bootstrap_mean
+from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split
+
+
+def _predict_all(df: pl.DataFrame, bundle: dict) -> dict[str, np.ndarray]:
+    top_series = set(bundle["top_series"])
+    feature_cols = tuple(bundle["feature_columns"])
+    x_num, s_col, _y = _df_to_arrays(df, top_series, feature_cols)
+    global_mean = bundle["global_mean"]
+    series_means = bundle["series_means"]
+
+    idx_spread = feature_cols.index("spread_cents")
+    idx_imb = feature_cols.index("maker_side_imbalance")
+
+    pred_global = np.full(df.height, global_mean, dtype=float)
+    pred_series = np.array([series_means.get(s, global_mean) for s in df["series_ticker"].to_list()], dtype=float)
+    pred_simple = bundle["simple_pipe"].predict(x_num[:, [idx_spread, idx_imb]])
+    pred_ridge = bundle["ridge_pipe"].predict(np.column_stack([x_num, s_col]))
+    s_ord = bundle["ord_enc"].transform(s_col.reshape(-1, 1))
+    pred_gbdt = bundle["gbdt"].predict(np.column_stack([x_num, s_ord]))
+    return {
+        "global_mean": pred_global,
+        "series_mean": pred_series,
+        "simple_spread_imb_ridge": pred_simple,
+        "full_ridge": pred_ridge,
+        "hist_gbdt": pred_gbdt,
+    }
+
+
+def compute_deciles(df: pl.DataFrame, y_pred: np.ndarray, n_bins: int = 10) -> list[dict]:
+    y_true = df["as_30s_cents"].to_numpy()
+    rs_true = df["rs_30s_cents"].to_numpy()
+    clusters = (df["date_utc"] + "|" + df["market_ticker"]).to_numpy()
+    # Rank-based deciles with deterministic tie-breaking
+    order = np.argsort(y_pred, kind="mergesort")
+    bins = np.array_split(order, n_bins)
+    out = []
+    for b_idx, idx in enumerate(bins, start=1):
+        as_boot = cluster_bootstrap_mean(y_true[idx], clusters[idx], n_boot=500)
+        rs_boot = cluster_bootstrap_mean(rs_true[idx], clusters[idx], n_boot=500)
+        out.append(
+            {
+                "decile": b_idx,
+                "n": int(len(idx)),
+                "pred_as_mean": float(np.mean(y_pred[idx])),
+                "actual_as": as_boot,
+                "actual_rs": rs_boot,
+            }
+        )
+    return out
+
+
+def plot_decile_calibration(deciles: list[dict], model_name: str, date_label: str, out_path: Path) -> None:
+    d_nums = [d["decile"] for d in deciles]
+    pred_m = [d["pred_as_mean"] for d in deciles]
+    act_as = [d["actual_as"]["mean"] for d in deciles]
+    as_err = [
+        [d["actual_as"]["mean"] - d["actual_as"]["ci_low"] for d in deciles],
+        [d["actual_as"]["ci_high"] - d["actual_as"]["mean"] for d in deciles],
+    ]
+    act_rs = [d["actual_rs"]["mean"] for d in deciles]
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), dpi=150)
+    ax = axes[0]
+    ax.axhline(0, color="#666666", linestyle="--", linewidth=0.9)
+    ax.plot(d_nums, pred_m, marker="s", linewidth=2, color="#2b6cb0", label="Predicted 30s AS")
+    ax.errorbar(d_nums, act_as, yerr=as_err, fmt="o-", linewidth=2, capsize=3, color="#c53030", label="Realized 30s AS (95% cluster CI)")
+    ax.set_xticks(d_nums)
+    ax.set_xlabel("Predicted Risk Decile (1 = lowest expected AS, 10 = highest)")
+    ax.set_ylabel("30s Adverse Selection (cents/contract)")
+    ax.set_title("Out-of-Sample Calibration by Risk Decile")
+    ax.legend(fontsize=8.5)
+    ax.grid(alpha=0.25)
+
+    ax2 = axes[1]
+    ax2.axhline(0, color="#666666", linestyle="--", linewidth=0.9)
+    colors = ["#2f855a" if v >= 0 else "#c53030" for v in act_rs]
+    ax2.bar(d_nums, act_rs, color=colors, alpha=0.88)
+    ax2.set_xticks(d_nums)
+    ax2.set_xlabel("Predicted Risk Decile")
+    ax2.set_ylabel("Realized 30s Spread RS (cents/contract)")
+    ax2.set_title("Realized Spread Across Predicted AS Deciles")
+    ax2.grid(axis="y", alpha=0.25)
+
+    fig.suptitle(
+        f"Phase D Out-of-Sample Risk Ranking — {model_name} ({date_label} Untouched Test)\n"
+        f"Total test fills: {sum(d['n'] for d in deciles):,}; error bars clustered by (UTC date, market)",
+        fontsize=10.5,
+    )
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path)
+    plt.close(fig)
+
+
+def plot_retention_curve(
+    test_df: pl.DataFrame,
+    pred_edge: np.ndarray,
+    frozen_thr: float,
+    date_label: str,
+    out_path: Path,
+) -> dict:
+    """Phase E retention-vs-edge curve comparing ML filter, spread filter, imbalance filter, and random."""
+    spread = test_df["spread_cents"].to_numpy()
+    imb = test_df["maker_side_imbalance"].to_numpy()
+    ret_pcts = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+    def sweep_by_score(score: np.ndarray) -> list[dict]:
+        pts = []
+        for p in ret_pcts:
+            if p == 100:
+                mask = np.ones(len(score), dtype=bool)
+            else:
+                q = np.percentile(score, 100 - p)
+                mask = score >= q
+            m = filter_metrics(test_df, mask)
+            m["target_pct"] = p
+            pts.append(m)
+        return pts
+
+    ml_pts = sweep_by_score(pred_edge)
+    spread_pts = sweep_by_score(spread)
+    imb_pts = sweep_by_score(imb)
+
+    # Random retention benchmark (seed 42)
+    rng = np.random.default_rng(42)
+    rand_score = rng.random(test_df.height)
+    rand_pts = sweep_by_score(rand_score)
+
+    frozen_res = filter_metrics(test_df, pred_edge >= frozen_thr)
+    baseline_all = filter_metrics(test_df, np.ones(test_df.height, dtype=bool))
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), dpi=150)
+    ax = axes[0]
+    ax.axhline(0, color="#666666", linestyle="--", linewidth=0.9)
+    for pts, label, style in (
+        (ml_pts, "ML Filter (0.5*spread - pred AS)", "o-"),
+        (imb_pts, "Maker-Side Imbalance Filter", "s--"),
+        (spread_pts, "Simple Wide-Spread Filter", "^--"),
+        (rand_pts, "Random Retention Benchmark", ":"),
+    ):
+        ax.plot([x["retention_trades"] * 100 for x in pts], [x["rs_tw"] for x in pts], style, linewidth=2, label=label)
+    ax.scatter(
+        [frozen_res["retention_trades"] * 100],
+        [frozen_res["rs_tw"]],
+        s=110,
+        color="#1a202c",
+        zorder=6,
+        label=f"Frozen Thr ({frozen_thr:+.2f}c): {frozen_res['retention_trades']*100:.1f}% kept",
+    )
+    ax.set_xlabel("Retained Observed Fills (%)")
+    ax.set_ylabel("Mean Realized Spread RS (cents/contract, pre-fee)")
+    ax.set_title("Per-Fill Mark-to-Mid Edge vs. Fill Retention")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.25)
+
+    ax2 = axes[1]
+    ax2.axhline(0, color="#666666", linestyle="--", linewidth=0.9)
+    for pts, label, style in (
+        (ml_pts, "ML Filter", "o-"),
+        (imb_pts, "Imbalance Filter", "s--"),
+        (spread_pts, "Spread Filter", "^--"),
+        (rand_pts, "Random Benchmark", ":"),
+    ):
+        ax2.plot(
+            [x["retention_trades"] * 100 for x in pts],
+            [x["total_rs_contract_cents"] / 100.0 for x in pts],
+            style,
+            linewidth=2,
+            label=label,
+        )
+    ax2.set_xlabel("Retained Observed Fills (%)")
+    ax2.set_ylabel("Cumulative Marked Edge ($ proxy, pre-fee)")
+    ax2.set_title("Total Marked Edge ($) vs. Opportunity Retention")
+    ax2.legend(fontsize=8)
+    ax2.grid(alpha=0.25)
+
+    fig.suptitle(
+        f"Phase E Historical Fill-Filtering Experiment ({date_label} Untouched Test)\n"
+        f"LIMITATION: Historical fill-filter proxy only (no queue position, fill probability, or executable P&L claimed)",
+        fontsize=10,
+    )
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path)
+    plt.close(fig)
+
+    return {
+        "policy_a_all": baseline_all,
+        "policy_b_frozen": frozen_res,
+        "ml_curve": ml_pts,
+        "imbalance_curve": imb_pts,
+        "spread_curve": spread_pts,
+        "random_curve": rand_pts,
+    }
+
+
+def evaluate_test(
+    processed_dir: Path,
+    results_dir: Path,
+    test_start: str = "2026-11-15",
+    test_end: str = "2026-11-22",
+    overwrite_features: bool = False,
+) -> dict:
+    models_dir = results_dir / "models"
+    frozen_cfg = json.loads((models_dir / "frozen_config.json").read_text(encoding="utf-8"))
+    with (models_dir / "model_bundle.pkl").open("rb") as f:
+        bundle = pickle.load(f)
+
+    test_dates = _iter_dates(test_start, test_end)
+    test_df = load_or_build_split("test", test_dates, processed_dir, overwrite=overwrite_features)
+    test_lag_df = load_or_build_split("test", test_dates, processed_dir, decision_lag_ms=100, overwrite=overwrite_features)
+
+    preds = _predict_all(test_df, bundle)
+    y_test = test_df["as_30s_cents"].to_numpy()
+    base_pred = preds["series_mean"]
+
+    test_metrics = {name: eval_regression(y_test, p, base_pred) for name, p in preds.items()}
+    best_name = frozen_cfg["best_model_name"]
+    frozen_thr = float(frozen_cfg["frozen_edge_threshold_cents"])
+    best_pred = preds[best_name]
+
+    # Latency sensitivity check (features lagged by 100 ms)
+    preds_lag = _predict_all(test_lag_df, bundle)
+    lag_metric = eval_regression(test_lag_df["as_30s_cents"].to_numpy(), preds_lag[best_name], preds_lag["series_mean"])
+
+    # Per-series performance for top test series
+    series_perf = []
+    for s_row in test_df.group_by("series_ticker").len().sort("len", descending=True).head(10).iter_rows(named=True):
+        s_name = s_row["series_ticker"]
+        mask = (test_df["series_ticker"] == s_name).to_numpy()
+        series_perf.append(
+            {
+                "series_ticker": s_name,
+                "metrics": eval_regression(y_test[mask], best_pred[mask], base_pred[mask]),
+            }
+        )
+
+    date_label = f"{test_start} to {test_end}"
+    deciles = compute_deciles(test_df, best_pred, n_bins=10)
+    plot_decile_calibration(deciles, best_name, date_label, results_dir / "phase_d_decile_calibration.png")
+
+    pred_edge = 0.5 * test_df["spread_cents"].to_numpy() - best_pred
+    econ = plot_retention_curve(test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png")
+
+    # Labeled fee sensitivity scenarios on Policy A vs Policy B
+    fee_scenarios = []
+    for fee_c in (0.0, 0.25, 0.50):
+        pa = econ["policy_a_all"]
+        pb = econ["policy_b_frozen"]
+        fee_scenarios.append(
+            {
+                "assumed_maker_fee_cents": fee_c,
+                "policy_a_net_rs_tw": pa["rs_tw"] - fee_c,
+                "policy_b_net_rs_tw": pb["rs_tw"] - fee_c,
+                "policy_a_net_total_dollars": (pa["total_rs_contract_cents"] - fee_c * pa["total_contracts"]) / 100.0,
+                "policy_b_net_total_dollars": (pb["total_rs_contract_cents"] - fee_c * pb["total_contracts"]) / 100.0,
+            }
+        )
+
+    report = {
+        "test_range": [test_start, test_end],
+        "test_rows": test_df.height,
+        "frozen_model": best_name,
+        "frozen_edge_threshold_cents": frozen_thr,
+        "test_metrics": test_metrics,
+        "test_metrics_100ms_lag": lag_metric,
+        "top_series_performance": series_perf,
+        "deciles": deciles,
+        "economic_evaluation": econ,
+        "fee_scenarios": fee_scenarios,
+    }
+    (results_dir / "phase_d_e_test_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Evaluate frozen Phase D/E model on untouched Test split.")
+    parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
+    parser.add_argument("--results-dir", type=Path, default=Path("results"))
+    parser.add_argument("--overwrite-features", action="store_true")
+    args = parser.parse_args()
+
+    rep = evaluate_test(args.processed_dir, args.results_dir, overwrite_features=args.overwrite_features)
+    print(f"Test rows: {rep['test_rows']:,} | Frozen model: {rep['frozen_model']} | Thr: {rep['frozen_edge_threshold_cents']}c")
+    for name, m in rep["test_metrics"].items():
+        print(f"  {name:26s} RMSE={m['rmse']:.4f} MAE={m['mae']:.4f} R2_vs_series={m['r2_vs_series_baseline']:+.4f} r={m['pearson_r']:+.4f}")
+    pa = rep["economic_evaluation"]["policy_a_all"]
+    pb = rep["economic_evaluation"]["policy_b_frozen"]
+    print(f"Policy A (all fills): n={pa['n_trades']:,} RS_tw={pa['rs_tw']:+.3f}c Total$={pa['total_rs_contract_cents']/100:.2f}")
+    print(f"Policy B (frozen):    n={pb['n_trades']:,} ({pb['retention_trades']*100:.1f}%) RS_tw={pb['rs_tw']:+.3f}c Total$={pb['total_rs_contract_cents']/100:.2f}")
+
+
+if __name__ == "__main__":
+    main()

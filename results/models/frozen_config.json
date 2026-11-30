@@ -1,0 +1,159 @@
+{
+  "train_range": [
+    "2026-10-13",
+    "2026-11-06"
+  ],
+  "val_range": [
+    "2026-11-07",
+    "2026-11-14"
+  ],
+  "train_rows": 723479,
+  "val_rows": 285993,
+  "feature_columns": [
+    "spread_cents",
+    "mid_dist_from_50",
+    "log_maker_depth",
+    "log_opp_depth",
+    "maker_side_imbalance",
+    "microprice_pressure",
+    "log_pretrade_age_ms",
+    "dir_ret_5s",
+    "abs_ret_5s",
+    "dir_ret_30s",
+    "abs_ret_30s",
+    "vol_60s",
+    "bbo_updates_60s",
+    "log_prior_30s_trades",
+    "log_prior_30s_volume",
+    "prior_30s_aligned_signed_count",
+    "is_15m_series"
+  ],
+  "best_model_name": "hist_gbdt",
+  "frozen_edge_threshold_cents": 0.5,
+  "val_metrics": {
+    "global_mean": {
+      "n": 285993,
+      "mae": 8.674030918984618,
+      "rmse": 14.970913783758224,
+      "r2_vs_mean": -0.00015123120054738592,
+      "r2_vs_series_baseline": -0.0006293909024408517,
+      "pearson_r": 0.0,
+      "mean_pred": 0.6566226248446745,
+      "mean_actual": 0.8407151573639914
+    },
+    "series_mean": {
+      "n": 285993,
+      "mae": 8.666241500311495,
+      "rmse": 14.966204728050927,
+      "r2_vs_mean": 0.0004778589418228396,
+      "r2_vs_series_baseline": 0.0,
+      "pearson_r": 0.03206977065487808,
+      "mean_pred": 0.5024830984862347,
+      "mean_actual": 0.8407151573639914
+    },
+    "simple_spread_imb_ridge": {
+      "n": 285993,
+      "mae": 8.67706603990587,
+      "rmse": 14.982113588756205,
+      "r2_vs_mean": -0.0016482258215164691,
+      "r2_vs_series_baseline": -0.0021271012176762305,
+      "pearson_r": 0.017209866326777012,
+      "mean_pred": 0.6484212879664987,
+      "mean_actual": 0.8407151573639914
+    },
+    "full_ridge": {
+      "n": 285993,
+      "mae": 8.539491629283537,
+      "rmse": 14.907496708511527,
+      "r2_vs_mean": 0.008304141466799253,
+      "r2_vs_series_baseline": 0.007830024172041705,
+      "pearson_r": 0.09281747481930208,
+      "mean_pred": 0.5831550008564277,
+      "mean_actual": 0.8407151573639914
+    },
+    "hist_gbdt": {
+      "n": 285993,
+      "mae": 8.510060879782854,
+      "rmse": 14.859052109024438,
+      "r2_vs_mean": 0.01473905787747054,
+      "r2_vs_series_baseline": 0.01426801703517,
+      "pearson_r": 0.12245540324300996,
+      "mean_pred": 0.6623078036796683,
+      "mean_actual": 0.8407151573639914
+    }
+  },
+  "val_filter_sweep": [
+    {
+      "n_trades": 212252,
+      "retention_trades": 0.742158024846762,
+      "retention_contracts": 0.861482083027251,
+      "total_contracts": 14472646.459999999,
+      "es_tw": 0.8219757411002017,
+      "as_tw": 0.4300150293047887,
+      "rs_tw": 0.39196071179541303,
+      "rs_cw": -0.03890746303078,
+      "total_rs_contract_cents": -563093.9570999991,
+      "threshold_cents": -0.5
+    },
+    {
+      "n_trades": 185616,
+      "retention_trades": 0.6490228781823332,
+      "retention_contracts": 0.7725919200949677,
+      "total_contracts": 12979317.78,
+      "es_tw": 0.8455566599862081,
+      "as_tw": 0.34074325489181967,
+      "rs_tw": 0.5048134050943884,
+      "rs_cw": -0.029399241167204018,
+      "total_rs_contract_cents": -381582.0935999991,
+      "threshold_cents": -0.25
+    },
+    {
+      "n_trades": 148888,
+      "retention_trades": 0.5206001545492372,
+      "retention_contracts": 0.5994110566284011,
+      "total_contracts": 10069930.04,
+      "es_tw": 0.9118817164580086,
+      "as_tw": 0.2586356858846918,
+      "rs_tw": 0.6532460305733169,
+      "rs_cw": 0.1101571531275505,
+      "total_rs_contract_cents": 1109274.8254000007,
+      "threshold_cents": 0.0
+    },
+    {
+      "n_trades": 131655,
+      "retention_trades": 0.4603434349791778,
+      "retention_contracts": 0.513803883123232,
+      "total_contracts": 8631754.62,
+      "es_tw": 0.9559636550074057,
+      "as_tw": 0.21397402301469756,
+      "rs_tw": 0.7419896319927082,
+      "rs_cw": 0.1438774175788607,
+      "total_rs_contract_cents": 1241914.5639,
+      "threshold_cents": 0.1
+    },
+    {
+      "n_trades": 105823,
+      "retention_trades": 0.3700195459329424,
+      "retention_contracts": 0.3928441624010575,
+      "total_contracts": 6599666.77,
+      "es_tw": 1.0427619232114003,
+      "as_tw": 0.10114578116288522,
+      "rs_tw": 0.941616142048515,
+      "rs_cw": 0.3800529412790337,
+      "total_rs_contract_cents": 2508222.7674,
+      "threshold_cents": 0.25
+    },
+    {
+      "n_trades": 60005,
+      "retention_trades": 0.20981282758668918,
+      "retention_contracts": 0.2218697463629434,
+      "total_contracts": 3727346.7,
+      "es_tw": 1.3274209649195898,
+      "as_tw": -0.3298725106241146,
+      "rs_tw": 1.6572934755437045,
+      "rs_cw": 0.8087056050890036,
+      "total_rs_contract_cents": 3014326.1684000003,
+      "threshold_cents": 0.5
+    }
+  ]
+}
