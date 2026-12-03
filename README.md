@@ -91,6 +91,12 @@ uv run python src/pin.py --label full --end 2026-11-22
 
 Outputs: `results/pin_{label}.json` (fit summary, outcome test, cost link, limitations), `_series.csv`, `_markets.csv` and `_vs_markout.png`. Known limitation: EKOP treats unusually active markets as news, which inflates PIN where activity varies a lot between markets.
 
+## Backtesting and Quoting Simulation (Role 4)
+
+`src/backtest.py` replays the full order book (`src/l2_events.py`) through an event-level fill simulator (`src/simulator.py`) and compares naive, Avellaneda-Stoikov and model-guided quoting (`src/strategies.py`), with a logistic fill-probability model (`src/fill_model.py`). All fill math goes through `src/accounting.py`. Every parameter is fit on Oct 13 to Nov 6 and frozen in `results/backtest/frozen_backtest.json` before validation (Nov 7 to 14) and test (Nov 15 to 22) are run.
+
+Test result: no strategy is profitable once queue position is simulated. Net edge per contract is −0.24¢ naive, −0.54¢ Avellaneda-Stoikov, and −0.08¢ model-guided, against +0.21¢ for real fills in the same week. The sign flips under an optimistic queue model. Results, no-lookahead checks, limitations and the reproduce commands are in [`results/backtest/README.md`](results/backtest/README.md).
+
 ## Rebuilding after the receipt-time fix
 
 Schema `v3_receipt_time` changes the timing basis of all derived data. The 41-day study window (October 13 through November 22), full October 3 pilot day, pilot chart, empirical charts, frozen models, and test-period evaluation have now been regenerated from checksum-verified raw releases. Do not combine older event-time partitions or models with these outputs. Batch processing automatically rebuilds obsolete daily partitions when raw files are available; research/training reject obsolete markout schemas, feature caches use a new versioned directory, and evaluation rejects an old model configuration.
