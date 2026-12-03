@@ -1,0 +1,73 @@
+{
+  "date_range": [
+    "2026-10-13",
+    "2026-11-22"
+  ],
+  "period_definition": "one market's whole trading life",
+  "buy_sell": "taker bought YES = buy, taker sold YES = sell (exchange-reported taker side)",
+  "eligibility": ">= 15 markets and >= 200 trades per series",
+  "n_series_fitted": 60,
+  "n_markets": 2495,
+  "pooled_trade_weighted_pin": 0.34938697236227756,
+  "outcome_test": {
+    "n_markets": 2228,
+    "n_dates": 41,
+    "share_yes": 0.3375224416517056,
+    "models": {
+      "open_price": {
+        "brier": 0.13286212251051088,
+        "logloss": 0.40506210182173874,
+        "auc": 0.8779167927982472,
+        "coef": [
+          1.0433960744285262
+        ]
+      },
+      "open_price+news": {
+        "brier": 0.1323107347580331,
+        "logloss": 0.4030946127235026,
+        "auc": 0.8793375749581963,
+        "coef": [
+          1.0497734960638228,
+          0.31584336745736236
+        ]
+      },
+      "last_price": {
+        "brier": 0.07681759665876203,
+        "logloss": 0.24195603258551632,
+        "auc": 0.9574026624574756,
+        "coef": [
+          1.2765972342248209
+        ]
+      },
+      "last_price+news": {
+        "brier": 0.0769297707517313,
+        "logloss": 0.24226333557821428,
+        "auc": 0.9572959010840107,
+        "coef": [
+          1.2783965307503675,
+          -0.03252637105323937
+        ]
+      }
+    },
+    "confident_news_markets": 741,
+    "confident_news_hit_rate": 0.4993252361673414,
+    "open_price_hit_rate_same_markets": 0.6950067476383266,
+    "news_coef_open_spec_ci95": [
+      0.1558629587346101,
+      0.5009026809149988
+    ]
+  },
+  "cost_link": {
+    "available": true,
+    "n_series": 37,
+    "spearman_pin_vs_as": -0.39355144618302507,
+    "p_value_pin_vs_as": 0.015958467086930512,
+    "spearman_pin_vs_net_rs": 0.25651967757230915,
+    "p_value_pin_vs_net_rs": 0.12538276591219938
+  },
+  "limitations": [
+    "EKOP assumes constant uninformed arrival rates within a series; markets with very different activity levels can be read as news.",
+    "Order flow over a market's whole life overlaps with information revealed in late prices, so the last-price spec is the stricter test.",
+    "Few series in the cost link, so the rank correlation has low power."
+  ]
+}

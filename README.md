@@ -78,6 +78,19 @@ uv run python src/cost_tables.py --label full --end 2026-11-22    # all 41 days 
 
 Outputs: `results/cost_tables_{train,full}.csv` (all series), `.json` (method notes plus non-low-sample rows) and `_net_edge_30s.png`. `src/evaluate.py` now also reports `accounting_fee_scenarios` (Policy A vs B net of official and stress maker fees) in `results/phase_d_e_test_report.json`.
 
+## Informed-Trader Share (PIN) Validated Against Settlement
+
+`src/pin.py` estimates the Easley-Kiefer-O'Hara-Paperman probability of informed trading per series by maximum likelihood (log-sum-exp likelihood, multi-start L-BFGS-B). One period is one market's whole trading life; buys and sells are the exchange-reported taker side. Series need at least 15 markets and 200 trades.
+
+Validation: (1) grouped-by-date cross-validated logistic regressions of YES settlement on the opening price, with and without the model's per-market news score P(good) - P(bad), plus a stricter version using the last pre-close price; (2) Spearman correlation across series between PIN and the 30-second AS from the cost tables.
+
+```sh
+uv run python src/pin.py --label train                    # needs results/cost_tables_train.csv
+uv run python src/pin.py --label full --end 2026-11-22
+```
+
+Outputs: `results/pin_{label}.json` (fit summary, outcome test, cost link, limitations), `_series.csv`, `_markets.csv` and `_vs_markout.png`. Known limitation: EKOP treats unusually active markets as news, which inflates PIN where activity varies a lot between markets.
+
 ## Rebuilding after the receipt-time fix
 
 Schema `v3_receipt_time` changes the timing basis of all derived data. The 41-day study window (October 13 through November 22), full October 3 pilot day, pilot chart, empirical charts, frozen models, and test-period evaluation have now been regenerated from checksum-verified raw releases. Do not combine older event-time partitions or models with these outputs. Batch processing automatically rebuilds obsolete daily partitions when raw files are available; research/training reject obsolete markout schemas, feature caches use a new versioned directory, and evaluation rejects an old model configuration.
