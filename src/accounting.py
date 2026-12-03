@@ -20,8 +20,11 @@ to 0 unless the series appears in the Non-Standard Fees table. Decisions taken
 for this project (Sophia, Dec 3 2026):
 - Headline maker fee follows the official per-series multipliers; a "stress"
   column charges the 0.0175 coefficient to every series (multiplier 1).
-- Fees are rounded up to the cent on the whole trade print, then divided by
-  contract count to get a per-contract fee.
+- Fees are rounded up to the centicent ($0.0001 = 0.01 cents) on the whole trade
+  print, then divided by contract count to get a per-contract fee. The schedule rounds
+  "fee + positionCost ... to a centicent", and Kalshi's per-order rounding accumulator
+  rebates sub-cent overcharges across fills (docs.kalshi.com fee_rounding). Cent
+  rounding per print would grossly overcharge the ~15% of prints under 1 contract.
 - Liquidity Incentive Program credit is scored for resting quotes only.
   Observed historical fills carry zero incentive credit.
 
@@ -82,7 +85,8 @@ NON_STANDARD_MULTIPLIERS: dict[str, tuple[float, float]] = {
 class FeeSchedule:
     """Kalshi trading-fee model.
 
-    ``rounding``: ``"trade"`` rounds the whole print up to ``round_unit_cents`` and divides by C
+    ``rounding``: ``"trade"`` rounds the whole print up to ``round_unit_cents`` (default 0.01 cents,
+    i.e. a centicent) and divides by C
     (project default); ``"contract"`` rounds each contract separately (the brief's literal formula);
     ``"none"`` returns the smooth fee.
     ``maker_multiplier_override``: when set, every series uses this maker multiplier (the stress
@@ -95,7 +99,7 @@ class FeeSchedule:
     default_taker_multiplier: float = 1.0
     multipliers: Mapping[str, tuple[float, float]] = field(default_factory=lambda: dict(NON_STANDARD_MULTIPLIERS))
     rounding: str = "trade"
-    round_unit_cents: float = 1.0
+    round_unit_cents: float = 0.01
     maker_multiplier_override: float | None = None
 
     def __post_init__(self) -> None:

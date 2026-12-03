@@ -30,13 +30,18 @@ def test_brief_taker_fee_formula() -> None:
 
 
 def test_trade_level_rounding_vs_contract_rounding() -> None:
-    # 100 contracts at 50c: 175c exactly under trade rounding, 200c under per-contract rounding.
+    # 100 contracts at 50c: 175c exactly under trade rounding, 200c under per-contract cent rounding.
     assert trade_fee_cents(50.0, 100, "taker") == pytest.approx(175.0)
-    per_contract = FeeSchedule(rounding="contract")
-    assert trade_fee_cents(50.0, 100, "taker", schedule=per_contract) == pytest.approx(200.0)
+    per_contract_cent = FeeSchedule(rounding="contract", round_unit_cents=1.0)
+    assert trade_fee_cents(50.0, 100, "taker", schedule=per_contract_cent) == pytest.approx(200.0)
     assert fee_cents_per_contract(50.0, 100, "taker") == pytest.approx(1.75)
-    # One contract: trade rounding equals the brief's formula.
-    assert fee_cents_per_contract(50.0, 1, "taker") == 2.0
+    # Default rounds to the centicent (0.01c): one contract pays 1.75c; cent rounding gives the brief's 2c.
+    assert fee_cents_per_contract(50.0, 1, "taker") == pytest.approx(1.75)
+    assert fee_cents_per_contract(50.0, 1, "taker", schedule=FeeSchedule(round_unit_cents=1.0)) == 2.0
+    # Fractional print: 0.1 contract at 50c -> 0.175c, rounds to 0.18c (1.8c per contract), not a full cent.
+    assert trade_fee_cents(50.0, 0.1, "taker") == pytest.approx(0.18)
+    # 1 contract at 33c: 0.07*0.33*0.67*100 = 1.5477c -> 1.55c.
+    assert trade_fee_cents(33.0, 1, "taker") == pytest.approx(1.55)
     # Exact multiple of a cent must not round up from float noise: 0.07*0.5*0.5*100*4 = 7.0
     assert trade_fee_cents(50.0, 4, "taker") == pytest.approx(7.0)
 
@@ -44,11 +49,12 @@ def test_trade_level_rounding_vs_contract_rounding() -> None:
 def test_maker_fee_official_vs_stress() -> None:
     # 15-minute crypto series is not in the Non-Standard table: official maker fee is zero.
     assert fee_cents_per_contract(50.0, 10, "maker", "KXBTC15M") == 0.0
-    # Stress scenario charges 0.0175*0.25*100*10 = 4.375 -> 5c on the print.
-    assert fee_cents_per_contract(50.0, 10, "maker", "KXBTC15M", STRESS_MAKER_SCHEDULE) == pytest.approx(0.5)
+    # Stress scenario charges 0.0175*0.25*100*10 = 4.375 -> 4.38c on the print.
+    assert fee_cents_per_contract(50.0, 10, "maker", "KXBTC15M", STRESS_MAKER_SCHEDULE) == pytest.approx(0.438)
     # Listed series with maker multiplier 1, and KXMVE with 2.
-    assert trade_fee_cents(50.0, 100, "maker", "KXFED") == pytest.approx(44.0)  # 43.75 -> 44
-    assert trade_fee_cents(50.0, 100, "maker", "KXMVE") == pytest.approx(88.0)  # 87.5 -> 88
+    assert trade_fee_cents(50.0, 100, "maker", "KXFED") == pytest.approx(43.75)
+    assert trade_fee_cents(50.0, 100, "maker", "KXMVE") == pytest.approx(87.5)
+    assert trade_fee_cents(50.0, 1, "maker", "KXFED", FeeSchedule(round_unit_cents=1.0)) == 1.0  # 0.4375 -> 1
     # Zero-fee series.
     assert trade_fee_cents(50.0, 100, "taker", "KXBTCY") == 0.0
 
@@ -132,3 +138,32 @@ def test_lip_period_reward() -> None:
     assert lip_period_reward_cents([0.001], 20.0, program) == 0.0
     with pytest.raises(ValueError):
         LIPProgram(target_size=500, discount_factor=1.5, reward_cents=1)
+
+
+def test_cost_table_pools_series_and_flags_low_sample() -> None:
+    from cost_tables import compute_cost_table
+
+    n = 12
+    df = pl.DataFrame(
+        {
+            "date_utc": [f"2026-10-{13 + i % 6}" for i in range(n)],
+            "market_ticker": [f"KXFED-M{i % 3}" for i in range(n)],
+            "series_ticker": ["KXFED"] * n,
+            "pretrade_valid": [True] * n,
+            "valid_30s": [True] * (n - 1) + [False],
+            "yes_price_cents": [50.0] * n,
+            "size_contracts": [100.0] * n,
+            "es_cents": [1.0] * n,
+            "as_30s_cents": [0.5] * n,
+            "rs_30s_cents": [0.5] * n,
+        }
+    )
+    t = compute_cost_table(df, horizons_sec=(30,), n_boot=50)
+    row = t.filter(pl.col("series") == "KXFED").to_dicts()[0]
+    assert row["n_trades"] == n - 1
+    assert row["n_markets"] == 3
+    assert row["low_sample"] is True  # 11 < 500 fills
+    assert row["maker_fee_cw"] == pytest.approx(0.4375)  # 43.75c over 100 contracts
+    assert row["net_rs_cw"] == pytest.approx(0.5 - 0.4375)
+    assert row["net_rs_stress_cw"] == pytest.approx(0.5 - 0.4375)
+    assert t.filter(pl.col("series") == "ALL_SERIES").height == 1

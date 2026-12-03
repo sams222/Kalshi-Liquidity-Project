@@ -59,6 +59,25 @@ All prices are normalized to **YES-contract cents** (`0–100¢`, internal `1e-4
 2. **Session resets & segment boundaries:** The collector disconnects/refreshes roughly hourly. Every sequence gap invalidates all tracked books on that subscription, including repeated gaps after resnapshotting. Recovery requires a fresh snapshot per market. Session resets and close/settlement also bound segments. One-sided/crossed quotes are marked invalid; rejecting every horizon that spans an intermediate invalid quote remains separate follow-up work.
 3. **Research scope:** Public trades do not reveal individual queue position or fill probability; markout `RS_h` is a pre-fee mark-to-mid proxy, not realized strategy P&L.
 
+## Accounting Library and Net-of-Fee Cost Tables
+
+`src/accounting.py` is the single home for fill math. Research, evaluation and the backtesting simulator import it; `markouts.py` re-exports `compute_markout_metrics` from it.
+
+- **Markouts:** `compute_markout_metrics` (ES, AS_h, RS_h as above) and `account_fill`, which returns per-contract `net_edge_h = RS_h - maker_fee + incentive_credit`.
+- **Fees** (Kalshi fee schedule effective 2026-07-07): taker `0.07 x M_taker x C x P(1-P)`, maker `0.0175 x M_maker x C x P(1-P)`. Per-series multipliers come from the schedule's Non-Standard Fees table; unlisted series default to maker 0 and taker 1, so the 15-minute crypto and commodity series pay **no maker fee**. A stress scenario (`STRESS_MAKER_SCHEDULE`) charges the 0.0175 maker coefficient to every series.
+- **Rounding:** the fee for a whole trade print is rounded up to the centicent ($0.0001), then divided by contracts. Cent rounding per print would overcharge the ~15% of prints smaller than one contract; Kalshi's per-order rounding accumulator rebates sub-cent overcharges. `FeeSchedule(round_unit_cents=1.0)` or `rounding="contract"` reproduce cent and per-contract rounding.
+- **Incentives:** Liquidity Incentive Program scoring for hypothetical resting quotes (`lip_reference_price`, `lip_order_score`, `lip_period_reward_cents`): reference price at 1/5 of target size, discount factor per tick below it, YES + NO side shares per snapshot, payout floored to the cent with a $1 minimum. Observed historical fills carry zero incentive credit, because the program pays resting orders on snapshots, not fills. No historical program parameters are available, so no incentive income is assumed in the tables.
+- **Vectorized:** `add_fill_accounting(df)` adds `maker_fee_cents`, `taker_fee_cents`, `incentive_credit_cents`, `net_rs_{h}s_cents` and the `_stress` variants to a fills_with_markouts table.
+
+Per-series cost tables pool every expiring market in a series. Every series is listed; `low_sample` flags fewer than 500 valid fills at the horizon or fewer than 5 trading days. Means are contract-weighted (`_cw`, headline) and trade-weighted (`_tw`), with 95% cluster-bootstrap CIs over date x market.
+
+```sh
+uv run python src/cost_tables.py --label train                    # 2026-10-13 to 2026-11-06 (headline)
+uv run python src/cost_tables.py --label full --end 2026-11-22    # all 41 days (robustness)
+```
+
+Outputs: `results/cost_tables_{train,full}.csv` (all series), `.json` (method notes plus non-low-sample rows) and `_net_edge_30s.png`. `src/evaluate.py` now also reports `accounting_fee_scenarios` (Policy A vs B net of official and stress maker fees) in `results/phase_d_e_test_report.json`.
+
 ## Rebuilding after the receipt-time fix
 
 Schema `v3_receipt_time` changes the timing basis of all derived data. The 41-day study window (October 13 through November 22), full October 3 pilot day, pilot chart, empirical charts, frozen models, and test-period evaluation have now been regenerated from checksum-verified raw releases. Do not combine older event-time partitions or models with these outputs. Batch processing automatically rebuilds obsolete daily partitions when raw files are available; research/training reject obsolete markout schemas, feature caches use a new versioned directory, and evaluation rejects an old model configuration.
