@@ -91,6 +91,8 @@ uv run python src/pin.py --label full --end 2026-11-22
 
 Outputs: `results/pin_{label}.json` (fit summary, outcome test, cost link, limitations), `_series.csv`, `_markets.csv` and `_vs_markout.png`. Known limitation: EKOP treats unusually active markets as news, which inflates PIN where activity varies a lot between markets.
 
+Robustness (`uv run python src/pin_robustness.py`, after building `cost_tables_{train,full,holdout,fresh}` and `pin_{train,full}`): controls for activity and spread, crypto-only and 15-minute-only subsets, 5/30/300 s horizons, PIN from Oct 13 to Nov 6 against Nov 7 to 22 markouts, and a fresh holdout (Nov 23 to Dec 2) with the test specified in advance. 51 p-values are Holm- and BH-adjusted in `results/pin_robustness.json`; the settlement test on the fresh holdout is in `results/pin_fresh_outcome_test.json`. Result: neither the cross-series PIN-markout correlation nor the settlement-prediction effect survives out of sample, so both are reported as in-sample only.
+
 ## Rebuilding after the receipt-time fix
 
 Schema `v3_receipt_time` changes the timing basis of all derived data. The 41-day study window (October 13 through November 22), full October 3 pilot day, pilot chart, empirical charts, frozen models, and test-period evaluation have now been regenerated from checksum-verified raw releases. Do not combine older event-time partitions or models with these outputs. Batch processing automatically rebuilds obsolete daily partitions when raw files are available; research/training reject obsolete markout schemas, feature caches use a new versioned directory, and evaluation rejects an old model configuration.
