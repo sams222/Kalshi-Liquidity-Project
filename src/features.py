@@ -253,6 +253,8 @@ def build_features_for_dates(
     split_end_ms: int | None = None,
 ) -> pl.DataFrame:
     """Load processed partitions and build historical feature tables across dates."""
+    from batch import SCHEMA_VERSION
+
     frames: list[pl.DataFrame] = []
     for d in dates:
         m_path = processed_dir / "fills_with_markouts" / f"date={d}" / "data.parquet"
@@ -261,8 +263,11 @@ def build_features_for_dates(
         meta_path = processed_dir / "market_metadata" / f"date={d}" / "data.parquet"
         if not m_path.exists():
             continue
+        markouts = pl.read_parquet(m_path)
+        if set(markouts["schema_version"].unique().to_list()) != {SCHEMA_VERSION}:
+            raise ValueError(f"Obsolete time basis in {m_path}; rebuild daily data first.")
         f_df = compute_day_features(
-            pl.read_parquet(m_path),
+            markouts,
             pl.read_parquet(b_path),
             pl.read_parquet(t_path),
             pl.read_parquet(meta_path),

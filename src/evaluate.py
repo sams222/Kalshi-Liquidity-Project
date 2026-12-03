@@ -1,4 +1,4 @@
-"""Phase D/E frozen evaluation on untouched Test split (2026-11-15 to 2026-11-22)."""
+"""Phase D/E frozen evaluation on previously inspected Test split (2026-11-15 to 2026-11-22)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
-from batch import _iter_dates
+from batch import SCHEMA_VERSION, _iter_dates
 from features import FEATURE_COLUMNS
 from research import cluster_bootstrap_mean
 from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split
@@ -98,7 +98,7 @@ def plot_decile_calibration(deciles: list[dict], model_name: str, date_label: st
     ax2.grid(axis="y", alpha=0.25)
 
     fig.suptitle(
-        f"Phase D Out-of-Sample Risk Ranking — {model_name} ({date_label} Untouched Test)\n"
+        f"Phase D Out-of-Sample Risk Ranking — {model_name} ({date_label} Previously Inspected Test)\n"
         f"Total test fills: {sum(d['n'] for d in deciles):,}; error bars clustered by (UTC date, market)",
         fontsize=10.5,
     )
@@ -191,7 +191,7 @@ def plot_retention_curve(
     ax2.grid(alpha=0.25)
 
     fig.suptitle(
-        f"Phase E Historical Fill-Filtering Experiment ({date_label} Untouched Test)\n"
+        f"Phase E Historical Fill-Filtering Experiment ({date_label} Previously Inspected Test)\n"
         f"LIMITATION: Historical fill-filter proxy only (no queue position, fill probability, or executable P&L claimed)",
         fontsize=10,
     )
@@ -219,6 +219,8 @@ def evaluate_test(
 ) -> dict:
     models_dir = results_dir / "models"
     frozen_cfg = json.loads((models_dir / "frozen_config.json").read_text(encoding="utf-8"))
+    if frozen_cfg.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError("Model uses an obsolete time basis; rebuild daily data and retrain first.")
     with (models_dir / "model_bundle.pkl").open("rb") as f:
         bundle = pickle.load(f)
 
@@ -274,6 +276,9 @@ def evaluate_test(
         )
 
     report = {
+        "schema_version": SCHEMA_VERSION,
+        "time_basis": "collector receipt milliseconds",
+        "test_status": "Previously inspected period; regenerated after measurement corrections, not a fresh holdout.",
         "test_range": [test_start, test_end],
         "test_rows": test_df.height,
         "frozen_model": best_name,
@@ -290,7 +295,7 @@ def evaluate_test(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate frozen Phase D/E model on untouched Test split.")
+    parser = argparse.ArgumentParser(description="Evaluate frozen Phase D/E model on previously inspected Test split.")
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--overwrite-features", action="store_true")

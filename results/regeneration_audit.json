@@ -1,0 +1,710 @@
+{
+  "schema_version": "v3_receipt_time",
+  "daily_checks": [
+    {
+      "date": "2026-10-03",
+      "trades": 51484,
+      "valid_30s": 42737,
+      "bbo_rows": 482657,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9691490353248206
+    },
+    {
+      "date": "2026-10-13",
+      "trades": 7066,
+      "valid_30s": 5432,
+      "bbo_rows": 78367,
+      "max_accounting_residual_cents": 8.881784197001252e-16,
+      "receipt_ticker_match_rate": 0.9555831752469418
+    },
+    {
+      "date": "2026-10-14",
+      "trades": 10984,
+      "valid_30s": 9829,
+      "bbo_rows": 223193,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9830303406341131
+    },
+    {
+      "date": "2026-10-15",
+      "trades": 30205,
+      "valid_30s": 27110,
+      "bbo_rows": 390512,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9780224206216017
+    },
+    {
+      "date": "2026-10-16",
+      "trades": 23114,
+      "valid_30s": 20011,
+      "bbo_rows": 263846,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9797483674848008
+    },
+    {
+      "date": "2026-10-17",
+      "trades": 34982,
+      "valid_30s": 28651,
+      "bbo_rows": 200206,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9820553294010136
+    },
+    {
+      "date": "2026-10-18",
+      "trades": 32764,
+      "valid_30s": 29039,
+      "bbo_rows": 226168,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.982674637440496
+    },
+    {
+      "date": "2026-10-19",
+      "trades": 20229,
+      "valid_30s": 16611,
+      "bbo_rows": 350511,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9756471431750192
+    },
+    {
+      "date": "2026-10-20",
+      "trades": 21209,
+      "valid_30s": 17263,
+      "bbo_rows": 310209,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9788212721995375
+    },
+    {
+      "date": "2026-10-21",
+      "trades": 53616,
+      "valid_30s": 46788,
+      "bbo_rows": 335208,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.982427690716173
+    },
+    {
+      "date": "2026-10-22",
+      "trades": 42455,
+      "valid_30s": 34876,
+      "bbo_rows": 288823,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9779150414675382
+    },
+    {
+      "date": "2026-10-23",
+      "trades": 41268,
+      "valid_30s": 35696,
+      "bbo_rows": 341133,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9724434213519988
+    },
+    {
+      "date": "2026-10-24",
+      "trades": 12700,
+      "valid_30s": 10754,
+      "bbo_rows": 145213,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.980129635532887
+    },
+    {
+      "date": "2026-10-25",
+      "trades": 94085,
+      "valid_30s": 85119,
+      "bbo_rows": 281960,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9733679829617616
+    },
+    {
+      "date": "2026-10-26",
+      "trades": 19957,
+      "valid_30s": 16495,
+      "bbo_rows": 271230,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9709612440576908
+    },
+    {
+      "date": "2026-10-27",
+      "trades": 32857,
+      "valid_30s": 27400,
+      "bbo_rows": 352796,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.973355102403483
+    },
+    {
+      "date": "2026-10-28",
+      "trades": 16013,
+      "valid_30s": 12708,
+      "bbo_rows": 206726,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9751876299846279
+    },
+    {
+      "date": "2026-10-29",
+      "trades": 17129,
+      "valid_30s": 15542,
+      "bbo_rows": 186876,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.976294559472241
+    },
+    {
+      "date": "2026-10-30",
+      "trades": 64849,
+      "valid_30s": 55797,
+      "bbo_rows": 406866,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.968224342673168
+    },
+    {
+      "date": "2026-10-31",
+      "trades": 6166,
+      "valid_30s": 4557,
+      "bbo_rows": 90937,
+      "max_accounting_residual_cents": 0.0,
+      "receipt_ticker_match_rate": 0.9801330456670263
+    },
+    {
+      "date": "2026-11-01",
+      "trades": 14219,
+      "valid_30s": 12202,
+      "bbo_rows": 220899,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9724722611588671
+    },
+    {
+      "date": "2026-11-02",
+      "trades": 45628,
+      "valid_30s": 39487,
+      "bbo_rows": 235713,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9719238851272473
+    },
+    {
+      "date": "2026-11-03",
+      "trades": 59899,
+      "valid_30s": 52821,
+      "bbo_rows": 295981,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9744809109176156
+    },
+    {
+      "date": "2026-11-04",
+      "trades": 51455,
+      "valid_30s": 44068,
+      "bbo_rows": 308758,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9710244438341115
+    },
+    {
+      "date": "2026-11-05",
+      "trades": 71473,
+      "valid_30s": 65846,
+      "bbo_rows": 351032,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9684446053107828
+    },
+    {
+      "date": "2026-11-06",
+      "trades": 13997,
+      "valid_30s": 10356,
+      "bbo_rows": 293330,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9555823986194996
+    },
+    {
+      "date": "2026-11-07",
+      "trades": 78366,
+      "valid_30s": 68292,
+      "bbo_rows": 225281,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9807515529680493
+    },
+    {
+      "date": "2026-11-08",
+      "trades": 7500,
+      "valid_30s": 6668,
+      "bbo_rows": 131504,
+      "max_accounting_residual_cents": 1.7763568394002505e-15,
+      "receipt_ticker_match_rate": 0.9800951507264309
+    },
+    {
+      "date": "2026-11-09",
+      "trades": 30356,
+      "valid_30s": 19359,
+      "bbo_rows": 241877,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9741872243097534
+    },
+    {
+      "date": "2026-11-10",
+      "trades": 32758,
+      "valid_30s": 24477,
+      "bbo_rows": 264708,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9733308403589883
+    },
+    {
+      "date": "2026-11-11",
+      "trades": 67302,
+      "valid_30s": 58658,
+      "bbo_rows": 295079,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9743810842088543
+    },
+    {
+      "date": "2026-11-12",
+      "trades": 28925,
+      "valid_30s": 23012,
+      "bbo_rows": 255220,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9756490239484806
+    },
+    {
+      "date": "2026-11-13",
+      "trades": 52358,
+      "valid_30s": 43571,
+      "bbo_rows": 253768,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9707157232055318
+    },
+    {
+      "date": "2026-11-14",
+      "trades": 48712,
+      "valid_30s": 41946,
+      "bbo_rows": 215608,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9693252894468349
+    },
+    {
+      "date": "2026-11-15",
+      "trades": 15368,
+      "valid_30s": 13435,
+      "bbo_rows": 196855,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.981973484253
+    },
+    {
+      "date": "2026-11-16",
+      "trades": 25581,
+      "valid_30s": 20518,
+      "bbo_rows": 232451,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9658896269373772
+    },
+    {
+      "date": "2026-11-17",
+      "trades": 50684,
+      "valid_30s": 40967,
+      "bbo_rows": 294609,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9734090105823406
+    },
+    {
+      "date": "2026-11-18",
+      "trades": 40811,
+      "valid_30s": 35599,
+      "bbo_rows": 374108,
+      "max_accounting_residual_cents": 1.4210854715202004e-14,
+      "receipt_ticker_match_rate": 0.9691409622209737
+    },
+    {
+      "date": "2026-11-19",
+      "trades": 25347,
+      "valid_30s": 21818,
+      "bbo_rows": 215646,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9754597701149426
+    },
+    {
+      "date": "2026-11-20",
+      "trades": 26039,
+      "valid_30s": 21167,
+      "bbo_rows": 224062,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9785953752256512
+    },
+    {
+      "date": "2026-11-21",
+      "trades": 11739,
+      "valid_30s": 9664,
+      "bbo_rows": 128762,
+      "max_accounting_residual_cents": 3.552713678800501e-15,
+      "receipt_ticker_match_rate": 0.9765692407247627
+    },
+    {
+      "date": "2026-11-22",
+      "trades": 55653,
+      "valid_30s": 48796,
+      "bbo_rows": 168598,
+      "max_accounting_residual_cents": 7.105427357601002e-15,
+      "receipt_ticker_match_rate": 0.9822957530274603
+    }
+  ],
+  "completed_at_utc": "2026-12-03T00:17:34.060032+00:00",
+  "time_basis": "collector receipt milliseconds; strictly earlier millisecond for pretrade features",
+  "study_dates": [
+    "2026-10-13",
+    "2026-11-22"
+  ],
+  "pilot_date": "2026-10-03",
+  "test_status": "Previously inspected period, regenerated after measurement corrections; not a fresh holdout.",
+  "git_base_revision": "d628b32972459c589c6fe91020d3f345df6548df",
+  "source_sha256": {
+    "pyproject.toml": "7bcb479ca5dbfe53f83dc7da77e0b6423ad1f297997a3a8baaf488d9287acc8c",
+    "README.md": "4ae4830381244e71e8a581b92cc34b2997a6ad7d4be13140c7aeabb6886a450f",
+    "src/batch.py": "f9bc88f2cf2ce9dbbda84ce9c5f648d523674ff574bca0baff26706dbbe0927b",
+    "src/charts.py": "03957dd9f98cd005b41361a3352b21ed56fe29ca2f542a21993474d39054b802",
+    "src/download.py": "d21239121cf9999255872858ed2424eedb7627eab467eff3a89e718245d98ca1",
+    "src/evaluate.py": "05020ece3fa41bd0ce4a2f58684187d3f6bc283f42618e792c8669599242636a",
+    "src/features.py": "1a45d88a9534d921a1cfb9ba49a85ab630b3a1dc4b7af06a116946c0df591c88",
+    "src/markouts.py": "da307c3412813773c3d4b46abed32df2f2a2e74860381bc2a30aebaef874e17f",
+    "src/pilot.py": "21550e9d221ece2585d8198818e03fa0c99fc3e52d0000e833e426680d169280",
+    "src/reconstruct.py": "4781c53f8adcc8a022d5f1ce52047a3dbc210492678a4662307551a6fd8d3cf0",
+    "src/research.py": "ccd99c04aec0f63c95f0a63fd80ab7454475bdc1c2a3c3c7c76908418ea0b6cd",
+    "src/train.py": "150df91c6613507145d239114435860ab8edff0f8e1e97f507945062cc91d108",
+    "tests/test_accounting.py": "635154b353b8bd5f16f4405faeb0a7d4e69007343feb4e3db3d010b218eb1458",
+    "tests/test_batch.py": "fe9cfe26de48cc80e5abb3ea65d4153b5c7636382cf3ad90c18d5bb06b1448ab",
+    "tests/test_features.py": "d3211f6e551f1fad4ce80a67d046e8f62cfb3a1db8d65b26c530679e6a95b34a",
+    "tests/test_integration_pilot.py": "16909a7ba31f9222e5cf59a75fb6ec4a60bdb6390098ec4d8a499dd8487bccf9",
+    "tests/test_models.py": "6f33c5ffedf9861b28cfceb9da4380365c5e8beac88b5a132c88134f63820584",
+    "tests/test_receipt_replay.py": "374ae24219eb3c1f1e9d4501cd8f3d665be0932f3d929161017ee4d9b1652194",
+    "tests/test_research.py": "e7179faa68702a980036873298feb662e57dc234f33be5fc84432f06f8241e78",
+    "uv.lock": "58265b0208d6e6be939e8136c48c4ddf64c924e5daeb03b028865568df85860e"
+  },
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.2.0"
+  },
+  "training_and_evaluation_thread_limits": {
+    "OMP_NUM_THREADS": 2,
+    "OPENBLAS_NUM_THREADS": 2,
+    "MKL_NUM_THREADS": 2,
+    "POLARS_MAX_THREADS": 2
+  },
+  "raw_files_sha256_verified": [
+    {
+      "date": "2026-10-03",
+      "bytes": 58410315,
+      "sha256": "819a42b935f59c6d33b6feab873facbeecc72e00b5639ca9d943ca3716ac8f2d"
+    },
+    {
+      "date": "2026-10-13",
+      "bytes": 10701909,
+      "sha256": "ad499a926c9d106d985fe937e9e666694728bde6976c16b9f825c05b4ea86541"
+    },
+    {
+      "date": "2026-10-14",
+      "bytes": 34506406,
+      "sha256": "42b6f9acc2f338d267d57603f701801f8e3d47598ca5a75ca9aaffe4403fb0c8"
+    },
+    {
+      "date": "2026-10-15",
+      "bytes": 43316250,
+      "sha256": "4fce79cbdc89d36f8101f095c32ee821217f535282714b024c9a388108089a51"
+    },
+    {
+      "date": "2026-10-16",
+      "bytes": 40184952,
+      "sha256": "80b9dcd83b7b4aa6a7f9e5c71d8acb7422e4f51e5c1b76622aa2fbfc3a8aefa7"
+    },
+    {
+      "date": "2026-10-17",
+      "bytes": 32233354,
+      "sha256": "2d02d16e7442cf5c66d266d6f17a629937c47323b8990b23e023983332868ce9"
+    },
+    {
+      "date": "2026-10-18",
+      "bytes": 37848323,
+      "sha256": "618845e0aeeb70fe4d6b904c4f5a192b90e62377ed5ca12189d2493e3c8d4815"
+    },
+    {
+      "date": "2026-10-19",
+      "bytes": 50848458,
+      "sha256": "0827a983fe282cf3041707d726b7e0254f4d02f1f524713b0453ae922c2f7503"
+    },
+    {
+      "date": "2026-10-20",
+      "bytes": 47728376,
+      "sha256": "2e145a952b0a8aad1de5a8989991e3b61aaf5f448658c022c5abaca7c7e6a138"
+    },
+    {
+      "date": "2026-10-21",
+      "bytes": 49008158,
+      "sha256": "57c40e6151f0bdf05538608ce9cb37eb9a5ece85ce1c8c8c5321258b9b705961"
+    },
+    {
+      "date": "2026-10-22",
+      "bytes": 44451015,
+      "sha256": "d95332598abd0c8b1ee615dc5fdac0f6500dbcd0fabf93cf4fc182638f4c9c2b"
+    },
+    {
+      "date": "2026-10-23",
+      "bytes": 47327640,
+      "sha256": "9a19c363bd9fe5537bb65a9f8638c9b5734cca68fdf208a9d7e8010e11e7e42c"
+    },
+    {
+      "date": "2026-10-24",
+      "bytes": 26058587,
+      "sha256": "8bc5e4207723f0ff5275604c5a67ea4ff35c862a6116b86f1eee0d71863b0f2c"
+    },
+    {
+      "date": "2026-10-25",
+      "bytes": 47606496,
+      "sha256": "267b74e7e668a5cd5d246b87e63fb9ffbacad53628aa2fb15c942031c8cec43c"
+    },
+    {
+      "date": "2026-10-26",
+      "bytes": 40882566,
+      "sha256": "d25b34ce635eaa536520da5d76f18111614846b83d9f04a85723838f1b5ff953"
+    },
+    {
+      "date": "2026-10-27",
+      "bytes": 43194056,
+      "sha256": "0e7303b77ba394b324b209d0ef3ad15cb8b853dd812d5107a8110eedfafeeb16"
+    },
+    {
+      "date": "2026-10-28",
+      "bytes": 29031848,
+      "sha256": "6ea9f2f2490ccb643f85761808e525e7103f7c9b33b9671dda6e94ec14237df0"
+    },
+    {
+      "date": "2026-10-29",
+      "bytes": 44863429,
+      "sha256": "deee1622dd4335ac9b75d27bc79663664cb29ffc6208f1bcb42799d4a699e70f"
+    },
+    {
+      "date": "2026-10-30",
+      "bytes": 96126144,
+      "sha256": "c293f55bc28e7af52a40b3bf3464ac99988dbea8f5b2c9c6964ca3736dd22e57"
+    },
+    {
+      "date": "2026-10-31",
+      "bytes": 26622993,
+      "sha256": "53685915d1e7b9d6208da2581182d13ebbf1e61c7b0c029f59f3542142fd9f85"
+    },
+    {
+      "date": "2026-11-01",
+      "bytes": 61525055,
+      "sha256": "21a0f826431e98c95d53080230a5e172ebb851bd6a67ce91da25496aed7918ac"
+    },
+    {
+      "date": "2026-11-02",
+      "bytes": 75162548,
+      "sha256": "da1d28c5148efbe79bca652fbaa79913da62086341d1d29381c6eca803085d6a"
+    },
+    {
+      "date": "2026-11-03",
+      "bytes": 85410538,
+      "sha256": "3d0c9d154758164747cb0cf67e6f0b6d1b8fb9595849197f23992ed476846799"
+    },
+    {
+      "date": "2026-11-04",
+      "bytes": 88282288,
+      "sha256": "7c48ab3d77f7c291cb49154a70c3684cd39abb393e308c0646fae7003a375dde"
+    },
+    {
+      "date": "2026-11-05",
+      "bytes": 97188343,
+      "sha256": "8765e154dd48bcdbe5cebe6007b878f52d0498a65341a8359131a095702a0bf7"
+    },
+    {
+      "date": "2026-11-06",
+      "bytes": 67695794,
+      "sha256": "852d93cc99c3ec9bc20c4d6a56ca0ba63af87c8cde20cd58d8521236a6f72814"
+    },
+    {
+      "date": "2026-11-07",
+      "bytes": 78206162,
+      "sha256": "346256e8f04902f9824fa863735758cc160b8042b80a07d6973ed0f8fd22f513"
+    },
+    {
+      "date": "2026-11-08",
+      "bytes": 47055926,
+      "sha256": "2649c01f822fa45dca24ae6f59436acc14cbc83df7816a769e5777716e29e398"
+    },
+    {
+      "date": "2026-11-09",
+      "bytes": 81430912,
+      "sha256": "c075f06850db816b99bc63202abb87e2f0c7984f0e3195a10abdea36b191084f"
+    },
+    {
+      "date": "2026-11-10",
+      "bytes": 80298089,
+      "sha256": "89d0622544682089cd3052fd3fe2191b2e574ec59e8f67340984f8cc4079017c"
+    },
+    {
+      "date": "2026-11-11",
+      "bytes": 88647122,
+      "sha256": "f83da6d7ea3a725d26ff292856f93d359e3040c237281e40db11f8c9568cdf45"
+    },
+    {
+      "date": "2026-11-12",
+      "bytes": 42674449,
+      "sha256": "adbef6c7132f17808bc114418acf1d8950a30376ec21f2c0b42cf6031b0cdc31"
+    },
+    {
+      "date": "2026-11-13",
+      "bytes": 42927864,
+      "sha256": "44652ade21033744235f2a28424745993b67fe795ce79ae45b062d48276e9d66"
+    },
+    {
+      "date": "2026-11-14",
+      "bytes": 66195234,
+      "sha256": "54d25bd3440b8d49c2483c19d2702c779dc83fb0c8bc3bfebcc09844ca137e62"
+    },
+    {
+      "date": "2026-11-15",
+      "bytes": 52990577,
+      "sha256": "fd27533e8b16b36729cdbe6d8797d5993fdb581b03f267edfd6e3cf7e13c638b"
+    },
+    {
+      "date": "2026-11-16",
+      "bytes": 68196624,
+      "sha256": "926025d878f49a55987407504128e69cc939c6d75f230afe4c5ccbc0b5e89ec0"
+    },
+    {
+      "date": "2026-11-17",
+      "bytes": 85232490,
+      "sha256": "00e6c437913a9e43eeb9ee66047a212a11c5996760ca5f9b8abb5d647122d0cb"
+    },
+    {
+      "date": "2026-11-18",
+      "bytes": 106923432,
+      "sha256": "d6f78209f9a2405dcb60aa3cfb3cfc96cf89d86a109412e18d10000284e1c318"
+    },
+    {
+      "date": "2026-11-19",
+      "bytes": 39494416,
+      "sha256": "b1d183360c38b8132bdcb2b66d49f26a677e291e9e5c423d2ba4bbe405580aab"
+    },
+    {
+      "date": "2026-11-20",
+      "bytes": 42887152,
+      "sha256": "831f8080d1c513b46008250c43ceef44513b6697052b042dcf706bbff358329a"
+    },
+    {
+      "date": "2026-11-21",
+      "bytes": 52165795,
+      "sha256": "353d08ae43329dfb1589ee44a6d9ae206fdb8bf0537ec63f7fe2488c4722e8b5"
+    },
+    {
+      "date": "2026-11-22",
+      "bytes": 59081764,
+      "sha256": "feb690d2f28566fe63653a90131948c6b7e02c2daceb5e33856a07209b57d984"
+    }
+  ],
+  "tests": {
+    "passed": 17,
+    "skipped": 1,
+    "skip_reason": "Separate September 22 integration sample absent; real October 3 pilot regenerated."
+  },
+  "empirical_comparison": {
+    "previous_event_time": {
+      "valid_30s": 723479,
+      "es_tw": 0.9298696644961275,
+      "as_tw": 0.6566226248446743,
+      "rs_tw": 0.27324703965146074,
+      "rs_cw": 0.3539635191448384
+    },
+    "regenerated_receipt_time": {
+      "valid_30s": 724458,
+      "es_tw": 0.7488795347694375,
+      "as_tw": 0.47677791535189074,
+      "rs_tw": 0.2721016194175504,
+      "rs_cw": 0.3488978144772573
+    }
+  },
+  "evaluation_comparison": {
+    "previous_event_time": {
+      "test_rows": 213628,
+      "frozen_model": "hist_gbdt",
+      "frozen_threshold_cents": 0.5,
+      "selected_model_rmse": 12.016426781559826,
+      "series_baseline_rmse": 12.035912650124756,
+      "r2_vs_series_baseline": 0.0032353333797146,
+      "all_fills_rs_tw": 0.3265562098601308,
+      "filtered_rs_tw": 1.0366553330095145,
+      "retention_trades": 0.1638315202127062,
+      "all_total_marked_edge_dollars": 23125.532940000016,
+      "filtered_total_marked_edge_dollars": 7806.716154999999
+    },
+    "regenerated_receipt_time": {
+      "test_rows": 211964,
+      "frozen_model": "hist_gbdt",
+      "frozen_threshold_cents": 0.5,
+      "selected_model_rmse": 12.181361531507088,
+      "series_baseline_rmse": 12.188106165704081,
+      "r2_vs_series_baseline": 0.001106450491654365,
+      "all_fills_rs_tw": 0.34516403728935113,
+      "filtered_rs_tw": 0.8328792077672914,
+      "retention_trades": 0.24344228265177106,
+      "all_total_marked_edge_dollars": 23679.26789500001,
+      "filtered_total_marked_edge_dollars": 10901.512870000002
+    }
+  },
+  "remaining_limitations": [
+    "Intermediate one-sided/crossed intervals may be bridged; separate follow-up from receipt-time and repeated-gap fixes.",
+    "Public-trade fill filtering does not model queue position, fill probability or executable P&L.",
+    "Receipt-time quote-feed agreement differs from event-time agreement because feeds arrive separately."
+  ],
+  "artifact_sha256": {
+    "results/day_summary_2026-10-03.json": "7bb4d49323f4abf1b40ac6a9fa7917dfbad3ffc2232a84c432bd290a2282b9c1",
+    "results/day_summary_2026-10-13.json": "2e4a1991b8fbab1d6b229f625ac81cf0fe9548769a17cb290f8712316e4061db",
+    "results/day_summary_2026-10-14.json": "a4cca604cb5dd3c318c2ba67545f3b35271c7aad04f90744450135ec03ca84f1",
+    "results/day_summary_2026-10-15.json": "2c2806d7649cac47834ea2651d258d27bba1a1868add01de2a77c85861a55a74",
+    "results/day_summary_2026-10-16.json": "0ad02ff24cd7446e69ad209a3c5a381b089e6cf0e5f110aa328b771e834ca8c7",
+    "results/day_summary_2026-10-17.json": "8771bb8524ac57b9905a7a7b446c00c23f75da95ec508822d78174e328f8bc1b",
+    "results/day_summary_2026-10-18.json": "43e0ba664844ee01b40ff09f00efbdbfb76f4459fc6b85338b7bf65725b91c65",
+    "results/day_summary_2026-10-19.json": "7f00d06cde9047e87496744ede276d1f009baa872408e687d4c90ae35885df48",
+    "results/day_summary_2026-10-20.json": "749301125be7c041c3ffaf978a1e10d1a4452f7a28ddf04f498962561bca651f",
+    "results/day_summary_2026-10-21.json": "8f056b3e7b969a239a0e2cc488cf39225aad7384f02ec613bc5e422b597a9270",
+    "results/day_summary_2026-10-22.json": "c8f0dfd7283d3488ca6d74f522a7fbb69ad441eddc239e780fb6115a1f9b3532",
+    "results/day_summary_2026-10-23.json": "e135057127302a305baeea1a8e65155bc5a013512836581f8584aca8d7eb8763",
+    "results/day_summary_2026-10-24.json": "2de580ca61cc7566876c584cfd4a3b8e50b923dd9551126447f1c527c84674e7",
+    "results/day_summary_2026-10-25.json": "30fbf7b9a1a163fd0ef2f1626dff24fa082e2bafd3d0d8ee62975332db19c7f1",
+    "results/day_summary_2026-10-26.json": "a3e18c07bee0973bf0e473364f375a32c92cdd8d0700c10956b218823769d72e",
+    "results/day_summary_2026-10-27.json": "ee6a2767dc99dbf2cb121c0d3d6c36e5742e2e5a2837970d638f043103ca6b97",
+    "results/day_summary_2026-10-28.json": "fe447b584f3347572f82aa9470518c3ba5a30d81e304958dce682d489dbcb3e2",
+    "results/day_summary_2026-10-29.json": "8c01fc29235bad9bde2325305d7f2b4f121c67580ccbe3c3e994a0163eec47e6",
+    "results/day_summary_2026-10-30.json": "abddd1b54382a5f58052a9357a46f3488600d83845d72fb1660be93adaf4f1f9",
+    "results/day_summary_2026-10-31.json": "df3c19fdb8111994715976f26e3891963f052a99d47ca3d6ff5b9907e59abbfb",
+    "results/day_summary_2026-11-01.json": "4347a4a917cde10bfc09729e42560185bb3d8bfe46ecfeb809ba4be6f25b8d60",
+    "results/day_summary_2026-11-02.json": "d72d4b960a9f531fcd548474503076658d0a66da44cb8ba34c82750cad5f8654",
+    "results/day_summary_2026-11-03.json": "56ce62037e81a2b75bafdbcfbb3446242ab5d1cccbc77e18881e8aef5a9a4e54",
+    "results/day_summary_2026-11-04.json": "5226e2eaa2ea6daf8cea565ba3b25aa4451c9a11dba4839fc2978ed9d6741103",
+    "results/day_summary_2026-11-05.json": "7648b8f32478ecebca32987860cd4bec9ca2d9c99ab124739917f703348a4016",
+    "results/day_summary_2026-11-06.json": "20ca6a494e86f8da4ef865f819b81077a0f9f42ee2b4c42836f98d128594656d",
+    "results/day_summary_2026-11-07.json": "a891ab934d67e4cda860a26d558b9a07f16dc8d3ac0d7dc234792f5f4d31a753",
+    "results/day_summary_2026-11-08.json": "6ed89e2a16ed7fa987f29a9e503091b9e64c16f63678994d242d92c6b1f90f40",
+    "results/day_summary_2026-11-09.json": "d32e74ea59717502ee335e5aa0f7335a9da7626454b0ac507e08bcb6ce049b94",
+    "results/day_summary_2026-11-10.json": "59c498179fd998e0e4f86e347ce79f8ede14de5e97a6e6cdec8702f5dd537d45",
+    "results/day_summary_2026-11-11.json": "2a7eaa6594be4bbaa1773814bab93041ca65a182365ee8e30c19e1187e1a3bbd",
+    "results/day_summary_2026-11-12.json": "2389d47e0ec5e86ba0a8a8dccf0984914c3819714f933b39949170602cd2a217",
+    "results/day_summary_2026-11-13.json": "1849836d2d8dead2cf25f457f052da288a29bd1043917ee34f8df9e85cd361ff",
+    "results/day_summary_2026-11-14.json": "f02c93d35830c39481c0c24b76d28bcd4000e853038ebaeb4454ce2f99665848",
+    "results/day_summary_2026-11-15.json": "052e88b149f340ec981e32c72e8327d101555867ccb70e9d4a3d34cf1728907e",
+    "results/day_summary_2026-11-16.json": "d1d905efb71eed88ca33a1ea18be98a0d6fe4882c5b7d8862cb238fd1ea1ca51",
+    "results/day_summary_2026-11-17.json": "0531893e0d7a46623814b8daefe0f32bb2485b8eecbdd0a8faf2b963502fc43c",
+    "results/day_summary_2026-11-18.json": "886b9e85a55ddc47abb4f6d6f04fa0cfe4e9b76ba18bc832b8d2a5bf3b50ec50",
+    "results/day_summary_2026-11-19.json": "7b32a1ff0a7fd798bb1cd367ef758febab7efb5a185390c94fcb0f1df2a1afde",
+    "results/day_summary_2026-11-20.json": "088c028b59ca2373185f6b450517730298dca3aca9bad7d572671e7c0b929156",
+    "results/day_summary_2026-11-21.json": "2ef4e0d9ff0231ae309da19064819dadc2a0bc6ccd5603be39f4a199108e81b7",
+    "results/day_summary_2026-11-22.json": "dfcfb8d68ee5ac566e38816657db882a82d1e15ef5792a8768a2f140ae6dae6e",
+    "results/models/frozen_config.json": "762f53e41a3fe5abef162e7e7afef12987db9171df8b6bd53fcccdd49b251f8f",
+    "results/models/model_bundle.pkl": "c8edf5ce0a1b5e9ee34703852f775b62e13653ff0a22e4021c892b182aa727c8",
+    "results/phase_c_markout_curves.png": "73d2e3085f9f6ca86948b6dbe5c484f09b3357eb0c9133fd247eaf939326de2c",
+    "results/phase_c_quality_coverage.png": "405ad4dbbcf478a72e69b815d0d59f15b24e277697f8c8cdeb0b2c2f9cb8fabe",
+    "results/phase_c_report.json": "c1f627030b2790cf106ad82f4db97335c6875653cf53c32b58f790e1925ebc3f",
+    "results/phase_c_spread_decomp_by_series.png": "02965fe098640fc6bf5a549f6699ac03bf8d7b701094b84f55677c0024821d64",
+    "results/phase_c_state_dependence.png": "7fc61cfc8b71bced930e37c6bc6841e035ed58b9572ab1f77487d0de1721628a",
+    "results/phase_d_decile_calibration.png": "c15bec78a55d530c20c1a2ef585f300217ed65a11cc8fae744f1e1b4f91b3a67",
+    "results/phase_d_e_test_report.json": "770b6527617a39671f81a781e9337693f7a743f38a98304f19eeee7e66293c0c",
+    "results/phase_e_retention_edge_curve.png": "13d593d9a96c5fedf605f7b52d1c92c5ddcf50a6617545d99c7eadbe2bace2ba",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15.parquet": "817749fdcd69e07a7af5f289e35954e35b83e5b70934e50f89d7623d216361c9",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_markouts.png": "0238e4329e6679f40c946b32d4d183dfccfdda13feffddc08e3093f9490027b3",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_summary.json": "1019a1317ad4ba86926263ad9d01940f77b7f20039fd6826f9fc74ccd820fe2c"
+  }
+}

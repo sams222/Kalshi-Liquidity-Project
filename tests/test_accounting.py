@@ -108,7 +108,7 @@ def test_duplicate_trade_time_ties_missing_horizon_and_seq_gap() -> None:
         ),
         # Delta at exact same ts_ms as trade: must NOT pollute pretrade BBO (strictly < ts_ms)
         _msg_line(
-            base_ms + 1002,
+            base_ms + 1005,
             "orderbook_delta",
             sid=1,
             seq=2,
@@ -176,7 +176,7 @@ def test_duplicate_trade_time_ties_missing_horizon_and_seq_gap() -> None:
         _envelope(base_ms + 40_000, "session", event="disconnected"),
     ]
 
-    day = reconstruct_stream(lines)
+    day = reconstruct_stream(sorted(lines, key=lambda line: json.loads(line)["recv_ts"]))
     assert day.stats.duplicate_trade_ids == 1
     assert day.stats.seq_gaps == 1
 

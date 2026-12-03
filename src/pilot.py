@@ -92,6 +92,8 @@ def run_pilot(
             horizon_summary[f"{h}s"] = {"n_trades": 0}
 
     summary = {
+        "schema_version": "v3_receipt_time",
+        "time_basis": "collector receipt milliseconds",
         "date_utc": date_utc,
         "market_ticker": market_ticker,
         "raw_file": str(raw_zst),

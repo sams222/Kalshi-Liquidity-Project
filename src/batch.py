@@ -15,7 +15,7 @@ import polars as pl
 from markouts import DEFAULT_HORIZONS_SEC, MarkoutRow, build_markouts, validate_against_ticker
 from reconstruct import ReconstructedDay, SIZE_SCALE, reconstruct_zst_file, ticks_to_cents
 
-SCHEMA_VERSION = "v2_kalshi_dollars_fp"
+SCHEMA_VERSION = "v3_receipt_time"
 
 
 def verify_manifest_sha256(zst_path: Path, manifest_path: Path) -> bool:
@@ -38,6 +38,9 @@ BBO_SCHEMA = {
     "segment_id": pl.Int64,
     "segment_end_ms": pl.Int64,
     "ts_ms": pl.Int64,
+    "recv_ts_ns": pl.Int64,
+    "event_ts_ms": pl.Int64,
+    "record_index": pl.Int64,
     "seq": pl.Int64,
     "best_bid_cents": pl.Float64,
     "best_ask_cents": pl.Float64,
@@ -56,6 +59,8 @@ TRADES_SCHEMA = {
     "session_id": pl.Int64,
     "ts_ms": pl.Int64,
     "recv_ts_ns": pl.Int64,
+    "event_ts_ms": pl.Int64,
+    "record_index": pl.Int64,
     "seq": pl.Int64,
     "yes_price_cents": pl.Float64,
     "size_contracts": pl.Float64,
@@ -128,6 +133,9 @@ def _bbo_df(day: ReconstructedDay, date_utc: str) -> pl.DataFrame:
                     "segment_id": st.segment_id,
                     "segment_end_ms": day.segment_end_ms.get((mt, st.segment_id)),
                     "ts_ms": st.ts_ms,
+                    "recv_ts_ns": st.recv_ts_ns,
+                    "event_ts_ms": st.event_ts_ms,
+                    "record_index": st.record_index,
                     "seq": st.seq,
                     "best_bid_cents": ticks_to_cents(st.best_yes_bid) if st.best_yes_bid is not None else None,
                     "best_ask_cents": ticks_to_cents(st.best_yes_ask) if st.best_yes_ask is not None else None,
@@ -151,6 +159,8 @@ def _trades_df(day: ReconstructedDay, date_utc: str) -> pl.DataFrame:
             "session_id": t.session_id,
             "ts_ms": t.ts_ms,
             "recv_ts_ns": t.recv_ts_ns,
+            "event_ts_ms": t.event_ts_ms,
+            "record_index": t.record_index,
             "seq": t.seq,
             "yes_price_cents": ticks_to_cents(t.yes_price_ticks),
             "size_contracts": t.size_units / SIZE_SCALE,
@@ -235,7 +245,9 @@ def process_day(
     markout_out = processed_dir / "fills_with_markouts" / f"date={date_utc}" / "data.parquet"
     summary_out = results_dir / f"day_summary_{date_utc}.json"
     if markout_out.exists() and summary_out.exists() and not overwrite:
-        return json.loads(summary_out.read_text(encoding="utf-8"))
+        cached = json.loads(summary_out.read_text(encoding="utf-8"))
+        if cached.get("schema_version") == SCHEMA_VERSION:
+            return cached
 
     zst_path = raw_dir / f"{date_utc}.jsonl.zst"
     manifest_path = raw_dir / f"{date_utc}-manifest.json"

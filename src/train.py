@@ -18,7 +18,7 @@ from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
-from batch import _iter_dates
+from batch import SCHEMA_VERSION, _iter_dates
 from features import FEATURE_COLUMNS, build_features_for_dates
 
 # Side-symmetric / quote-aligned features (excludes raw directional quote_side,
@@ -115,7 +115,7 @@ def load_or_build_split(
     overwrite: bool = False,
 ) -> pl.DataFrame:
     suffix = "" if decision_lag_ms == 0 else f"_lag{decision_lag_ms}"
-    cache_path = processed_dir / "features" / f"split={split_name}{suffix}" / "data.parquet"
+    cache_path = processed_dir / "features" / f"split={split_name}{suffix}_{SCHEMA_VERSION}" / "data.parquet"
     if cache_path.exists() and not overwrite:
         return pl.read_parquet(cache_path)
     df = build_features_for_dates(dates, processed_dir, decision_lag_ms=decision_lag_ms)
@@ -261,6 +261,7 @@ def train_and_freeze(
         pickle.dump(bundle, f)
 
     frozen_config = {
+        "schema_version": SCHEMA_VERSION,
         "train_range": [train_start, train_end],
         "val_range": [val_start, val_end],
         "train_rows": train_df.height,

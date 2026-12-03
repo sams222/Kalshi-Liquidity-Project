@@ -1,4 +1,6 @@
 {
+  "schema_version": "v3_receipt_time",
+  "time_basis": "collector receipt milliseconds",
   "date_utc": "2026-10-03",
   "market_ticker": "KXETH15M-26OCT030515-15",
   "raw_file": "data\\raw\\2026-10-03.jsonl.zst",
@@ -14,47 +16,46 @@
   },
   "ticker_validation": {
     "checked": 520,
-    "matched": 519,
-    "mismatched": 1,
-    "match_rate": 0.9980769230769231,
+    "matched": 505,
+    "mismatched": 15,
+    "match_rate": 0.9711538461538461,
     "skipped_no_book": 74,
     "skipped_empty_ticker": 1
   },
   "exclusions": {
-    "no_prior_book": 1,
-    "matched_pretrade": 3071,
-    "pretrade_one_sided": 95
+    "matched_pretrade": 3056,
+    "pretrade_one_sided": 111
   },
   "horizons": {
     "5s": {
-      "n_trades": 3019,
-      "total_contracts": 101169.54999999999,
-      "es_trade_mean_cents": 0.48439880755216985,
-      "as_trade_mean_cents": 0.49897316992381585,
-      "rs_trade_mean_cents": -0.014574362371646108,
-      "es_contract_mean_cents": 0.7247611855543505,
-      "as_contract_mean_cents": 0.8858037769269512,
-      "rs_contract_mean_cents": -0.16104259137260052
+      "n_trades": 3020,
+      "total_contracts": 101179.55,
+      "es_trade_mean_cents": 0.3650331125827813,
+      "as_trade_mean_cents": 0.3792549668874169,
+      "rs_trade_mean_cents": -0.01422185430463558,
+      "es_contract_mean_cents": 0.5143568290232552,
+      "as_contract_mean_cents": 0.6763789866628164,
+      "rs_contract_mean_cents": -0.1620221576395612
     },
     "30s": {
-      "n_trades": 2738,
-      "total_contracts": 56054.32,
-      "es_trade_mean_cents": 0.5071219868517166,
-      "as_trade_mean_cents": 0.35304967129291476,
-      "rs_trade_mean_cents": 0.15407231555880171,
-      "es_contract_mean_cents": 0.8287004016817973,
-      "as_contract_mean_cents": 0.6921662326828696,
-      "rs_contract_mean_cents": 0.13653416899892767
+      "n_trades": 2739,
+      "total_contracts": 56064.32,
+      "es_trade_mean_cents": 0.38413654618473864,
+      "as_trade_mean_cents": 0.23245710113180001,
+      "rs_trade_mean_cents": 0.1516794450529387,
+      "es_contract_mean_cents": 0.6044099527114567,
+      "as_contract_mean_cents": 0.46909112604950903,
+      "rs_contract_mean_cents": 0.13531882666194775
     },
     "300s": {
-      "n_trades": 903,
-      "total_contracts": 23067.519999999997,
-      "es_trade_mean_cents": 0.7692691029900334,
-      "as_trade_mean_cents": 0.35415282392026615,
-      "rs_trade_mean_cents": 0.41511627906976695,
-      "es_contract_mean_cents": 0.9804885397303222,
-      "as_contract_mean_cents": 0.026907985773937593,
-      "rs_contract_mean_cents": 0.9535805539563846
+      "n_trades": 904,
+      "total_contracts": 23077.519999999997,
+      "es_trade_mean_cents": 0.6645464601769911,
+      "as_trade_mean_cents": 0.2290929203539829,
+      "rs_trade_mean_cents": 0.4354535398230084,
+      "es_contract_mean_cents": 0.8358419362219165,
+      "as_contract_mean_cents": -0.12652791547791883,
+      "rs_contract_mean_cents": 0.9623698516998348
     }
   },
   "artifacts": {

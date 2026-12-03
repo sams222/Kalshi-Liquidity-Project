@@ -1,11 +1,11 @@
-"""Streaming Kalshi JSONL.zst parser and event-time order-book reconstructor."""
+"""Streaming Kalshi JSONL.zst parser and receipt-order book reconstructor."""
 
 from __future__ import annotations
 
 import compression.zstd as zstd
 import json
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from pathlib import Path
 from typing import Iterable
@@ -79,6 +79,9 @@ class BBOState:
     midpoint_ticks: float | None
     valid_book: bool
     validity_reason: str
+    recv_ts_ns: int | None = None
+    event_ts_ms: int | None = None
+    record_index: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,6 +99,8 @@ class TradeRecord:
     size_units: int
     taker_direction: int  # +1 = taker bought YES (hit YES ask), -1 = taker sold YES (hit YES bid)
     is_block_trade: bool
+    event_ts_ms: int | None = None
+    record_index: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -278,24 +283,15 @@ def _bbo_signature(st: BBOState) -> tuple:
 def _flush_session(
     session_id: int,
     session_end_ms: int,
-    book_events: dict[str, list[tuple[int, int, int, str, dict, int]]],
+    book_events: dict[str, list[tuple[int, int, str, dict, int, int]]],
     segment_counter: list[int],
     bbo_by_market: dict[str, list[BBOState]],
     segment_end_ms: dict[tuple[str, int], int],
     metadata_by_market: dict[str, MarketMetadata],
     stats: ReconstructionStats,
 ) -> None:
-    """Replay buffered book events for one session in event-time order per market."""
+    """Replay each market in original collector record order, never event time."""
     for mt, evs in book_events.items():
-        evs.sort(key=lambda x: (x[0], 0 if x[3] == "orderbook_snapshot" else 1, x[1], x[2], x[5]))
-
-        min_delta_ts_by_epoch: dict[int, int] = {}
-        for epoch, ts_ms, _seq, kind, _inner, _li in evs:
-            if kind == "orderbook_delta":
-                prev = min_delta_ts_by_epoch.get(epoch)
-                if prev is None or ts_ms < prev:
-                    min_delta_ts_by_epoch[epoch] = ts_ms
-
         book = MarketBook()
         active_seg: int | None = None
         last_ts_in_seg: int | None = None
@@ -311,10 +307,17 @@ def _flush_session(
         mkt_end = meta.effective_end_ms() if meta is not None else None
         raw_states: list[BBOState] = []
 
-        for epoch, ts_ms, seq, kind, inner, _line_idx in evs:
+        def state(ts_ms: int, seq: int, inner: dict, line_idx: int, recv_ns: int) -> BBOState:
+            return replace(
+                book.to_bbo(mt, session_id, ts_ms, seq),
+                recv_ts_ns=recv_ns,
+                event_ts_ms=int(inner["ts_ms"]) if inner.get("ts_ms") is not None else None,
+                record_index=line_idx,
+            )
+
+        for ts_ms, seq, kind, inner, line_idx, recv_ns in evs:
             if kind == "orderbook_snapshot":
-                eff_ts = min(ts_ms, min_delta_ts_by_epoch[epoch]) if epoch in min_delta_ts_by_epoch else ts_ms
-                close_active_segment(eff_ts)
+                close_active_segment(ts_ms)
                 segment_counter[0] += 1
                 active_seg = segment_counter[0]
                 book.reset_snapshot(
@@ -323,8 +326,8 @@ def _flush_session(
                     segment_id=active_seg,
                 )
                 stats.snapshots_applied += 1
-                last_ts_in_seg = eff_ts
-                raw_states.append(book.to_bbo(mt, session_id, eff_ts, seq))
+                last_ts_in_seg = ts_ms
+                raw_states.append(state(ts_ms, seq, inner, line_idx, recv_ns))
             elif kind == "orderbook_delta":
                 if not book.valid:
                     stats.deltas_without_snapshot += 1
@@ -332,12 +335,12 @@ def _flush_session(
                 book.apply_delta(inner["side"], inner["price_dollars"], inner["delta_fp"])
                 stats.deltas_applied += 1
                 last_ts_in_seg = ts_ms
-                raw_states.append(book.to_bbo(mt, session_id, ts_ms, seq))
+                raw_states.append(state(ts_ms, seq, inner, line_idx, recv_ns))
             elif kind == "seq_gap":
                 if book.valid:
                     close_active_segment(ts_ms)
                     book.valid = False
-                    raw_states.append(book.to_bbo(mt, session_id, ts_ms, seq))
+                    raw_states.append(state(ts_ms, seq, inner, line_idx, recv_ns))
 
         if active_seg is not None:
             seg_end = session_end_ms if session_end_ms > 0 else (last_ts_in_seg or 0)
@@ -382,13 +385,13 @@ def reconstruct_stream(
     session_id = 0
     segment_counter = [0]
     last_seq_by_sid: dict[int, int] = {}
-    book_events: dict[str, list[tuple[int, int, int, str, dict, int]]] = defaultdict(list)
-    snap_epoch: dict[str, int] = defaultdict(int)
+    book_events: dict[str, list[tuple[int, int, str, dict, int, int]]] = defaultdict(list)
+    book_markets_by_sid: dict[int, set[str]] = defaultdict(set)
     session_max_ts_ms = 0
-    session_has_book_gap = False
+    last_recv_ts_ns: int | None = None
 
     def end_current_session(end_ts_ms: int) -> None:
-        nonlocal session_has_book_gap, session_max_ts_ms
+        nonlocal session_max_ts_ms
         if book_events:
             _flush_session(
                 session_id=session_id,
@@ -401,9 +404,8 @@ def reconstruct_stream(
                 stats=stats,
             )
             book_events.clear()
-        snap_epoch.clear()
+        book_markets_by_sid.clear()
         last_seq_by_sid.clear()
-        session_has_book_gap = False
         session_max_ts_ms = 0
 
     for line_idx, line in enumerate(lines):
@@ -411,7 +413,12 @@ def reconstruct_stream(
             continue
         stats.total_lines += 1
         obj = json.loads(line)
-        recv_ts_ns = int(obj.get("recv_ts", 0))
+        if obj.get("recv_ts") is None:
+            raise ValueError(f"Missing recv_ts at record {line_idx}")
+        recv_ts_ns = int(obj["recv_ts"])
+        if last_recv_ts_ns is not None and recv_ts_ns < last_recv_ts_ns:
+            raise ValueError(f"Receipt clock moved backwards at record {line_idx}")
+        last_recv_ts_ns = recv_ts_ns
         recv_ms = recv_ts_ns // 1_000_000
         if recv_ms > session_max_ts_ms:
             session_max_ts_ms = recv_ms
@@ -439,15 +446,19 @@ def reconstruct_stream(
         if not isinstance(inner, dict):
             continue
 
+        mt = inner.get("market_ticker")
+        if mtype in ("orderbook_snapshot", "orderbook_delta") and sid is not None and mt:
+            if target_markets is None or mt in target_markets:
+                book_markets_by_sid[sid].add(mt)
+
         if sid is not None and seq is not None:
             prev_seq = last_seq_by_sid.get(sid)
             if prev_seq is not None and seq != prev_seq + 1:
                 stats.seq_gaps += 1
-                if sid == 1 and not session_has_book_gap:
-                    session_has_book_gap = True
-                    gap_ts = int(inner.get("ts_ms") or recv_ms)
-                    for mt_key in list(book_events.keys()):
-                        book_events[mt_key].append((snap_epoch[mt_key], gap_ts, seq, "seq_gap", {}, line_idx))
+                # Every gap invalidates all tracked books on this subscription,
+                # including gaps after a successful resnapshot and filtered markets.
+                for mt_key in book_markets_by_sid.get(sid, ()):
+                    book_events[mt_key].append((recv_ms, seq, "seq_gap", {}, line_idx, recv_ts_ns))
             last_seq_by_sid[sid] = seq
 
         mt = inner.get("market_ticker")
@@ -457,13 +468,9 @@ def reconstruct_stream(
             continue
 
         if mtype == "orderbook_snapshot":
-            snap_epoch[mt] += 1
-            book_events[mt].append((snap_epoch[mt], recv_ms, int(seq or 0), mtype, inner, line_idx))
+            book_events[mt].append((recv_ms, int(seq or 0), mtype, inner, line_idx, recv_ts_ns))
         elif mtype == "orderbook_delta":
-            ts_ms = int(inner.get("ts_ms") if inner.get("ts_ms") is not None else recv_ms)
-            if ts_ms > session_max_ts_ms:
-                session_max_ts_ms = ts_ms
-            book_events[mt].append((snap_epoch[mt], ts_ms, int(seq or 0), mtype, inner, line_idx))
+            book_events[mt].append((recv_ms, int(seq or 0), mtype, inner, line_idx, recv_ts_ns))
         elif mtype == "trade":
             tid = str(inner.get("trade_id", ""))
             if tid and tid in seen_trade_ids:
@@ -480,17 +487,16 @@ def reconstruct_stream(
             else:
                 continue
 
-            ts_ms = int(inner.get("ts_ms") if inner.get("ts_ms") is not None else recv_ms)
-            if ts_ms > session_max_ts_ms:
-                session_max_ts_ms = ts_ms
             trades.append(
                 TradeRecord(
                     trade_id=tid,
                     market_ticker=mt,
                     series_ticker=_derive_series_ticker(mt),
                     session_id=session_id,
-                    ts_ms=ts_ms,
+                    ts_ms=recv_ms,
                     recv_ts_ns=recv_ts_ns,
+                    event_ts_ms=int(inner["ts_ms"]) if inner.get("ts_ms") is not None else None,
+                    record_index=line_idx,
                     seq=int(seq or 0),
                     yes_price_ticks=price_str_to_ticks(inner["yes_price_dollars"]),
                     size_units=size_str_to_units(inner["count_fp"]),
@@ -500,7 +506,7 @@ def reconstruct_stream(
             )
             stats.trades_parsed += 1
         elif mtype == "ticker":
-            ts_ms = int(inner.get("ts_ms") if inner.get("ts_ms") is not None else recv_ms)
+            ts_ms = recv_ms
             yb = inner.get("yes_bid_dollars")
             ya = inner.get("yes_ask_dollars")
             if yb is not None and ya is not None:

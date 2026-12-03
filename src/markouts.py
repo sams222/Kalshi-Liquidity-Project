@@ -57,7 +57,7 @@ class MarkoutRow:
 
 @dataclass(frozen=True, slots=True)
 class TickerValidationSummary:
-    """Event-time agreement between reconstructed BBO and Kalshi's ticker feed."""
+    """Receipt-time agreement between reconstructed BBO and Kalshi's ticker feed."""
 
     checked: int
     matched: int
@@ -289,7 +289,7 @@ def _invalid_row(
 
 
 def validate_against_ticker(day: ReconstructedDay) -> TickerValidationSummary:
-    """Compare reconstructed BBO against Kalshi ticker quotes at event time."""
+    """Compare reconstructed BBO against Kalshi ticker quotes at receipt time."""
     checked = matched = mismatched = skipped_no_book = skipped_empty_ticker = 0
     for mt, quotes in day.ticker_quotes_by_market.items():
         states = day.bbo_by_market.get(mt, [])

@@ -64,7 +64,13 @@ def load_partitioned_markouts(processed_dir: Path, dates: Sequence[str]) -> pl.D
     existing = [p for p in paths if p.exists()]
     if not existing:
         raise FileNotFoundError(f"No fills_with_markouts Parquet partitions found under {processed_dir}")
-    return pl.concat([pl.read_parquet(p) for p in existing], how="diagonal_relaxed")
+    from batch import SCHEMA_VERSION
+
+    frames = [pl.read_parquet(p) for p in existing]
+    for path, frame in zip(existing, frames):
+        if set(frame["schema_version"].unique().to_list()) != {SCHEMA_VERSION}:
+            raise ValueError(f"Obsolete time basis in {path}; rebuild daily data first.")
+    return pl.concat(frames, how="diagonal_relaxed")
 
 
 def select_series_inventory(df: pl.DataFrame, min_valid_30s: int = 500, top_k: int = 8) -> tuple[list[dict], list[str]]:
@@ -353,9 +359,10 @@ def plot_quality_coverage(df: pl.DataFrame, day_summaries: list[dict], date_labe
     rates_by_date = {s["date_utc"]: (s["ticker_validation"]["match_rate"] or 0.0) * 100.0 for s in day_summaries}
     rates = [rates_by_date.get(d, float("nan")) for d in dates]
     ax2.plot(x, rates, marker="o", color="#2b6cb0", linewidth=2)
-    ax2.set_ylim(99.5, 100.02)
+    finite_rates = [r for r in rates if np.isfinite(r)]
+    ax2.set_ylim(max(0.0, min(finite_rates) - 0.5) if finite_rates else 0.0, 100.02)
     ax2.set_ylabel("Ticker feed match (%)")
-    ax2.set_title("Daily Event-Time Reconstruction Agreement vs. Kalshi Ticker Feed")
+    ax2.set_title("Daily Receipt-Time Reconstruction Agreement vs. Kalshi Ticker Feed")
     ax2.set_xticks(x)
     ax2.set_xticklabels([d[5:] for d in dates], rotation=45, ha="right", fontsize=8)
     ax2.grid(alpha=0.25)
@@ -396,6 +403,8 @@ def run_phase_c(
     horizon30_reasons = df.filter(pl.col("pretrade_valid")).group_by("reason_30s").len().sort("len", descending=True).to_dicts()
 
     report = {
+        "schema_version": "v3_receipt_time",
+        "time_basis": "collector receipt milliseconds",
         "train_range": {"start": start, "end": end, "n_days": len(dates)},
         "total_trades": df.height,
         "pretrade_valid_trades": int(df["pretrade_valid"].sum()),
