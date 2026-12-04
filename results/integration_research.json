@@ -1,0 +1,156 @@
+{
+  "schema_version": "v4_continuous_valid_book",
+  "phase": "research",
+  "status": "complete",
+  "base_revision": "a03257a33bae4754b16e54359c2f842018611112",
+  "source_sha256": {
+    "src\\accounting.py": "8808b9c56231bf52ad0b50d0583f1b40cbe316c8a94a6d92f90377ff07e31c93",
+    "src\\backtest.py": "0b39860e4272c215229d634012b4eebe5745df3d180ecd4acd172fcffb0b9b4c",
+    "src\\backtest_report.py": "eb6b52521526bca5a6825abbe45e4bd0ab86e4c9dab970e282a45e01f61b0732",
+    "src\\batch.py": "25e9655f1fa1222ab17e156c192430b2d3331da676785fc639192d1592b44ed7",
+    "src\\charts.py": "03957dd9f98cd005b41361a3352b21ed56fe29ca2f542a21993474d39054b802",
+    "src\\comparison.py": "ff330c58f65a65c3ae5c4f22c9125f979235024f055fde3977252202139efaa2",
+    "src\\cost_tables.py": "e691f428a85f6d86a987d79d274b745be75b7f54516690b465dc4538ab3b7af3",
+    "src\\download.py": "d21239121cf9999255872858ed2424eedb7627eab467eff3a89e718245d98ca1",
+    "src\\evaluate.py": "3e63e76fcdb321611e246dfca199c8311d324c26c4d327edefcbf6146fb22747",
+    "src\\features.py": "0c1f5876421d2623047118a3dd09e6225e0623c05a2068af6a4f1354ede950a3",
+    "src\\fill_model.py": "5a5877fdfe20bb32680dab9899b72a0a54b51d20c9cc73b76c87bf9955204f0b",
+    "src\\l2_events.py": "3595427432007b2468b5ee13a9fbfabb1a9d75b72c89bf20c63acc66579a5315",
+    "src\\markouts.py": "112225decaf05bbf2a210b4c0915f92fa12963510975737b80f0978e14b32899",
+    "src\\pilot.py": "46e194dac1cc55e8a49baa02060050bdabb8c71a46e81e449d7bda6e210808b0",
+    "src\\pin.py": "c5628b1f58c9626916831abbc23ebf1b0b9b7d3ce82f2e84aa474affc1cc3f58",
+    "src\\pin_robustness.py": "e6b0f97161b6924d461e899585f4b360f1d66707542445da261c59e3bff20a17",
+    "src\\reconstruct.py": "82c1bfd3eab480526fed844afba2963e4af5079d7e2038ece681f0f2ad60e330",
+    "src\\regenerate_integrated.py": "a172a221b04689f0b634302b3ce859f87a02031380dbbd1fd3e044df2d2d404a",
+    "src\\research.py": "b531b5583f5e8fb9500d3b88887ef1d6bf112b48cd7ab2d7edbf3f928d6f2069",
+    "src\\simulator.py": "856c60bb08e1fd6872c11721cf62636919977203b32d000dae88d66139cbb2cb",
+    "src\\strategies.py": "852ca9dfb5307f1b07e2644c894090db68969b718eafd2071f5b094de683872b",
+    "src\\train.py": "150df91c6613507145d239114435860ab8edff0f8e1e97f507945062cc91d108"
+  },
+  "resumed_at": null,
+  "workers": 3,
+  "test_status": "Previously inspected periods; this integration rerun is not a new holdout.",
+  "steps": [
+    {
+      "name": "cost_train",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\cost_tables.py",
+        "--label",
+        "train"
+      ],
+      "log": "data\\integration_logs\\research\\cost_train.log",
+      "started_at_utc": "2026-12-04T01:15:47.520335+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:16:31.501690+00:00"
+    },
+    {
+      "name": "cost_full",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\cost_tables.py",
+        "--label",
+        "full",
+        "--end",
+        "2026-11-22"
+      ],
+      "log": "data\\integration_logs\\research\\cost_full.log",
+      "started_at_utc": "2026-12-04T01:16:31.502240+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:17:42.456619+00:00"
+    },
+    {
+      "name": "cost_holdout",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\cost_tables.py",
+        "--label",
+        "holdout",
+        "--start",
+        "2026-11-07",
+        "--end",
+        "2026-11-22"
+      ],
+      "log": "data\\integration_logs\\research\\cost_holdout.log",
+      "started_at_utc": "2026-12-04T01:17:42.457145+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:18:13.017313+00:00"
+    },
+    {
+      "name": "cost_fresh",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\cost_tables.py",
+        "--label",
+        "fresh",
+        "--start",
+        "2026-11-23",
+        "--end",
+        "2026-12-02"
+      ],
+      "log": "data\\integration_logs\\research\\cost_fresh.log",
+      "started_at_utc": "2026-12-04T01:18:13.017857+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:18:33.037162+00:00"
+    },
+    {
+      "name": "pin_train",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\pin.py",
+        "--label",
+        "train"
+      ],
+      "log": "data\\integration_logs\\research\\pin_train.log",
+      "started_at_utc": "2026-12-04T01:18:33.037696+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:19:48.968369+00:00"
+    },
+    {
+      "name": "pin_full",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\pin.py",
+        "--label",
+        "full",
+        "--end",
+        "2026-11-22"
+      ],
+      "log": "data\\integration_logs\\research\\pin_full.log",
+      "started_at_utc": "2026-12-04T01:19:48.969082+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:21:35.457843+00:00"
+    },
+    {
+      "name": "pin_robustness",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\pin_robustness.py"
+      ],
+      "log": "data\\integration_logs\\research\\pin_robustness.log",
+      "started_at_utc": "2026-12-04T01:21:35.458723+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:21:41.726977+00:00"
+    },
+    {
+      "name": "evaluation",
+      "command": [
+        "C:\\Users\\samst\\Projects\\Kalshi-Liquidity-Project\\.venv\\Scripts\\python.exe",
+        "-u",
+        "src\\evaluate.py"
+      ],
+      "log": "data\\integration_logs\\research\\evaluation.log",
+      "started_at_utc": "2026-12-04T01:21:41.727966+00:00",
+      "returncode": 0,
+      "finished_at_utc": "2026-12-04T01:21:52.213532+00:00"
+    }
+  ],
+  "completed_at_utc": "2026-12-04T01:21:52.214253+00:00"
+}

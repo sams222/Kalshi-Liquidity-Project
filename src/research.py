@@ -11,6 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
+from batch import SCHEMA_VERSION
+
 
 def cluster_bootstrap_mean(
     values: np.ndarray,
@@ -403,7 +405,7 @@ def run_phase_c(
     horizon30_reasons = df.filter(pl.col("pretrade_valid")).group_by("reason_30s").len().sort("len", descending=True).to_dicts()
 
     report = {
-        "schema_version": "v3_receipt_time",
+        "schema_version": SCHEMA_VERSION,
         "time_basis": "collector receipt milliseconds",
         "train_range": {"start": start, "end": end, "n_days": len(dates)},
         "total_trades": df.height,

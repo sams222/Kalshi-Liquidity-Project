@@ -1,5 +1,5 @@
 {
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "time_basis": "collector receipt milliseconds",
   "date_utc": "2026-10-03",
   "market_ticker": "KXETH15M-26OCT030515-15",
@@ -28,34 +28,34 @@
   },
   "horizons": {
     "5s": {
-      "n_trades": 3020,
-      "total_contracts": 101179.55,
-      "es_trade_mean_cents": 0.3650331125827813,
-      "as_trade_mean_cents": 0.3792549668874169,
-      "rs_trade_mean_cents": -0.01422185430463558,
-      "es_contract_mean_cents": 0.5143568290232552,
-      "as_contract_mean_cents": 0.6763789866628164,
-      "rs_contract_mean_cents": -0.1620221576395612
+      "n_trades": 3017,
+      "total_contracts": 100597.55,
+      "es_trade_mean_cents": 0.36534637056678815,
+      "as_trade_mean_cents": 0.3795657938349351,
+      "rs_trade_mean_cents": -0.014219423268146979,
+      "es_contract_mean_cents": 0.5170433325662495,
+      "as_contract_mean_cents": 0.679154924747171,
+      "rs_contract_mean_cents": -0.16211159218092164
     },
     "30s": {
-      "n_trades": 2739,
-      "total_contracts": 56064.32,
-      "es_trade_mean_cents": 0.38413654618473864,
-      "as_trade_mean_cents": 0.23245710113180001,
-      "rs_trade_mean_cents": 0.1516794450529387,
-      "es_contract_mean_cents": 0.6044099527114567,
-      "as_contract_mean_cents": 0.46909112604950903,
-      "rs_contract_mean_cents": 0.13531882666194775
+      "n_trades": 2732,
+      "total_contracts": 55900.34,
+      "es_trade_mean_cents": 0.3848828696925327,
+      "as_trade_mean_cents": 0.2333089311859444,
+      "rs_trade_mean_cents": 0.15157393850658826,
+      "es_contract_mean_cents": 0.6057626483130509,
+      "as_contract_mean_cents": 0.4716440186231427,
+      "rs_contract_mean_cents": 0.1341186296899084
     },
     "300s": {
-      "n_trades": 904,
-      "total_contracts": 23077.519999999997,
-      "es_trade_mean_cents": 0.6645464601769911,
-      "as_trade_mean_cents": 0.2290929203539829,
-      "rs_trade_mean_cents": 0.4354535398230084,
-      "es_contract_mean_cents": 0.8358419362219165,
-      "as_contract_mean_cents": -0.12652791547791883,
-      "rs_contract_mean_cents": 0.9623698516998348
+      "n_trades": 879,
+      "total_contracts": 22758.34,
+      "es_trade_mean_cents": 0.6697952218430034,
+      "as_trade_mean_cents": 0.3649032992036409,
+      "rs_trade_mean_cents": 0.30489192263936243,
+      "es_contract_mean_cents": 0.8398452611218568,
+      "as_contract_mean_cents": -0.0122501245697172,
+      "rs_contract_mean_cents": 0.852095385691574
     }
   },
   "artifacts": {

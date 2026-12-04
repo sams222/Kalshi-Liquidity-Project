@@ -1,0 +1,75 @@
+{
+  "schema_version": "v4_continuous_valid_book",
+  "regenerated_after_integration": true,
+  "date_range": [
+    "2026-10-13",
+    "2026-11-06"
+  ],
+  "period_definition": "one market's observed trading window within the requested dates (not necessarily its complete lifetime)",
+  "buy_sell": "taker bought YES = buy, taker sold YES = sell (exchange-reported taker side)",
+  "eligibility": ">= 15 markets and >= 200 trades per series",
+  "n_series_fitted": 39,
+  "n_markets": 1187,
+  "pooled_trade_weighted_pin": 0.30182514936613425,
+  "outcome_test": {
+    "n_markets": 1115,
+    "n_dates": 25,
+    "share_yes": 0.3417040358744395,
+    "models": {
+      "open_price": {
+        "brier": 0.12659011880000112,
+        "logloss": 0.39102925692029766,
+        "auc": 0.8905951640241155,
+        "coef": [
+          1.116179841477359
+        ]
+      },
+      "open_price+news": {
+        "brier": 0.12553168369269058,
+        "logloss": 0.38825686090745554,
+        "auc": 0.8931518948414827,
+        "coef": [
+          1.1167516610390014,
+          0.36893067182949535
+        ]
+      },
+      "last_price": {
+        "brier": 0.06594253107534027,
+        "logloss": 0.20974289417286784,
+        "auc": 0.9688829768213577,
+        "coef": [
+          1.460642528283841
+        ]
+      },
+      "last_price+news": {
+        "brier": 0.0667310569762678,
+        "logloss": 0.2120364879920536,
+        "auc": 0.9683001137119441,
+        "coef": [
+          1.467764690335584,
+          -0.1094709768886733
+        ]
+      }
+    },
+    "confident_news_markets": 372,
+    "confident_news_hit_rate": 0.5268817204301075,
+    "open_price_hit_rate_same_markets": 0.6801075268817204,
+    "news_coef_open_spec_ci95": [
+      0.1147634720718418,
+      0.633090004162371
+    ]
+  },
+  "cost_link": {
+    "available": true,
+    "n_series": 26,
+    "spearman_pin_vs_as": -0.24376068376068374,
+    "p_value_pin_vs_as": 0.2301328748593555,
+    "spearman_pin_vs_net_rs": 0.23282051282051283,
+    "p_value_pin_vs_net_rs": 0.2523807380778745
+  },
+  "limitations": [
+    "EKOP assumes constant uninformed arrival rates within a series; markets with very different activity levels can be read as news.",
+    "Order flow over a market's whole life overlaps with information revealed in late prices, so the last-price spec is the stricter test.",
+    "Few series in the cost link, so the rank correlation has low power."
+  ]
+}

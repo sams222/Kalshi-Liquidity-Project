@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
+from batch import SCHEMA_VERSION
+
 from charts import plot_pilot_markout_curve
 from markouts import DEFAULT_HORIZONS_SEC, MarkoutRow, build_markouts, validate_against_ticker
 from reconstruct import reconstruct_zst_file
@@ -92,7 +94,7 @@ def run_pilot(
             horizon_summary[f"{h}s"] = {"n_trades": 0}
 
     summary = {
-        "schema_version": "v3_receipt_time",
+        "schema_version": SCHEMA_VERSION,
         "time_basis": "collector receipt milliseconds",
         "date_utc": date_utc,
         "market_ticker": market_ticker,

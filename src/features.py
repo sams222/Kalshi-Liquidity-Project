@@ -85,20 +85,25 @@ class MarketFeatureIndex:
         self,
         market_ticker: str,
         series_ticker: str,
-        bbo_valid: pl.DataFrame,
+        bbo: pl.DataFrame,
         trades: pl.DataFrame,
         close_ts_ms: int | None = None,
         metadata_observed_at_ms: int | None = None,
     ) -> None:
         self.market_ticker = market_ticker
         self.series_ticker = series_ticker
-        self.b_ts: list[int] = bbo_valid["ts_ms"].to_list()
-        self.b_seg: list[int] = bbo_valid["segment_id"].to_list()
-        self.b_mid: list[float] = bbo_valid["midpoint_cents"].to_list()
-        self.b_bid: list[float] = bbo_valid["best_bid_cents"].to_list()
-        self.b_ask: list[float] = bbo_valid["best_ask_cents"].to_list()
-        self.b_bd: list[float] = bbo_valid["bid_depth_contracts"].to_list()
-        self.b_ad: list[float] = bbo_valid["ask_depth_contracts"].to_list()
+        # All BBO states, invalid ones included, so backward searches cannot jump across an outage.
+        self.b_ts: list[int] = bbo["ts_ms"].to_list()
+        self.b_seg: list[int] = bbo["segment_id"].to_list()
+        self.b_mid: list[float | None] = bbo["midpoint_cents"].to_list()
+        self.b_bid: list[float | None] = bbo["best_bid_cents"].to_list()
+        self.b_ask: list[float | None] = bbo["best_ask_cents"].to_list()
+        self.b_bd: list[float] = bbo["bid_depth_contracts"].to_list()
+        self.b_ad: list[float] = bbo["ask_depth_contracts"].to_list()
+        self.b_end: list[int | None] = bbo["segment_end_ms"].to_list()
+        self.b_valid: list[bool] = [
+            bool(v) and m is not None for v, m in zip(bbo["valid_book"].to_list(), self.b_mid)
+        ]
         self.t_ts: list[int] = trades["ts_ms"].to_list() if trades.height else []
         t_sz: list[float] = trades["size_contracts"].to_list() if trades.height else []
         t_dir: list[int] = trades["taker_direction"].to_list() if trades.height else []
@@ -110,11 +115,15 @@ class MarketFeatureIndex:
         n_b = len(self.b_ts)
         self.pref_b_sq = [0.0] * (n_b + 1)
         self.seg_first_idx: dict[int, int] = {}
+        self.invalid_prefix = [0]
+        self.last_invalid = [-1]
         for i in range(n_b):
+            self.invalid_prefix.append(self.invalid_prefix[-1] + int(not self.b_valid[i]))
+            self.last_invalid.append(i if not self.b_valid[i] else self.last_invalid[-1])
             seg_i = self.b_seg[i]
             if seg_i not in self.seg_first_idx:
                 self.seg_first_idx[seg_i] = i
-            if i > 0 and self.b_seg[i - 1] == seg_i:
+            if i > 0 and self.b_seg[i - 1] == seg_i and self.b_valid[i] and self.b_valid[i - 1]:
                 d_m = self.b_mid[i] - self.b_mid[i - 1]
                 self.pref_b_sq[i + 1] = self.pref_b_sq[i] + d_m * d_m
             else:
@@ -152,13 +161,29 @@ class MarketFeatureIndex:
 
         Uses only BBO states and trades received strictly before the decision
         time (or at/before ``decision_ts - decision_lag_ms`` when lagged).
+        Returns None unless the book was continuously valid, in one segment, from
+        the decision state through ``decision_ts``. Trailing windows never reach
+        back past the most recent invalid state.
         """
         b_idx, t_hi, cutoff_ms = state if state is not None else self.state_index(decision_ts, decision_lag_ms)
         if b_idx < 0:
             return None
-        b_ts, b_seg, b_mid = self.b_ts, self.b_seg, self.b_mid
+        b_ts, b_seg, b_mid, b_valid = self.b_ts, self.b_seg, self.b_mid, self.b_valid
+
+        act_idx = bisect.bisect_left(b_ts, decision_ts) - 1
+        end_ms = self.b_end[b_idx]
+        if (
+            not b_valid[b_idx]
+            or end_ms is None
+            or decision_ts >= end_ms
+            or act_idx < b_idx
+            or b_seg[act_idx] != b_seg[b_idx]
+            or self.invalid_prefix[act_idx + 1] != self.invalid_prefix[b_idx + 1]
+        ):
+            return None
 
         seg = b_seg[b_idx]
+        history_start = max(self.seg_first_idx[seg], self.last_invalid[b_idx + 1] + 1)
         m_t = b_mid[b_idx]
         yb = self.b_bid[b_idx]
         ya = self.b_ask[b_idx]
@@ -174,7 +199,7 @@ class MarketFeatureIndex:
         opp_depth = ad if quote_side == 1 else bd
 
         idx_5s = bisect.bisect_right(b_ts, cutoff_ms - 5_000) - 1
-        if idx_5s >= 0 and b_seg[idx_5s] == seg:
+        if idx_5s >= history_start and b_valid[idx_5s] and b_seg[idx_5s] == seg:
             ret_5s = m_t - b_mid[idx_5s]
             dir_ret_5s = (-quote_side) * ret_5s
             abs_ret_5s = abs(ret_5s)
@@ -183,7 +208,7 @@ class MarketFeatureIndex:
             abs_ret_5s = float("nan")
 
         idx_30s = bisect.bisect_right(b_ts, cutoff_ms - 30_000) - 1
-        if idx_30s >= 0 and b_seg[idx_30s] == seg:
+        if idx_30s >= history_start and b_valid[idx_30s] and b_seg[idx_30s] == seg:
             ret_30s = m_t - b_mid[idx_30s]
             dir_ret_30s = (-quote_side) * ret_30s
             abs_ret_30s = abs(ret_30s)
@@ -192,7 +217,7 @@ class MarketFeatureIndex:
             abs_ret_30s = float("nan")
 
         idx_60s_lo = bisect.bisect_left(b_ts, cutoff_ms - 60_000)
-        seg_lo = max(idx_60s_lo, self.seg_first_idx[seg])
+        seg_lo = max(idx_60s_lo, history_start)
         n_updates = max(b_idx - seg_lo + 1, 0)
         if n_updates >= 2:
             sq_diffs = self.pref_b_sq[b_idx + 1] - self.pref_b_sq[seg_lo + 1]
@@ -200,7 +225,7 @@ class MarketFeatureIndex:
         else:
             vol_60s = 0.0
 
-        t_lo = bisect.bisect_left(self.t_ts, cutoff_ms - 30_000)
+        t_lo = bisect.bisect_left(self.t_ts, max(cutoff_ms - 30_000, b_ts[history_start] + 1))
         t_lo = min(t_lo, t_hi)
         prior_cnt = t_hi - t_lo
         prior_vol = self.pref_sz[t_hi] - self.pref_sz[t_lo]
@@ -209,7 +234,7 @@ class MarketFeatureIndex:
 
         # Metadata close time only once observed (kept for continuity with v1 features)
         c_ms, o_ms = self.meta_close_ms, self.meta_obs_ms
-        if c_ms is not None and o_ms is not None and o_ms <= decision_ts and c_ms >= decision_ts:
+        if c_ms is not None and o_ms is not None and o_ms <= cutoff_ms and c_ms >= decision_ts:
             ttc = (c_ms - decision_ts) / 1000.0
             has_ttc = 1.0
         else:
@@ -249,11 +274,9 @@ class MarketFeatureIndex:
         }
 
 
-def valid_bbo(bbo_df: pl.DataFrame) -> pl.DataFrame:
-    return (
-        bbo_df.filter(pl.col("valid_book") & pl.col("midpoint_cents").is_not_null())
-        .sort(["market_ticker", "ts_ms", "segment_id", "seq"])
-    )
+def sorted_bbo(bbo_df: pl.DataFrame) -> pl.DataFrame:
+    """All BBO states in time order. Invalid states are kept so lookups cannot bridge an outage."""
+    return bbo_df.sort(["market_ticker", "ts_ms", "segment_id", "seq"])
 
 
 def build_market_indexes(
@@ -264,7 +287,7 @@ def build_market_indexes(
     series_by_market: dict[str, str] | None = None,
 ) -> dict[str, MarketFeatureIndex]:
     """Build a ``MarketFeatureIndex`` per market from one day's processed tables."""
-    bbo_v = valid_bbo(bbo_df)
+    bbo_v = sorted_bbo(bbo_df)
     tr_sorted = trades_df.sort(["market_ticker", "ts_ms", "seq"])
     if markets is not None:
         keep = list(markets)
@@ -356,6 +379,8 @@ def compute_day_features(
             out_rows.append(row)
 
     return pl.DataFrame(out_rows)
+
+
 def build_features_for_dates(
     dates: Sequence[str],
     processed_dir: Path,

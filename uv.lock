@@ -162,6 +162,7 @@ dependencies = [
     { name = "polars" },
     { name = "pyarrow" },
     { name = "scikit-learn" },
+    { name = "scipy" },
 ]
 
 [package.dev-dependencies]
@@ -176,6 +177,7 @@ requires-dist = [
     { name = "polars", specifier = ">=1.10" },
     { name = "pyarrow", specifier = ">=18.0" },
     { name = "scikit-learn", specifier = ">=1.5" },
+    { name = "scipy", specifier = ">=1.13" },
 ]
 
 [package.metadata.requires-dev]

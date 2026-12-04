@@ -11,9 +11,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
+from accounting import FEE_SCHEDULE_EFFECTIVE, OFFICIAL_SCHEDULE, STRESS_MAKER_SCHEDULE, add_fill_accounting
 from batch import SCHEMA_VERSION, _iter_dates
+from comparison import matched_comparison, plot_matched_differences
 from fees import MAKER_FEE_COEF
-from research import cluster_bootstrap_mean
+from research import cluster_bootstrap_mean, load_partitioned_markouts
 from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split, predicted_edge_cents, realized_fee_cents
 
 
@@ -162,34 +164,14 @@ def plot_retention_curve(
     frozen_thr: float,
     date_label: str,
     out_path: Path,
+    matched: dict,
     fee_coef: float = MAKER_FEE_COEF,
 ) -> dict:
     """Phase E retention-vs-edge curve comparing ML filter, spread filter, imbalance filter, and random."""
-    spread = test_df["spread_cents"].to_numpy()
-    imb = test_df["maker_side_imbalance"].to_numpy()
-    ret_pcts = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-
-    def sweep_by_score(score: np.ndarray) -> list[dict]:
-        pts = []
-        for p in ret_pcts:
-            if p == 100:
-                mask = np.ones(len(score), dtype=bool)
-            else:
-                q = np.percentile(score, 100 - p)
-                mask = score >= q
-            m = filter_metrics(test_df, mask, fee_coef)
-            m["target_pct"] = p
-            pts.append(m)
-        return pts
-
-    ml_pts = sweep_by_score(pred_edge)
-    spread_pts = sweep_by_score(spread)
-    imb_pts = sweep_by_score(imb)
-
-    # Random retention benchmark (seed 42)
-    rng = np.random.default_rng(42)
-    rand_score = rng.random(test_df.height)
-    rand_pts = sweep_by_score(rand_score)
+    ml_pts = [point["policies"]["ml"] for point in matched["curve"]]
+    spread_pts = [point["policies"]["spread"] for point in matched["curve"]]
+    imb_pts = [point["policies"]["imbalance"] for point in matched["curve"]]
+    rand_pts = [point["policies"]["random"] for point in matched["curve"]]
 
     frozen_res = filter_metrics(test_df, pred_edge >= frozen_thr, fee_coef)
     baseline_all = filter_metrics(test_df, np.ones(test_df.height, dtype=bool), fee_coef)
@@ -240,7 +222,7 @@ def plot_retention_curve(
     ax2.grid(alpha=0.25)
 
     fig.suptitle(
-        f"Phase E Historical Fill-Filtering Experiment ({date_label} Previously Inspected Test)\n"
+        f"Phase E Matched-Count Fill-Filtering Experiment ({date_label} Previously Inspected Test)\n"
         f"LIMITATION: Historical fill-filter proxy only (no queue position, fill probability, or executable P&L claimed)",
         fontsize=10,
     )
@@ -257,6 +239,47 @@ def plot_retention_curve(
         "spread_curve": spread_pts,
         "random_curve": rand_pts,
     }
+
+
+def accounting_fee_scenarios(
+    test_df: pl.DataFrame,
+    policy_b_mask: np.ndarray,
+    processed_dir: Path,
+    dates: list[str],
+) -> list[dict]:
+    """Net-of-fee Policy A vs B using the accounting library (official and stress maker fees).
+
+    Feature rows do not carry the execution price, so it is joined back from fills_with_markouts
+    on (date_utc, trade_id). Rows that fail to match are reported, not dropped silently.
+    """
+    prices = (
+        load_partitioned_markouts(processed_dir, dates)
+        .select("date_utc", "trade_id", "yes_price_cents")
+        .unique(subset=["date_utc", "trade_id"], keep="first")
+    )
+    base = test_df.drop("yes_price_cents", strict=False)  # take the price from the fills table, as on main
+    df = base.with_columns(pl.Series("_policy_b", policy_b_mask)).join(
+        prices, on=["date_utc", "trade_id"], how="left"
+    )
+    n_unmatched = int(df["yes_price_cents"].is_null().sum())
+    df = add_fill_accounting(df, horizons_sec=(30,))
+    out = []
+    for label, fee_col, net_col in (
+        ("official", "maker_fee_cents", "net_rs_30s_cents"),
+        ("stress_all_series_0.0175", "maker_fee_stress_cents", "net_rs_30s_stress_cents"),
+    ):
+        from accounting import FEE_ROUNDING_NOTE
+        row: dict = {"fee_rounding_limitation": FEE_ROUNDING_NOTE, "maker_fee_scenario": label, "fee_schedule_effective": FEE_SCHEDULE_EFFECTIVE, "unmatched_price_rows": n_unmatched}
+        for pol, sub in (("policy_a", df), ("policy_b", df.filter(pl.col("_policy_b")))):
+            sub = sub.filter(pl.col(net_col).is_not_null())
+            w = sub["size_contracts"]
+            row[f"{pol}_n_trades"] = sub.height
+            row[f"{pol}_mean_maker_fee_cw"] = float((sub[fee_col] * w).sum() / w.sum()) if sub.height else float("nan")
+            row[f"{pol}_net_rs_tw"] = float(sub[net_col].mean()) if sub.height else float("nan")
+            row[f"{pol}_net_rs_cw"] = float((sub[net_col] * w).sum() / w.sum()) if sub.height else float("nan")
+            row[f"{pol}_net_total_dollars"] = float((sub[net_col] * w).sum() / 100.0)
+        out.append(row)
+    return out
 
 
 def evaluate_test(
@@ -308,9 +331,12 @@ def evaluate_test(
     plot_decile_calibration(deciles, best_name, date_label, results_dir / "phase_d_decile_calibration.png")
 
     pred_edge = predicted_edge_cents(test_df, best_pred, fee_coef)
+    matched = matched_comparison(test_df, pred_edge, frozen_thr)
+    plot_matched_differences(matched, date_label, results_dir / "phase_e_matched_differences.png")
     econ = plot_retention_curve(
-        test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png", fee_coef
+        test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png", matched, fee_coef
     )
+    econ["matched_retention"] = matched
     placebo = random_filter_placebo(test_df, pred_edge >= frozen_thr, fee_coef)
 
     # Fee scenarios: no maker fee (multiplier 0) vs Kalshi's maker schedule (multiplier 1).
@@ -332,6 +358,8 @@ def evaluate_test(
             }
         )
 
+    accounting_scenarios = accounting_fee_scenarios(test_df, pred_edge >= frozen_thr, processed_dir, test_dates)
+
     report = {
         "schema_version": SCHEMA_VERSION,
         "time_basis": "collector receipt milliseconds",
@@ -346,6 +374,7 @@ def evaluate_test(
         "deciles": deciles,
         "economic_evaluation": econ,
         "fee_scenarios": fee_scenarios,
+        "accounting_fee_scenarios": accounting_scenarios,
         "random_filter_placebo": placebo,
         "features_version": frozen_cfg.get("features_version"),
         "maker_fee_coef": fee_coef,
@@ -370,6 +399,11 @@ def main() -> None:
     print(f"Policy A (all fills): n={pa['n_trades']:,} RS_tw={pa['rs_tw']:+.3f}c Total$={pa['total_rs_contract_cents']/100:.2f}")
     print(f"Policy B (frozen):    n={pb['n_trades']:,} ({pb['retention_trades']*100:.1f}%) RS_tw={pb['rs_tw']:+.3f}c Total$={pb['total_rs_contract_cents']/100:.2f}")
     print(f"Net of maker fee:     A={pa['net_rs_tw']:+.3f}c  B={pb['net_rs_tw']:+.3f}c")
+    for sc in rep["accounting_fee_scenarios"]:
+        print(
+            f"  maker fee {sc['maker_fee_scenario']:26s} A net RS_cw={sc['policy_a_net_rs_cw']:+.3f}c "
+            f"B net RS_cw={sc['policy_b_net_rs_cw']:+.3f}c (unmatched prices: {sc['unmatched_price_rows']})"
+        )
     pl_ = rep["random_filter_placebo"]
     if "p_value_rs" in pl_:
         print(f"Placebo: frozen RS {pl_['frozen_rs_tw']:+.3f}c vs random p95 {pl_['random_rs_tw_p95']:+.3f}c (p={pl_['p_value_rs']:.4f}); "

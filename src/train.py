@@ -103,7 +103,8 @@ def filter_metrics(df: pl.DataFrame, mask: np.ndarray, fee_coef: float = MAKER_F
     """Compute economic summary for retained fills under a boolean mask.
 
     ``rs_*`` fields are pre-fee; ``net_rs_*`` subtract the maker fee schedule
-    (``fee_coef``) at each fill's trade price.
+    (``fee_coef``) at each fill's trade price, and are omitted when the frame
+    has no ``yes_price_cents`` column.
     """
     n_tot = df.height
     n_ret = int(mask.sum())
@@ -116,8 +117,7 @@ def filter_metrics(df: pl.DataFrame, mask: np.ndarray, fee_coef: float = MAKER_F
     as_vals = sub["as_30s_cents"].to_numpy()
     rs_vals = sub["rs_30s_cents"].to_numpy()
     w = sub["size_contracts"].to_numpy()
-    net_vals = rs_vals - realized_fee_cents(sub, fee_coef)
-    return {
+    out = {
         "n_trades": n_ret,
         "retention_trades": n_ret / n_tot,
         "retention_contracts": ret_w / tot_w if tot_w > 0 else 0.0,
@@ -127,10 +127,13 @@ def filter_metrics(df: pl.DataFrame, mask: np.ndarray, fee_coef: float = MAKER_F
         "rs_tw": float(rs_vals.mean()),
         "rs_cw": float(np.average(rs_vals, weights=w)) if ret_w > 0 else 0.0,
         "total_rs_contract_cents": float(np.sum(rs_vals * w)),
-        "net_rs_tw": float(net_vals.mean()),
-        "net_rs_cw": float(np.average(net_vals, weights=w)) if ret_w > 0 else 0.0,
-        "total_net_rs_contract_cents": float(np.sum(net_vals * w)),
     }
+    if "yes_price_cents" in sub.columns:
+        net_vals = rs_vals - realized_fee_cents(sub, fee_coef)
+        out["net_rs_tw"] = float(net_vals.mean())
+        out["net_rs_cw"] = float(np.average(net_vals, weights=w)) if ret_w > 0 else 0.0
+        out["total_net_rs_contract_cents"] = float(np.sum(net_vals * w))
+    return out
 
 
 def load_or_build_split(

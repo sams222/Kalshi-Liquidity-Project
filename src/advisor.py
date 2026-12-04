@@ -141,6 +141,8 @@ def build_market_replay(
             f["series_ticker"] = series
             f["bbo_i"] = b_i
             rows.append(f)
+    if not rows:
+        raise ValueError(f"No valid book for {market} on {date_utc}")
     feat = pl.DataFrame(rows)
 
     # Mask out decision points that fall inside invalid-book stretches.

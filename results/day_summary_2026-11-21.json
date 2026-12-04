@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-11-21",
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "reconstruction_stats": {
     "total_lines": 1473669,
     "sessions_seen": 24,
@@ -10,7 +10,7 @@
     "seq_gaps": 0,
     "trades_parsed": 11739,
     "duplicate_trade_ids": 0,
-    "bbo_rows_emitted": 128762,
+    "bbo_rows_emitted": 128852,
     "metadata_markets": 186293
   },
   "ticker_validation": {
@@ -27,10 +27,10 @@
     "pretrade_one_sided": 147
   },
   "valid_30s_overall": {
-    "n_trades": 9664,
-    "es_mean": 1.0819536423841059,
-    "as_mean": 0.825351821192053,
-    "rs_mean": 0.2566018211920529
+    "n_trades": 9644,
+    "es_mean": 1.0766798009124845,
+    "as_mean": 0.804769805060141,
+    "rs_mean": 0.27190999585234343
   },
   "top_series": [
     {
@@ -93,11 +93,11 @@
       "total_trades": 825,
       "unique_markets": 1,
       "pretrade_valid_trades": 812,
-      "valid_30s_trades": 542,
-      "valid_30s_contracts": 8503.74,
-      "es_30s_mean": 2.609778597785978,
-      "as_30s_mean": 3.106088560885609,
-      "rs_30s_mean": -0.496309963099631
+      "valid_30s_trades": 530,
+      "valid_30s_contracts": 8302.34,
+      "es_30s_mean": 2.6358490566037736,
+      "as_30s_mean": 2.7858490566037735,
+      "rs_30s_mean": -0.15
     },
     {
       "series_ticker": "KXBTC50VS100",
@@ -115,11 +115,11 @@
       "total_trades": 389,
       "unique_markets": 6,
       "pretrade_valid_trades": 373,
-      "valid_30s_trades": 352,
-      "valid_30s_contracts": 38971.22,
-      "es_30s_mean": 1.2059659090909092,
-      "as_30s_mean": 0.9133522727272727,
-      "rs_30s_mean": 0.29261363636363635
+      "valid_30s_trades": 346,
+      "valid_30s_contracts": 38123.86,
+      "es_30s_mean": 1.176300578034682,
+      "as_30s_mean": 0.9161849710982659,
+      "rs_30s_mean": 0.26011560693641617
     },
     {
       "series_ticker": "KXNBA3PT",

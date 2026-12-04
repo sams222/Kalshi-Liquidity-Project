@@ -15,7 +15,7 @@ import polars as pl
 from markouts import DEFAULT_HORIZONS_SEC, MarkoutRow, build_markouts, validate_against_ticker
 from reconstruct import ReconstructedDay, SIZE_SCALE, reconstruct_zst_file, ticks_to_cents
 
-SCHEMA_VERSION = "v3_receipt_time"
+SCHEMA_VERSION = "v4_continuous_valid_book"
 
 
 def verify_manifest_sha256(zst_path: Path, manifest_path: Path) -> bool:
