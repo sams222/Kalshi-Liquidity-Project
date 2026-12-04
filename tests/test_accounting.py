@@ -187,11 +187,10 @@ def test_duplicate_trade_time_ties_missing_horizon_and_seq_gap() -> None:
     assert r.pretrade_mid_cents == pytest.approx(50.0)
     assert r.es_cents == pytest.approx(2.0)
 
-    # 5s horizon valid (mid at base+5000 -> 56.0? wait trade at base+1000, +5s = base+6000 -> mid=56.0)
-    assert r.horizon_valid[5] is True
-    assert r.future_mid_cents[5] == pytest.approx(56.0)
-    assert r.as_cents[5] == pytest.approx(6.0)
-    assert r.rs_cents[5] == pytest.approx(-4.0)
+    # Endpoints recover, but the intervening one-sided book invalidates the label.
+    assert r.horizon_valid[5] is False
+    assert r.horizon_reason[5] == "invalid_interval"
+    assert r.future_mid_cents[5] is None
 
     # 30s and 300s horizons invalidated by sequence gap at +20s, never leaked from resnapshot
     assert r.horizon_valid[30] is False

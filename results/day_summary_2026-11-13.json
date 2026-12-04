@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-11-13",
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "reconstruction_stats": {
     "total_lines": 2050212,
     "sessions_seen": 25,
@@ -10,7 +10,7 @@
     "seq_gaps": 0,
     "trades_parsed": 52358,
     "duplicate_trade_ids": 0,
-    "bbo_rows_emitted": 253768,
+    "bbo_rows_emitted": 254071,
     "metadata_markets": 201708
   },
   "ticker_validation": {
@@ -27,10 +27,10 @@
     "pretrade_one_sided": 858
   },
   "valid_30s_overall": {
-    "n_trades": 43571,
-    "es_mean": 0.628556838263983,
-    "as_mean": 0.15508824676964036,
-    "rs_mean": 0.4734685914943427
+    "n_trades": 43566,
+    "es_mean": 0.6265746224119728,
+    "as_mean": 0.15497980076206216,
+    "rs_mean": 0.4715948216499106
   },
   "top_series": [
     {

@@ -57,12 +57,12 @@ def compute_day_features(
     if valid.height == 0:
         return pl.DataFrame()
 
-    # Index valid BBO timelines per market
+    # Keep invalid states so backwards searches cannot jump across an outage.
     bbo_valid = (
-        bbo_df.filter(pl.col("valid_book") & pl.col("midpoint_cents").is_not_null())
+        bbo_df
         .sort(["market_ticker", "ts_ms", "segment_id", "seq"])
     )
-    bbo_by_mkt: dict[str, tuple[list[int], list[int], list[float], list[float], list[float], list[float], list[float]]] = {}
+    bbo_by_mkt: dict[str, tuple] = {}
     for mt, grp in bbo_valid.group_by("market_ticker", maintain_order=True):
         key = mt[0] if isinstance(mt, tuple) else mt
         bbo_by_mkt[key] = (
@@ -73,6 +73,8 @@ def compute_day_features(
             grp["best_ask_cents"].to_list(),
             grp["bid_depth_contracts"].to_list(),
             grp["ask_depth_contracts"].to_list(),
+            grp["valid_book"].to_list(),
+            grp["segment_end_ms"].to_list(),
         )
 
     # Index trades per market for strictly-prior activity windows
@@ -101,7 +103,7 @@ def compute_day_features(
         bbo_data = bbo_by_mkt.get(mt)
         if bbo_data is None:
             continue
-        b_ts, b_seg, b_mid, b_bid, b_ask, b_bd, b_ad = bbo_data
+        b_ts, b_seg, b_mid, b_bid, b_ask, b_bd, b_ad, b_valid, b_end = bbo_data
         t_data = tr_by_mkt.get(mt, ([], [], []))
         t_ts, t_sz, t_dir = t_data
         close_ts_ms, obs_ms = meta_by_mkt.get(mt, (None, None))
@@ -110,11 +112,15 @@ def compute_day_features(
         n_b = len(b_ts)
         pref_b_sq = [0.0] * (n_b + 1)
         seg_first_idx: dict[int, int] = {}
+        invalid_prefix = [0]
+        last_invalid = [-1]
         for i in range(n_b):
+            invalid_prefix.append(invalid_prefix[-1] + int(not b_valid[i]))
+            last_invalid.append(i if not b_valid[i] else last_invalid[-1])
             seg_i = b_seg[i]
             if seg_i not in seg_first_idx:
                 seg_first_idx[seg_i] = i
-            if i > 0 and b_seg[i - 1] == seg_i:
+            if i > 0 and b_seg[i - 1] == seg_i and b_valid[i] and b_valid[i - 1]:
                 d_m = b_mid[i] - b_mid[i - 1]
                 pref_b_sq[i + 1] = pref_b_sq[i] + d_m * d_m
             else:
@@ -145,7 +151,20 @@ def compute_day_features(
             if b_idx < 0:
                 continue
 
+            fill_idx = bisect.bisect_left(b_ts, trade_ts) - 1
+            if (
+                not b_valid[b_idx]
+                or b_mid[b_idx] is None
+                or b_end[b_idx] is None
+                or trade_ts >= b_end[b_idx]
+                or fill_idx < b_idx
+                or b_seg[fill_idx] != b_seg[b_idx]
+                or invalid_prefix[fill_idx + 1] != invalid_prefix[b_idx + 1]
+            ):
+                continue
+
             seg = b_seg[b_idx]
+            history_start = max(seg_first_idx[seg], last_invalid[b_idx + 1] + 1)
             m_t = b_mid[b_idx]
             yb = b_bid[b_idx]
             ya = b_ask[b_idx]
@@ -163,7 +182,7 @@ def compute_day_features(
 
             # Trailing 5s and 30s midpoint in same segment
             idx_5s = bisect.bisect_right(b_ts, cutoff_ms - 5_000) - 1
-            if idx_5s >= 0 and b_seg[idx_5s] == seg:
+            if idx_5s >= history_start and b_valid[idx_5s] and b_seg[idx_5s] == seg:
                 ret_5s = m_t - b_mid[idx_5s]
                 dir_ret_5s = (-quote_side) * ret_5s
                 abs_ret_5s = abs(ret_5s)
@@ -172,7 +191,7 @@ def compute_day_features(
                 abs_ret_5s = float("nan")
 
             idx_30s = bisect.bisect_right(b_ts, cutoff_ms - 30_000) - 1
-            if idx_30s >= 0 and b_seg[idx_30s] == seg:
+            if idx_30s >= history_start and b_valid[idx_30s] and b_seg[idx_30s] == seg:
                 ret_30s = m_t - b_mid[idx_30s]
                 dir_ret_30s = (-quote_side) * ret_30s
                 abs_ret_30s = abs(ret_30s)
@@ -182,7 +201,7 @@ def compute_day_features(
 
             # Trailing 60s volatility in same segment (O(1) via prefix sums)
             idx_60s_lo = bisect.bisect_left(b_ts, cutoff_ms - 60_000)
-            seg_lo = max(idx_60s_lo, seg_first_idx[seg])
+            seg_lo = max(idx_60s_lo, history_start)
             n_updates = max(b_idx - seg_lo + 1, 0)
             if n_updates >= 2:
                 sq_diffs = pref_b_sq[b_idx + 1] - pref_b_sq[seg_lo + 1]
@@ -191,7 +210,7 @@ def compute_day_features(
                 vol_60s = 0.0
 
             # Trailing 30s trade activity strictly before cutoff
-            t_lo = bisect.bisect_left(t_ts, cutoff_ms - 30_000)
+            t_lo = bisect.bisect_left(t_ts, max(cutoff_ms - 30_000, b_ts[history_start] + 1))
             t_lo = min(t_lo, t_hi)
             prior_cnt = t_hi - t_lo
             prior_vol = pref_sz[t_hi] - pref_sz[t_lo]
@@ -199,7 +218,7 @@ def compute_day_features(
             prior_scnt = pref_signed_cnt[t_hi] - pref_signed_cnt[t_lo]
 
             # Point-in-time close time
-            if close_ts_ms is not None and obs_ms is not None and obs_ms <= trade_ts and close_ts_ms >= trade_ts:
+            if close_ts_ms is not None and obs_ms is not None and obs_ms <= cutoff_ms and close_ts_ms >= trade_ts:
                 ttc = (close_ts_ms - trade_ts) / 1000.0
                 has_ttc = 1.0
             else:

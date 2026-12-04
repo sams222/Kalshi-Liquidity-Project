@@ -12,6 +12,7 @@ import numpy as np
 import polars as pl
 
 from batch import SCHEMA_VERSION, _iter_dates
+from comparison import matched_comparison, plot_matched_differences
 from features import FEATURE_COLUMNS
 from research import cluster_bootstrap_mean
 from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split
@@ -114,33 +115,13 @@ def plot_retention_curve(
     frozen_thr: float,
     date_label: str,
     out_path: Path,
+    matched: dict,
 ) -> dict:
     """Phase E retention-vs-edge curve comparing ML filter, spread filter, imbalance filter, and random."""
-    spread = test_df["spread_cents"].to_numpy()
-    imb = test_df["maker_side_imbalance"].to_numpy()
-    ret_pcts = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-
-    def sweep_by_score(score: np.ndarray) -> list[dict]:
-        pts = []
-        for p in ret_pcts:
-            if p == 100:
-                mask = np.ones(len(score), dtype=bool)
-            else:
-                q = np.percentile(score, 100 - p)
-                mask = score >= q
-            m = filter_metrics(test_df, mask)
-            m["target_pct"] = p
-            pts.append(m)
-        return pts
-
-    ml_pts = sweep_by_score(pred_edge)
-    spread_pts = sweep_by_score(spread)
-    imb_pts = sweep_by_score(imb)
-
-    # Random retention benchmark (seed 42)
-    rng = np.random.default_rng(42)
-    rand_score = rng.random(test_df.height)
-    rand_pts = sweep_by_score(rand_score)
+    ml_pts = [point["policies"]["ml"] for point in matched["curve"]]
+    spread_pts = [point["policies"]["spread"] for point in matched["curve"]]
+    imb_pts = [point["policies"]["imbalance"] for point in matched["curve"]]
+    rand_pts = [point["policies"]["random"] for point in matched["curve"]]
 
     frozen_res = filter_metrics(test_df, pred_edge >= frozen_thr)
     baseline_all = filter_metrics(test_df, np.ones(test_df.height, dtype=bool))
@@ -191,7 +172,7 @@ def plot_retention_curve(
     ax2.grid(alpha=0.25)
 
     fig.suptitle(
-        f"Phase E Historical Fill-Filtering Experiment ({date_label} Previously Inspected Test)\n"
+        f"Phase E Matched-Count Fill-Filtering Experiment ({date_label} Previously Inspected Test)\n"
         f"LIMITATION: Historical fill-filter proxy only (no queue position, fill probability, or executable P&L claimed)",
         fontsize=10,
     )
@@ -258,7 +239,10 @@ def evaluate_test(
     plot_decile_calibration(deciles, best_name, date_label, results_dir / "phase_d_decile_calibration.png")
 
     pred_edge = 0.5 * test_df["spread_cents"].to_numpy() - best_pred
-    econ = plot_retention_curve(test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png")
+    matched = matched_comparison(test_df, pred_edge, frozen_thr)
+    plot_matched_differences(matched, date_label, results_dir / "phase_e_matched_differences.png")
+    econ = plot_retention_curve(test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png", matched)
+    econ["matched_retention"] = matched
 
     # Labeled fee sensitivity scenarios on Policy A vs Policy B
     fee_scenarios = []

@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-11-08",
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "reconstruction_stats": {
     "total_lines": 1313405,
     "sessions_seen": 24,
@@ -10,7 +10,7 @@
     "seq_gaps": 0,
     "trades_parsed": 7500,
     "duplicate_trade_ids": 0,
-    "bbo_rows_emitted": 131504,
+    "bbo_rows_emitted": 132863,
     "metadata_markets": 196399
   },
   "ticker_validation": {
@@ -27,10 +27,10 @@
     "pretrade_one_sided": 216
   },
   "valid_30s_overall": {
-    "n_trades": 6668,
-    "es_mean": 1.4475179964007197,
-    "as_mean": 0.7981778644271146,
-    "rs_mean": 0.6493401319736054
+    "n_trades": 6645,
+    "es_mean": 1.445680963130173,
+    "as_mean": 0.7995861550037622,
+    "rs_mean": 0.6460948081264108
   },
   "top_series": [
     {
@@ -71,11 +71,11 @@
       "total_trades": 778,
       "unique_markets": 1,
       "pretrade_valid_trades": 733,
-      "valid_30s_trades": 554,
-      "valid_30s_contracts": 6905.46,
-      "es_30s_mean": 2.7608303249097474,
-      "as_30s_mean": 2.256317689530686,
-      "rs_30s_mean": 0.5045126353790613
+      "valid_30s_trades": 549,
+      "valid_30s_contracts": 6834.63,
+      "es_30s_mean": 2.7714025500910746,
+      "as_30s_mean": 2.274134790528233,
+      "rs_30s_mean": 0.4972677595628415
     },
     {
       "series_ticker": "KXBOLPDIVGAME",
@@ -104,22 +104,22 @@
       "total_trades": 292,
       "unique_markets": 3,
       "pretrade_valid_trades": 249,
-      "valid_30s_trades": 221,
-      "valid_30s_contracts": 4138.19,
-      "es_30s_mean": 3.9592760180995477,
-      "as_30s_mean": 2.3846153846153846,
-      "rs_30s_mean": 1.5746606334841629
+      "valid_30s_trades": 208,
+      "valid_30s_contracts": 4020.13,
+      "es_30s_mean": 4.038461538461538,
+      "as_30s_mean": 2.4975961538461537,
+      "rs_30s_mean": 1.5408653846153846
     },
     {
       "series_ticker": "KXTEMPLAXHS",
       "total_trades": 138,
       "unique_markets": 5,
       "pretrade_valid_trades": 136,
-      "valid_30s_trades": 130,
-      "valid_30s_contracts": 2136.05,
-      "es_30s_mean": 3.1076923076923078,
-      "as_30s_mean": 4.484615384615385,
-      "rs_30s_mean": -1.376923076923077
+      "valid_30s_trades": 125,
+      "valid_30s_contracts": 2082.05,
+      "es_30s_mean": 3.212,
+      "as_30s_mean": 4.664,
+      "rs_30s_mean": -1.452
     },
     {
       "series_ticker": "KXUFCFIGHT",

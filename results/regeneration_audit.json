@@ -1,372 +1,627 @@
 {
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "daily_checks": [
     {
       "date": "2026-10-03",
       "trades": 51484,
-      "valid_30s": 42737,
-      "bbo_rows": 482657,
+      "valid_30s": 41562,
+      "bbo_rows": 482872,
+      "invalid_interval_exclusions": {
+        "5": 272,
+        "30": 1175,
+        "300": 189
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9691490353248206
+      "receipt_ticker_match_rate": 0.9691490353248206,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-13",
       "trades": 7066,
-      "valid_30s": 5432,
-      "bbo_rows": 78367,
+      "valid_30s": 5380,
+      "bbo_rows": 78415,
+      "invalid_interval_exclusions": {
+        "5": 10,
+        "30": 52,
+        "300": 0
+      },
       "max_accounting_residual_cents": 8.881784197001252e-16,
-      "receipt_ticker_match_rate": 0.9555831752469418
+      "receipt_ticker_match_rate": 0.9555831752469418,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-14",
       "trades": 10984,
-      "valid_30s": 9829,
-      "bbo_rows": 223193,
+      "valid_30s": 9720,
+      "bbo_rows": 223745,
+      "invalid_interval_exclusions": {
+        "5": 36,
+        "30": 109,
+        "300": 92
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9830303406341131
+      "receipt_ticker_match_rate": 0.9830303406341131,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-15",
       "trades": 30205,
-      "valid_30s": 27110,
-      "bbo_rows": 390512,
+      "valid_30s": 26917,
+      "bbo_rows": 390685,
+      "invalid_interval_exclusions": {
+        "5": 90,
+        "30": 193,
+        "300": 276
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9780224206216017
+      "receipt_ticker_match_rate": 0.9780224206216017,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-16",
       "trades": 23114,
-      "valid_30s": 20011,
-      "bbo_rows": 263846,
+      "valid_30s": 19574,
+      "bbo_rows": 264080,
+      "invalid_interval_exclusions": {
+        "5": 86,
+        "30": 437,
+        "300": 408
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9797483674848008
+      "receipt_ticker_match_rate": 0.9797483674848008,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-17",
       "trades": 34982,
-      "valid_30s": 28651,
-      "bbo_rows": 200206,
+      "valid_30s": 28386,
+      "bbo_rows": 200274,
+      "invalid_interval_exclusions": {
+        "5": 125,
+        "30": 265,
+        "300": 35
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9820553294010136
+      "receipt_ticker_match_rate": 0.9820553294010136,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-18",
       "trades": 32764,
-      "valid_30s": 29039,
-      "bbo_rows": 226168,
+      "valid_30s": 28794,
+      "bbo_rows": 226254,
+      "invalid_interval_exclusions": {
+        "5": 202,
+        "30": 245,
+        "300": 49
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.982674637440496
+      "receipt_ticker_match_rate": 0.982674637440496,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-19",
       "trades": 20229,
-      "valid_30s": 16611,
-      "bbo_rows": 350511,
+      "valid_30s": 16587,
+      "bbo_rows": 350959,
+      "invalid_interval_exclusions": {
+        "5": 50,
+        "30": 24,
+        "300": 15
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9756471431750192
+      "receipt_ticker_match_rate": 0.9756471431750192,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-20",
       "trades": 21209,
-      "valid_30s": 17263,
-      "bbo_rows": 310209,
+      "valid_30s": 17175,
+      "bbo_rows": 311091,
+      "invalid_interval_exclusions": {
+        "5": 92,
+        "30": 88,
+        "300": 126
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9788212721995375
+      "receipt_ticker_match_rate": 0.9788212721995375,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-21",
       "trades": 53616,
-      "valid_30s": 46788,
-      "bbo_rows": 335208,
+      "valid_30s": 46549,
+      "bbo_rows": 335585,
+      "invalid_interval_exclusions": {
+        "5": 238,
+        "30": 239,
+        "300": 168
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.982427690716173
+      "receipt_ticker_match_rate": 0.982427690716173,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-22",
       "trades": 42455,
-      "valid_30s": 34876,
-      "bbo_rows": 288823,
+      "valid_30s": 34732,
+      "bbo_rows": 289009,
+      "invalid_interval_exclusions": {
+        "5": 49,
+        "30": 144,
+        "300": 60
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9779150414675382
+      "receipt_ticker_match_rate": 0.9779150414675382,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-23",
       "trades": 41268,
-      "valid_30s": 35696,
-      "bbo_rows": 341133,
+      "valid_30s": 35510,
+      "bbo_rows": 341519,
+      "invalid_interval_exclusions": {
+        "5": 41,
+        "30": 186,
+        "300": 275
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9724434213519988
+      "receipt_ticker_match_rate": 0.9724434213519988,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-24",
       "trades": 12700,
-      "valid_30s": 10754,
-      "bbo_rows": 145213,
+      "valid_30s": 10654,
+      "bbo_rows": 145251,
+      "invalid_interval_exclusions": {
+        "5": 55,
+        "30": 100,
+        "300": 21
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.980129635532887
+      "receipt_ticker_match_rate": 0.980129635532887,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-25",
       "trades": 94085,
-      "valid_30s": 85119,
-      "bbo_rows": 281960,
+      "valid_30s": 83857,
+      "bbo_rows": 282055,
+      "invalid_interval_exclusions": {
+        "5": 6,
+        "30": 1262,
+        "300": 644
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9733679829617616
+      "receipt_ticker_match_rate": 0.9733679829617616,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-26",
       "trades": 19957,
-      "valid_30s": 16495,
-      "bbo_rows": 271230,
+      "valid_30s": 16450,
+      "bbo_rows": 271432,
+      "invalid_interval_exclusions": {
+        "5": 67,
+        "30": 45,
+        "300": 27
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9709612440576908
+      "receipt_ticker_match_rate": 0.9709612440576908,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-27",
       "trades": 32857,
-      "valid_30s": 27400,
-      "bbo_rows": 352796,
+      "valid_30s": 27265,
+      "bbo_rows": 352999,
+      "invalid_interval_exclusions": {
+        "5": 71,
+        "30": 135,
+        "300": 120
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.973355102403483
+      "receipt_ticker_match_rate": 0.973355102403483,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-28",
       "trades": 16013,
-      "valid_30s": 12708,
-      "bbo_rows": 206726,
+      "valid_30s": 12593,
+      "bbo_rows": 207421,
+      "invalid_interval_exclusions": {
+        "5": 49,
+        "30": 115,
+        "300": 61
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9751876299846279
+      "receipt_ticker_match_rate": 0.9751876299846279,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-29",
       "trades": 17129,
-      "valid_30s": 15542,
-      "bbo_rows": 186876,
+      "valid_30s": 15352,
+      "bbo_rows": 187631,
+      "invalid_interval_exclusions": {
+        "5": 101,
+        "30": 190,
+        "300": 138
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.976294559472241
+      "receipt_ticker_match_rate": 0.976294559472241,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-30",
       "trades": 64849,
-      "valid_30s": 55797,
-      "bbo_rows": 406866,
+      "valid_30s": 55369,
+      "bbo_rows": 407061,
+      "invalid_interval_exclusions": {
+        "5": 38,
+        "30": 428,
+        "300": 399
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.968224342673168
+      "receipt_ticker_match_rate": 0.968224342673168,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-10-31",
       "trades": 6166,
-      "valid_30s": 4557,
-      "bbo_rows": 90937,
+      "valid_30s": 4523,
+      "bbo_rows": 90969,
+      "invalid_interval_exclusions": {
+        "5": 8,
+        "30": 34,
+        "300": 42
+      },
       "max_accounting_residual_cents": 0.0,
-      "receipt_ticker_match_rate": 0.9801330456670263
+      "receipt_ticker_match_rate": 0.9801330456670263,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-01",
       "trades": 14219,
-      "valid_30s": 12202,
-      "bbo_rows": 220899,
+      "valid_30s": 12087,
+      "bbo_rows": 221860,
+      "invalid_interval_exclusions": {
+        "5": 26,
+        "30": 115,
+        "300": 402
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9724722611588671
+      "receipt_ticker_match_rate": 0.9724722611588671,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-02",
       "trades": 45628,
-      "valid_30s": 39487,
-      "bbo_rows": 235713,
+      "valid_30s": 39368,
+      "bbo_rows": 236399,
+      "invalid_interval_exclusions": {
+        "5": 21,
+        "30": 119,
+        "300": 49
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9719238851272473
+      "receipt_ticker_match_rate": 0.9719238851272473,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-03",
       "trades": 59899,
-      "valid_30s": 52821,
-      "bbo_rows": 295981,
+      "valid_30s": 52776,
+      "bbo_rows": 296475,
+      "invalid_interval_exclusions": {
+        "5": 23,
+        "30": 45,
+        "300": 72
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9744809109176156
+      "receipt_ticker_match_rate": 0.9744809109176156,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-04",
       "trades": 51455,
-      "valid_30s": 44068,
-      "bbo_rows": 308758,
+      "valid_30s": 44011,
+      "bbo_rows": 310491,
+      "invalid_interval_exclusions": {
+        "5": 43,
+        "30": 57,
+        "300": 29
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9710244438341115
+      "receipt_ticker_match_rate": 0.9710244438341115,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-05",
       "trades": 71473,
-      "valid_30s": 65846,
-      "bbo_rows": 351032,
+      "valid_30s": 65695,
+      "bbo_rows": 351152,
+      "invalid_interval_exclusions": {
+        "5": 70,
+        "30": 151,
+        "300": 193
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9684446053107828
+      "receipt_ticker_match_rate": 0.9684446053107828,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-06",
       "trades": 13997,
-      "valid_30s": 10356,
-      "bbo_rows": 293330,
+      "valid_30s": 10172,
+      "bbo_rows": 293476,
+      "invalid_interval_exclusions": {
+        "5": 32,
+        "30": 184,
+        "300": 25
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9555823986194996
+      "receipt_ticker_match_rate": 0.9555823986194996,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-07",
       "trades": 78366,
-      "valid_30s": 68292,
-      "bbo_rows": 225281,
+      "valid_30s": 68261,
+      "bbo_rows": 225357,
+      "invalid_interval_exclusions": {
+        "5": 69,
+        "30": 31,
+        "300": 14
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9807515529680493
+      "receipt_ticker_match_rate": 0.9807515529680493,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-08",
       "trades": 7500,
-      "valid_30s": 6668,
-      "bbo_rows": 131504,
+      "valid_30s": 6645,
+      "bbo_rows": 132863,
+      "invalid_interval_exclusions": {
+        "5": 53,
+        "30": 23,
+        "300": 22
+      },
       "max_accounting_residual_cents": 1.7763568394002505e-15,
-      "receipt_ticker_match_rate": 0.9800951507264309
+      "receipt_ticker_match_rate": 0.9800951507264309,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-09",
       "trades": 30356,
-      "valid_30s": 19359,
-      "bbo_rows": 241877,
+      "valid_30s": 19300,
+      "bbo_rows": 242389,
+      "invalid_interval_exclusions": {
+        "5": 37,
+        "30": 59,
+        "300": 76
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9741872243097534
+      "receipt_ticker_match_rate": 0.9741872243097534,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-10",
       "trades": 32758,
-      "valid_30s": 24477,
-      "bbo_rows": 264708,
+      "valid_30s": 24236,
+      "bbo_rows": 265073,
+      "invalid_interval_exclusions": {
+        "5": 210,
+        "30": 241,
+        "300": 159
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9733308403589883
+      "receipt_ticker_match_rate": 0.9733308403589883,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-11",
       "trades": 67302,
-      "valid_30s": 58658,
-      "bbo_rows": 295079,
+      "valid_30s": 58537,
+      "bbo_rows": 295203,
+      "invalid_interval_exclusions": {
+        "5": 100,
+        "30": 121,
+        "300": 228
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9743810842088543
+      "receipt_ticker_match_rate": 0.9743810842088543,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-12",
       "trades": 28925,
-      "valid_30s": 23012,
-      "bbo_rows": 255220,
+      "valid_30s": 22983,
+      "bbo_rows": 255480,
+      "invalid_interval_exclusions": {
+        "5": 37,
+        "30": 29,
+        "300": 16
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9756490239484806
+      "receipt_ticker_match_rate": 0.9756490239484806,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-13",
       "trades": 52358,
-      "valid_30s": 43571,
-      "bbo_rows": 253768,
+      "valid_30s": 43566,
+      "bbo_rows": 254071,
+      "invalid_interval_exclusions": {
+        "5": 7,
+        "30": 5,
+        "300": 8
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9707157232055318
+      "receipt_ticker_match_rate": 0.9707157232055318,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-14",
       "trades": 48712,
-      "valid_30s": 41946,
-      "bbo_rows": 215608,
+      "valid_30s": 41932,
+      "bbo_rows": 215736,
+      "invalid_interval_exclusions": {
+        "5": 19,
+        "30": 14,
+        "300": 7
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9693252894468349
+      "receipt_ticker_match_rate": 0.9693252894468349,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-15",
       "trades": 15368,
-      "valid_30s": 13435,
-      "bbo_rows": 196855,
+      "valid_30s": 13335,
+      "bbo_rows": 196983,
+      "invalid_interval_exclusions": {
+        "5": 36,
+        "30": 100,
+        "300": 72
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.981973484253
+      "receipt_ticker_match_rate": 0.981973484253,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-16",
       "trades": 25581,
-      "valid_30s": 20518,
-      "bbo_rows": 232451,
+      "valid_30s": 20337,
+      "bbo_rows": 234971,
+      "invalid_interval_exclusions": {
+        "5": 196,
+        "30": 181,
+        "300": 54
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9658896269373772
+      "receipt_ticker_match_rate": 0.9658896269373772,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-17",
       "trades": 50684,
-      "valid_30s": 40967,
-      "bbo_rows": 294609,
+      "valid_30s": 40716,
+      "bbo_rows": 294874,
+      "invalid_interval_exclusions": {
+        "5": 131,
+        "30": 251,
+        "300": 177
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9734090105823406
+      "receipt_ticker_match_rate": 0.9734090105823406,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-18",
       "trades": 40811,
-      "valid_30s": 35599,
-      "bbo_rows": 374108,
+      "valid_30s": 35574,
+      "bbo_rows": 374655,
+      "invalid_interval_exclusions": {
+        "5": 66,
+        "30": 25,
+        "300": 87
+      },
       "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9691409622209737
+      "receipt_ticker_match_rate": 0.9691409622209737,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-19",
       "trades": 25347,
-      "valid_30s": 21818,
-      "bbo_rows": 215646,
+      "valid_30s": 21562,
+      "bbo_rows": 215763,
+      "invalid_interval_exclusions": {
+        "5": 50,
+        "30": 256,
+        "300": 13
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9754597701149426
+      "receipt_ticker_match_rate": 0.9754597701149426,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-20",
       "trades": 26039,
-      "valid_30s": 21167,
-      "bbo_rows": 224062,
+      "valid_30s": 21131,
+      "bbo_rows": 224309,
+      "invalid_interval_exclusions": {
+        "5": 56,
+        "30": 36,
+        "300": 29
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9785953752256512
+      "receipt_ticker_match_rate": 0.9785953752256512,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-21",
       "trades": 11739,
-      "valid_30s": 9664,
-      "bbo_rows": 128762,
+      "valid_30s": 9644,
+      "bbo_rows": 128852,
+      "invalid_interval_exclusions": {
+        "5": 10,
+        "30": 20,
+        "300": 36
+      },
       "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9765692407247627
+      "receipt_ticker_match_rate": 0.9765692407247627,
+      "all_valid_labels_continuous": true
     },
     {
       "date": "2026-11-22",
       "trades": 55653,
-      "valid_30s": 48796,
-      "bbo_rows": 168598,
+      "valid_30s": 48348,
+      "bbo_rows": 168713,
+      "invalid_interval_exclusions": {
+        "5": 88,
+        "30": 448,
+        "300": 1246
+      },
       "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9822957530274603
+      "receipt_ticker_match_rate": 0.9822957530274603,
+      "all_valid_labels_continuous": true
     }
   ],
-  "completed_at_utc": "2026-12-03T00:17:34.060032+00:00",
-  "time_basis": "collector receipt milliseconds; strictly earlier millisecond for pretrade features",
+  "completed_at_utc": "2026-12-03T02:43:42.864662+00:00",
+  "time_basis": "Collector receipt milliseconds; strictly earlier pretrade millisecond; continuous valid labels and history windows; exclusive segment ends.",
   "study_dates": [
     "2026-10-13",
     "2026-11-22"
   ],
   "pilot_date": "2026-10-03",
-  "test_status": "Previously inspected period, regenerated after measurement corrections; not a fresh holdout.",
-  "git_base_revision": "d628b32972459c589c6fe91020d3f345df6548df",
+  "test_status": "Previously inspected period; regenerated after measurement corrections, not a fresh holdout.",
+  "git_base_revision": "72a6feaf02dc76526b6b7a8619d00e6806fcd0c1",
   "source_sha256": {
     "pyproject.toml": "7bcb479ca5dbfe53f83dc7da77e0b6423ad1f297997a3a8baaf488d9287acc8c",
-    "README.md": "4ae4830381244e71e8a581b92cc34b2997a6ad7d4be13140c7aeabb6886a450f",
-    "src/batch.py": "f9bc88f2cf2ce9dbbda84ce9c5f648d523674ff574bca0baff26706dbbe0927b",
+    "README.md": "e118cc3378f55d3489a5a9bbd304c451b010f07060fd4066906e343618f63b93",
+    "src/batch.py": "25e9655f1fa1222ab17e156c192430b2d3331da676785fc639192d1592b44ed7",
     "src/charts.py": "03957dd9f98cd005b41361a3352b21ed56fe29ca2f542a21993474d39054b802",
+    "src/comparison.py": "ff330c58f65a65c3ae5c4f22c9125f979235024f055fde3977252202139efaa2",
     "src/download.py": "d21239121cf9999255872858ed2424eedb7627eab467eff3a89e718245d98ca1",
-    "src/evaluate.py": "05020ece3fa41bd0ce4a2f58684187d3f6bc283f42618e792c8669599242636a",
-    "src/features.py": "1a45d88a9534d921a1cfb9ba49a85ab630b3a1dc4b7af06a116946c0df591c88",
-    "src/markouts.py": "da307c3412813773c3d4b46abed32df2f2a2e74860381bc2a30aebaef874e17f",
-    "src/pilot.py": "21550e9d221ece2585d8198818e03fa0c99fc3e52d0000e833e426680d169280",
-    "src/reconstruct.py": "4781c53f8adcc8a022d5f1ce52047a3dbc210492678a4662307551a6fd8d3cf0",
-    "src/research.py": "ccd99c04aec0f63c95f0a63fd80ab7454475bdc1c2a3c3c7c76908418ea0b6cd",
+    "src/evaluate.py": "94079eb428768f1da15b819d0308996c148facc4439fd272cde7b7085d29effc",
+    "src/features.py": "0c1f5876421d2623047118a3dd09e6225e0623c05a2068af6a4f1354ede950a3",
+    "src/markouts.py": "7559d4b9b2be40f949f8a6d681babf84df573f4af18aa1751218d57857bf0057",
+    "src/pilot.py": "46e194dac1cc55e8a49baa02060050bdabb8c71a46e81e449d7bda6e210808b0",
+    "src/reconstruct.py": "82c1bfd3eab480526fed844afba2963e4af5079d7e2038ece681f0f2ad60e330",
+    "src/research.py": "b531b5583f5e8fb9500d3b88887ef1d6bf112b48cd7ab2d7edbf3f928d6f2069",
     "src/train.py": "150df91c6613507145d239114435860ab8edff0f8e1e97f507945062cc91d108",
-    "tests/test_accounting.py": "635154b353b8bd5f16f4405faeb0a7d4e69007343feb4e3db3d010b218eb1458",
+    "tests/test_accounting.py": "4b591e3bcbd0ef18aa9a237df4b7ebcd52b9f28004a05d9d381632810ea8380d",
     "tests/test_batch.py": "fe9cfe26de48cc80e5abb3ea65d4153b5c7636382cf3ad90c18d5bb06b1448ab",
+    "tests/test_comparison.py": "591ab8e395dcbb8b32fc17085552991d584e6c58e5fc2728ea6ae79bc8d9f20b",
     "tests/test_features.py": "d3211f6e551f1fad4ce80a67d046e8f62cfb3a1db8d65b26c530679e6a95b34a",
     "tests/test_integration_pilot.py": "16909a7ba31f9222e5cf59a75fb6ec4a60bdb6390098ec4d8a499dd8487bccf9",
     "tests/test_models.py": "6f33c5ffedf9861b28cfceb9da4380365c5e8beac88b5a132c88134f63820584",
     "tests/test_receipt_replay.py": "374ae24219eb3c1f1e9d4501cd8f3d665be0932f3d929161017ee4d9b1652194",
     "tests/test_research.py": "e7179faa68702a980036873298feb662e57dc234f33be5fc84432f06f8241e78",
+    "tests/test_valid_intervals.py": "dd09c2b653f313a7f14a847597ce11e5393275ea52fc1d9d1100ff8e69e93462",
     "uv.lock": "58265b0208d6e6be939e8136c48c4ddf64c924e5daeb03b028865568df85860e"
   },
   "software": {
@@ -378,6 +633,7 @@
     "scikit-learn": "1.9.1",
     "pytest": "9.2.0"
   },
+  "batch_workers": 3,
   "training_and_evaluation_thread_limits": {
     "OMP_NUM_THREADS": 2,
     "OPENBLAS_NUM_THREADS": 2,
@@ -597,41 +853,36 @@
     }
   ],
   "tests": {
-    "passed": 17,
+    "passed": 30,
     "skipped": 1,
     "skip_reason": "Separate September 22 integration sample absent; real October 3 pilot regenerated."
   },
+  "continuous_validity_checks": {
+    "all_valid_labels_verified_against_persisted_bbo": true,
+    "invalid_interval_exclusions": {
+      "5": 3066,
+      "30": 7977,
+      "300": 6159
+    }
+  },
   "empirical_comparison": {
-    "previous_event_time": {
-      "valid_30s": 723479,
-      "es_tw": 0.9298696644961275,
-      "as_tw": 0.6566226248446743,
-      "rs_tw": 0.27324703965146074,
-      "rs_cw": 0.3539635191448384
-    },
-    "regenerated_receipt_time": {
+    "previous_receipt_time_v3": {
       "valid_30s": 724458,
       "es_tw": 0.7488795347694375,
       "as_tw": 0.47677791535189074,
       "rs_tw": 0.2721016194175504,
       "rs_cw": 0.3488978144772573
+    },
+    "regenerated_continuous_validity_v4": {
+      "valid_30s": 719496,
+      "es_tw": 0.7468621368291096,
+      "as_tw": 0.47715981047844613,
+      "rs_tw": 0.2697023263506674,
+      "rs_cw": 0.346113113173591
     }
   },
   "evaluation_comparison": {
-    "previous_event_time": {
-      "test_rows": 213628,
-      "frozen_model": "hist_gbdt",
-      "frozen_threshold_cents": 0.5,
-      "selected_model_rmse": 12.016426781559826,
-      "series_baseline_rmse": 12.035912650124756,
-      "r2_vs_series_baseline": 0.0032353333797146,
-      "all_fills_rs_tw": 0.3265562098601308,
-      "filtered_rs_tw": 1.0366553330095145,
-      "retention_trades": 0.1638315202127062,
-      "all_total_marked_edge_dollars": 23125.532940000016,
-      "filtered_total_marked_edge_dollars": 7806.716154999999
-    },
-    "regenerated_receipt_time": {
+    "previous_receipt_time_v3": {
       "test_rows": 211964,
       "frozen_model": "hist_gbdt",
       "frozen_threshold_cents": 0.5,
@@ -643,68 +894,92 @@
       "retention_trades": 0.24344228265177106,
       "all_total_marked_edge_dollars": 23679.26789500001,
       "filtered_total_marked_edge_dollars": 10901.512870000002
+    },
+    "regenerated_continuous_validity_v4": {
+      "test_rows": 210647,
+      "frozen_model": "hist_gbdt",
+      "frozen_threshold_cents": 0.5,
+      "selected_model_rmse": 12.208065664341815,
+      "series_baseline_rmse": 12.20273375566916,
+      "r2_vs_series_baseline": -0.0008740784895604481,
+      "all_fills_rs_tw": 0.3468978907841081,
+      "filtered_rs_tw": 0.7799084778420039,
+      "retention_trades": 0.24638376050928806,
+      "all_total_marked_edge_dollars": 23432.732795000014,
+      "filtered_total_marked_edge_dollars": 10108.630860000003
     }
   },
+  "matched_retention_checks": {
+    "all_points_have_exact_equal_counts": true,
+    "full_retention_differences_zero": true,
+    "primary_count": 51900,
+    "day_clusters": 8,
+    "market_day_clusters": 1191,
+    "n_boot": 1000,
+    "seed": 42
+  },
   "remaining_limitations": [
-    "Intermediate one-sided/crossed intervals may be bridged; separate follow-up from receipt-time and repeated-gap fixes.",
-    "Public-trade fill filtering does not model queue position, fill probability or executable P&L.",
+    "Public-trade filtering does not model queue position, fill probability, inventory or executable P&L.",
+    "Bootstrap conditions on fitted models and fixed selections; only eight independent day blocks are available.",
+    "Single-day block resampling does not model cross-day dependence; test outcomes were previously inspected.",
     "Receipt-time quote-feed agreement differs from event-time agreement because feeds arrive separately."
   ],
   "artifact_sha256": {
-    "results/day_summary_2026-10-03.json": "7bb4d49323f4abf1b40ac6a9fa7917dfbad3ffc2232a84c432bd290a2282b9c1",
-    "results/day_summary_2026-10-13.json": "2e4a1991b8fbab1d6b229f625ac81cf0fe9548769a17cb290f8712316e4061db",
-    "results/day_summary_2026-10-14.json": "a4cca604cb5dd3c318c2ba67545f3b35271c7aad04f90744450135ec03ca84f1",
-    "results/day_summary_2026-10-15.json": "2c2806d7649cac47834ea2651d258d27bba1a1868add01de2a77c85861a55a74",
-    "results/day_summary_2026-10-16.json": "0ad02ff24cd7446e69ad209a3c5a381b089e6cf0e5f110aa328b771e834ca8c7",
-    "results/day_summary_2026-10-17.json": "8771bb8524ac57b9905a7a7b446c00c23f75da95ec508822d78174e328f8bc1b",
-    "results/day_summary_2026-10-18.json": "43e0ba664844ee01b40ff09f00efbdbfb76f4459fc6b85338b7bf65725b91c65",
-    "results/day_summary_2026-10-19.json": "7f00d06cde9047e87496744ede276d1f009baa872408e687d4c90ae35885df48",
-    "results/day_summary_2026-10-20.json": "749301125be7c041c3ffaf978a1e10d1a4452f7a28ddf04f498962561bca651f",
-    "results/day_summary_2026-10-21.json": "8f056b3e7b969a239a0e2cc488cf39225aad7384f02ec613bc5e422b597a9270",
-    "results/day_summary_2026-10-22.json": "c8f0dfd7283d3488ca6d74f522a7fbb69ad441eddc239e780fb6115a1f9b3532",
-    "results/day_summary_2026-10-23.json": "e135057127302a305baeea1a8e65155bc5a013512836581f8584aca8d7eb8763",
-    "results/day_summary_2026-10-24.json": "2de580ca61cc7566876c584cfd4a3b8e50b923dd9551126447f1c527c84674e7",
-    "results/day_summary_2026-10-25.json": "30fbf7b9a1a163fd0ef2f1626dff24fa082e2bafd3d0d8ee62975332db19c7f1",
-    "results/day_summary_2026-10-26.json": "a3e18c07bee0973bf0e473364f375a32c92cdd8d0700c10956b218823769d72e",
-    "results/day_summary_2026-10-27.json": "ee6a2767dc99dbf2cb121c0d3d6c36e5742e2e5a2837970d638f043103ca6b97",
-    "results/day_summary_2026-10-28.json": "fe447b584f3347572f82aa9470518c3ba5a30d81e304958dce682d489dbcb3e2",
-    "results/day_summary_2026-10-29.json": "8c01fc29235bad9bde2325305d7f2b4f121c67580ccbe3c3e994a0163eec47e6",
-    "results/day_summary_2026-10-30.json": "abddd1b54382a5f58052a9357a46f3488600d83845d72fb1660be93adaf4f1f9",
-    "results/day_summary_2026-10-31.json": "df3c19fdb8111994715976f26e3891963f052a99d47ca3d6ff5b9907e59abbfb",
-    "results/day_summary_2026-11-01.json": "4347a4a917cde10bfc09729e42560185bb3d8bfe46ecfeb809ba4be6f25b8d60",
-    "results/day_summary_2026-11-02.json": "d72d4b960a9f531fcd548474503076658d0a66da44cb8ba34c82750cad5f8654",
-    "results/day_summary_2026-11-03.json": "56ce62037e81a2b75bafdbcfbb3446242ab5d1cccbc77e18881e8aef5a9a4e54",
-    "results/day_summary_2026-11-04.json": "5226e2eaa2ea6daf8cea565ba3b25aa4451c9a11dba4839fc2978ed9d6741103",
-    "results/day_summary_2026-11-05.json": "7648b8f32478ecebca32987860cd4bec9ca2d9c99ab124739917f703348a4016",
-    "results/day_summary_2026-11-06.json": "20ca6a494e86f8da4ef865f819b81077a0f9f42ee2b4c42836f98d128594656d",
-    "results/day_summary_2026-11-07.json": "a891ab934d67e4cda860a26d558b9a07f16dc8d3ac0d7dc234792f5f4d31a753",
-    "results/day_summary_2026-11-08.json": "6ed89e2a16ed7fa987f29a9e503091b9e64c16f63678994d242d92c6b1f90f40",
-    "results/day_summary_2026-11-09.json": "d32e74ea59717502ee335e5aa0f7335a9da7626454b0ac507e08bcb6ce049b94",
-    "results/day_summary_2026-11-10.json": "59c498179fd998e0e4f86e347ce79f8ede14de5e97a6e6cdec8702f5dd537d45",
-    "results/day_summary_2026-11-11.json": "2a7eaa6594be4bbaa1773814bab93041ca65a182365ee8e30c19e1187e1a3bbd",
-    "results/day_summary_2026-11-12.json": "2389d47e0ec5e86ba0a8a8dccf0984914c3819714f933b39949170602cd2a217",
-    "results/day_summary_2026-11-13.json": "1849836d2d8dead2cf25f457f052da288a29bd1043917ee34f8df9e85cd361ff",
-    "results/day_summary_2026-11-14.json": "f02c93d35830c39481c0c24b76d28bcd4000e853038ebaeb4454ce2f99665848",
-    "results/day_summary_2026-11-15.json": "052e88b149f340ec981e32c72e8327d101555867ccb70e9d4a3d34cf1728907e",
-    "results/day_summary_2026-11-16.json": "d1d905efb71eed88ca33a1ea18be98a0d6fe4882c5b7d8862cb238fd1ea1ca51",
-    "results/day_summary_2026-11-17.json": "0531893e0d7a46623814b8daefe0f32bb2485b8eecbdd0a8faf2b963502fc43c",
-    "results/day_summary_2026-11-18.json": "886b9e85a55ddc47abb4f6d6f04fa0cfe4e9b76ba18bc832b8d2a5bf3b50ec50",
-    "results/day_summary_2026-11-19.json": "7b32a1ff0a7fd798bb1cd367ef758febab7efb5a185390c94fcb0f1df2a1afde",
-    "results/day_summary_2026-11-20.json": "088c028b59ca2373185f6b450517730298dca3aca9bad7d572671e7c0b929156",
-    "results/day_summary_2026-11-21.json": "2ef4e0d9ff0231ae309da19064819dadc2a0bc6ccd5603be39f4a199108e81b7",
-    "results/day_summary_2026-11-22.json": "dfcfb8d68ee5ac566e38816657db882a82d1e15ef5792a8768a2f140ae6dae6e",
-    "results/models/frozen_config.json": "762f53e41a3fe5abef162e7e7afef12987db9171df8b6bd53fcccdd49b251f8f",
-    "results/models/model_bundle.pkl": "c8edf5ce0a1b5e9ee34703852f775b62e13653ff0a22e4021c892b182aa727c8",
-    "results/phase_c_markout_curves.png": "73d2e3085f9f6ca86948b6dbe5c484f09b3357eb0c9133fd247eaf939326de2c",
-    "results/phase_c_quality_coverage.png": "405ad4dbbcf478a72e69b815d0d59f15b24e277697f8c8cdeb0b2c2f9cb8fabe",
-    "results/phase_c_report.json": "c1f627030b2790cf106ad82f4db97335c6875653cf53c32b58f790e1925ebc3f",
-    "results/phase_c_spread_decomp_by_series.png": "02965fe098640fc6bf5a549f6699ac03bf8d7b701094b84f55677c0024821d64",
-    "results/phase_c_state_dependence.png": "7fc61cfc8b71bced930e37c6bc6841e035ed58b9572ab1f77487d0de1721628a",
-    "results/phase_d_decile_calibration.png": "c15bec78a55d530c20c1a2ef585f300217ed65a11cc8fae744f1e1b4f91b3a67",
-    "results/phase_d_e_test_report.json": "770b6527617a39671f81a781e9337693f7a743f38a98304f19eeee7e66293c0c",
-    "results/phase_e_retention_edge_curve.png": "13d593d9a96c5fedf605f7b52d1c92c5ddcf50a6617545d99c7eadbe2bace2ba",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15.parquet": "817749fdcd69e07a7af5f289e35954e35b83e5b70934e50f89d7623d216361c9",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_markouts.png": "0238e4329e6679f40c946b32d4d183dfccfdda13feffddc08e3093f9490027b3",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_summary.json": "1019a1317ad4ba86926263ad9d01940f77b7f20039fd6826f9fc74ccd820fe2c"
+    "results/day_summary_2026-10-03.json": "1b42aa15880da8d792c4ee3368ac07da13c4d5440a8b589788bad3ea7ef4dd26",
+    "results/day_summary_2026-10-13.json": "4a9cb23ab9e18f96e20f5eb1694143339597a89c248d054eb1eaaf7372ac4f7c",
+    "results/day_summary_2026-10-14.json": "7292eb6884b6dd371d120fd781af7ad124ba89cb5a540508382891dc927c97bd",
+    "results/day_summary_2026-10-15.json": "c6167f89e2449d6f207ff14cd8748d8995d03e930d25ea02a821e8047bc893a5",
+    "results/day_summary_2026-10-16.json": "aff8a89ab74f2e912ffe6594bd5cb7fc97bc8928bad36fe1e309a4eddc043f0c",
+    "results/day_summary_2026-10-17.json": "1e0a5954415aef6228874ec4f8438e6840fe963a9d828c9b0283e41f308541eb",
+    "results/day_summary_2026-10-18.json": "de6eeb4b31d72a8ca8454b831d172e00e0ba4d7efafe18e50b222b0978319247",
+    "results/day_summary_2026-10-19.json": "e38b2d4eca0c27069cdb5d530c7a2454d4b944786e3f27d48a7e2103ddc6e1cb",
+    "results/day_summary_2026-10-20.json": "0017b28026b860906b0aa4172c2bc0f05a091c5d32dd94a5afdc51a87b64f448",
+    "results/day_summary_2026-10-21.json": "f403ffc220003926b8e7fb6fd811666c8c70c47371b8d5a002ddffd52a7d3f6c",
+    "results/day_summary_2026-10-22.json": "b03a584dc5faddc5c0948709be61edad2621fb9b0c9b4a3f32fa29769bef7300",
+    "results/day_summary_2026-10-23.json": "f24b2f6f55ee997656e68509a29486cfddd11c6ab28646f444f65bc7d898a7b8",
+    "results/day_summary_2026-10-24.json": "2ef76953b056a540157099161399b7105ff1d368cb37581b4b954412035468fc",
+    "results/day_summary_2026-10-25.json": "74545981d29889fff3e35ef4f253482e5f7cd03142e7cecf2c02e43d8026c77a",
+    "results/day_summary_2026-10-26.json": "f0a0bd3d1f358f26b458234d15176b9e97b785aabb88f9a54f2120a4d1fab945",
+    "results/day_summary_2026-10-27.json": "65bf641ab41f3d0bd2d283e20e5baefe23377665c4305492b928078c29d08073",
+    "results/day_summary_2026-10-28.json": "2332cda3b1d9c95fe31dabf53822356d01c5ea0683a2af2570140af69427da13",
+    "results/day_summary_2026-10-29.json": "58675472c8bed84aff1604412d6758e475e1340e062f38b5f7c9a740da030568",
+    "results/day_summary_2026-10-30.json": "37be518d538fcbb4e1e35a87b9d34ba02e733968f716c952f205bc655fb4d86b",
+    "results/day_summary_2026-10-31.json": "3d55cb83356b0676afa2b205f571002558042eddabc9c83a5b7ea80b23983129",
+    "results/day_summary_2026-11-01.json": "f17f51a32c5bd3650d5fec4c77a8159721f4fa85ba5ddfbe3aae8890d2f367fa",
+    "results/day_summary_2026-11-02.json": "491e1ec7d5f2efb574c463ea694b11b0d529c442207f576e1b9662d30227dc57",
+    "results/day_summary_2026-11-03.json": "9d2a7feaecd51fb9e9477dd8fce3b7a56ba29f25356cd9326cf2fd4dc99c5e79",
+    "results/day_summary_2026-11-04.json": "7a0b1cf91e85d7b56a5fa691907755305d9f0223d0c3ef0f38e54dfbde247228",
+    "results/day_summary_2026-11-05.json": "3b907f874340bd48bf7179d66fe8b957e22d8434f01333c2288a09bb5771cc9f",
+    "results/day_summary_2026-11-06.json": "ca7ed52f0fd787c5509c693027196f9c15337f6c7cf44cc471426820b6899cea",
+    "results/day_summary_2026-11-07.json": "a4e01053b7dddc5d32d7d35b6ed8948127afdce94547cabc39ea17e76a5cfd1c",
+    "results/day_summary_2026-11-08.json": "be53a116b115d78f9b41650daf8acfcf3da88cfdd83f5ba06033916fdd4cd57f",
+    "results/day_summary_2026-11-09.json": "f84601ac083798424608bdad651465342d32ea9a263ee517aacc9ec38c75603e",
+    "results/day_summary_2026-11-10.json": "abbd5cee5a603035779dc2945f30697d0b9b96c4ce144885f6b43917fa845c3e",
+    "results/day_summary_2026-11-11.json": "635e548e9d6556698a7678ee08ad2e2017f92d78d9d19080d2cb83e027ea0dc6",
+    "results/day_summary_2026-11-12.json": "da7ed5ae16438893501b620e484563512afb7634e46f0ac2bf6868def0d29450",
+    "results/day_summary_2026-11-13.json": "a43bd813b9fb3bb9b4b20519223c8fdb048282df421d28c9416e892265269fc6",
+    "results/day_summary_2026-11-14.json": "168fd38f405837f2a0a8c0f4e37c32eb45addeda71f22f2fff357ccfd894c167",
+    "results/day_summary_2026-11-15.json": "d48718d14eb2a4da8cd382e14c882e60d006816e0ebbc66097779bba56803cb1",
+    "results/day_summary_2026-11-16.json": "fcfa23ecf60ed1172c5da57dc19ef0e40865405d2ee07e4d3ba574b376b24e15",
+    "results/day_summary_2026-11-17.json": "ad353a0b5547539eac340e805122f9a4c0175c92094d217cbc92f386671bee3e",
+    "results/day_summary_2026-11-18.json": "fb0df21e60dc1fe6b4bc60b2a9d4b49f68d54be85152420387f2162c039fca92",
+    "results/day_summary_2026-11-19.json": "9c94105c85a0527125b9f49876a6b76371be2345a6f3d4bc3f2aa5a53341bb59",
+    "results/day_summary_2026-11-20.json": "61c4159c3d6b473a20830c26b1a1b7fef21131dd30979332b93b500040ed221b",
+    "results/day_summary_2026-11-21.json": "0b627c85d0b70c82fb607bfcb6a01e11e0af94bdd380e07a9fac07a1769c8626",
+    "results/day_summary_2026-11-22.json": "2a1265aaeb21ce285ace61ad99e515382a61a4fbe764bcb7ce2bd7b0faec9d3a",
+    "results/models/frozen_config.json": "4c302a23686084c6fb1613a382fc0c3fd7eb2b81df7384995ee699b28c8cf3f1",
+    "results/models/model_bundle.pkl": "4d3a1f2b874c8ea7838434eea832f7759be5b1c0080786bca073c441e55cc91c",
+    "results/phase_c_markout_curves.png": "70593159132632e00099782d2f482d35f3b9f1f3cc448b0c4a708a5bdd573436",
+    "results/phase_c_quality_coverage.png": "b78f5c3bf59c3c22b1032b07e36c2f3bc57b52b51755296ff7fbbe5d37041e81",
+    "results/phase_c_report.json": "1eb18ea64692f7ee26d915301d222cf5ba9c2641fc5b0093d8a5661ec98a9089",
+    "results/phase_c_spread_decomp_by_series.png": "b5986c64c596f928da8793395e09925efa5a47f5e58f9a69e39f29ed59239827",
+    "results/phase_c_state_dependence.png": "11ff2142bd1541343d75e188155ca2941204e4e2ae26cd1815c17c72ce1cb65e",
+    "results/phase_d_decile_calibration.png": "eb5ef2f44d765b66caebe33b459fdd0a4581e52a373885b074275b21f5efe053",
+    "results/phase_d_e_test_report.json": "a970073810b6b14403b3f8d9f27b39e2a4a718480a39f6c928574f1a54663f61",
+    "results/phase_e_matched_differences.png": "425f88e79b663b6e08785b6627cbc0f8ab7be7ab9890a4c448d8fd7037fb4b9c",
+    "results/phase_e_retention_edge_curve.png": "7f8193f996b1188a5a5e3e38a69bad0946a31be86ebdfa98d5adec3b9b438126",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15.parquet": "ff80adaa146ebde8d1c0c220284b5c904ce94c993529da6bb6b83e5febc2caf0",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_markouts.png": "436a606e44f4c895321077321a1b1ea18fe6e6466ea09f5917394d453a9e14f1",
+    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_summary.json": "067699e70fcf1ddc02918813481d5150b449e5e1290be0eb7b43f2fcf99ce2bd"
   }
 }

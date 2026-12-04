@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-11-09",
-  "schema_version": "v3_receipt_time",
+  "schema_version": "v4_continuous_valid_book",
   "reconstruction_stats": {
     "total_lines": 2313967,
     "sessions_seen": 24,
@@ -10,7 +10,7 @@
     "seq_gaps": 0,
     "trades_parsed": 30356,
     "duplicate_trade_ids": 0,
-    "bbo_rows_emitted": 241877,
+    "bbo_rows_emitted": 242389,
     "metadata_markets": 205693
   },
   "ticker_validation": {
@@ -27,10 +27,10 @@
     "pretrade_one_sided": 1494
   },
   "valid_30s_overall": {
-    "n_trades": 19359,
-    "es_mean": 0.981280024794669,
-    "as_mean": 1.8572446923911359,
-    "rs_mean": -0.8759646675964667
+    "n_trades": 19300,
+    "es_mean": 0.9812642487046631,
+    "as_mean": 1.8383264248704665,
+    "rs_mean": -0.857062176165803
   },
   "top_series": [
     {
@@ -49,11 +49,11 @@
       "total_trades": 2457,
       "unique_markets": 2,
       "pretrade_valid_trades": 2410,
-      "valid_30s_trades": 2097,
-      "valid_30s_contracts": 61463.91,
-      "es_30s_mean": 0.8181926561754886,
-      "as_30s_mean": 0.6736766809728182,
-      "rs_30s_mean": 0.14451597520267045
+      "valid_30s_trades": 2046,
+      "valid_30s_contracts": 60166.53,
+      "es_30s_mean": 0.8157624633431084,
+      "as_30s_mean": 0.47971652003910065,
+      "rs_30s_mean": 0.3360459433040078
     },
     {
       "series_ticker": "KXNATGAS15M",
@@ -192,11 +192,11 @@
       "total_trades": 92,
       "unique_markets": 7,
       "pretrade_valid_trades": 92,
-      "valid_30s_trades": 92,
-      "valid_30s_contracts": 4804.48,
-      "es_30s_mean": 2.0434782608695654,
-      "as_30s_mean": 4.570652173913044,
-      "rs_30s_mean": -2.527173913043478
+      "valid_30s_trades": 85,
+      "valid_30s_contracts": 4101.48,
+      "es_30s_mean": 2.0823529411764707,
+      "as_30s_mean": 4.594117647058823,
+      "rs_30s_mean": -2.511764705882353
     },
     {
       "series_ticker": "KXHIGHLAX",

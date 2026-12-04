@@ -356,6 +356,7 @@ def _flush_session(
                 collapsed
                 and collapsed[-1].segment_id == st.segment_id
                 and collapsed[-1].ts_ms == st.ts_ms
+                and collapsed[-1].valid_book == st.valid_book
             ):
                 collapsed[-1] = st
             elif collapsed and _bbo_signature(collapsed[-1]) == _bbo_signature(st):
