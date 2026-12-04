@@ -284,7 +284,7 @@ def process_day(
             pl.col("as_30s_cents").filter(pl.col("pretrade_valid") & pl.col("valid_30s")).mean().alias("as_30s_mean"),
             pl.col("rs_30s_cents").filter(pl.col("pretrade_valid") & pl.col("valid_30s")).mean().alias("rs_30s_mean"),
         )
-        .sort("valid_30s_trades", descending=True)
+        .sort(["valid_30s_trades", "series_ticker"], descending=[True, False])
     )
 
     summary = {

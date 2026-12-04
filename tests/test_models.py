@@ -27,10 +27,15 @@ def test_filter_metrics_retention_and_totals() -> None:
             "es_cents": [1.0, 1.0, 1.0],
             "as_30s_cents": [0.0, 2.0, 0.5],
             "rs_30s_cents": [1.0, -1.0, 0.5],
+            "yes_price_cents": [50.0, 50.0, 10.0],
         }
     )
     mask = np.array([True, False, True])
     res = filter_metrics(df, mask)
+    # Maker fee 0.0175*P*(1-P): 0.4375c at 50c, 0.1575c at 10c
+    assert res["net_rs_tw"] == pytest.approx(((1.0 - 0.4375) + (0.5 - 0.1575)) / 2)
+    assert res["total_net_rs_contract_cents"] == pytest.approx(10 * (1.0 - 0.4375) + 30 * (0.5 - 0.1575))
+    assert filter_metrics(df, mask, fee_coef=0.0)["net_rs_tw"] == pytest.approx(0.75)
     assert res["n_trades"] == 2
     assert res["retention_trades"] == pytest.approx(2.0 / 3.0)
     assert res["retention_contracts"] == pytest.approx(40.0 / 60.0)

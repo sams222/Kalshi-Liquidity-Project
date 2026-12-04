@@ -12,9 +12,9 @@ import numpy as np
 import polars as pl
 
 from batch import SCHEMA_VERSION, _iter_dates
-from features import FEATURE_COLUMNS
+from fees import MAKER_FEE_COEF
 from research import cluster_bootstrap_mean
-from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split
+from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split, predicted_edge_cents, realized_fee_cents
 
 
 def _predict_all(df: pl.DataFrame, bundle: dict) -> dict[str, np.ndarray]:
@@ -63,6 +63,54 @@ def compute_deciles(df: pl.DataFrame, y_pred: np.ndarray, n_bins: int = 10) -> l
             }
         )
     return out
+
+
+def random_filter_placebo(
+    test_df: pl.DataFrame,
+    mask: np.ndarray,
+    fee_coef: float,
+    n_draws: int = 1000,
+    seed: int = 7,
+) -> dict:
+    """Compare the frozen filter with random filters keeping the same number of fills.
+
+    Reports where the frozen filter's mean pre-fee and fee-net RS fall in the
+    distribution of random same-size selections (one-sided empirical p-value).
+    Also compares with a wide-spread rule matched to the same retention.
+    """
+    rs = test_df["rs_30s_cents"].to_numpy()
+    net = rs - realized_fee_cents(test_df, fee_coef)
+    n = len(rs)
+    k = int(mask.sum())
+    if k == 0 or k == n:
+        return {"n_kept": k}
+    rng = np.random.default_rng(seed)
+    rand_rs = np.empty(n_draws)
+    rand_net = np.empty(n_draws)
+    for i in range(n_draws):
+        idx = rng.choice(n, size=k, replace=False)
+        rand_rs[i] = rs[idx].mean()
+        rand_net[i] = net[idx].mean()
+    obs_rs = float(rs[mask].mean())
+    obs_net = float(net[mask].mean())
+
+    spread = test_df["spread_cents"].to_numpy()
+    order = np.argsort(-spread, kind="mergesort")
+    spread_mask = np.zeros(n, dtype=bool)
+    spread_mask[order[:k]] = True
+    return {
+        "n_kept": k,
+        "n_draws": n_draws,
+        "frozen_rs_tw": obs_rs,
+        "frozen_net_rs_tw": obs_net,
+        "random_rs_tw_mean": float(rand_rs.mean()),
+        "random_rs_tw_p95": float(np.percentile(rand_rs, 95)),
+        "random_net_rs_tw_p95": float(np.percentile(rand_net, 95)),
+        "p_value_rs": float((1 + np.sum(rand_rs >= obs_rs)) / (n_draws + 1)),
+        "p_value_net_rs": float((1 + np.sum(rand_net >= obs_net)) / (n_draws + 1)),
+        "matched_wide_spread_rule": filter_metrics(test_df, spread_mask, fee_coef),
+        "note": "Random draws are independent fills, so this ignores clustering; treat p-values as optimistic.",
+    }
 
 
 def plot_decile_calibration(deciles: list[dict], model_name: str, date_label: str, out_path: Path) -> None:
@@ -114,6 +162,7 @@ def plot_retention_curve(
     frozen_thr: float,
     date_label: str,
     out_path: Path,
+    fee_coef: float = MAKER_FEE_COEF,
 ) -> dict:
     """Phase E retention-vs-edge curve comparing ML filter, spread filter, imbalance filter, and random."""
     spread = test_df["spread_cents"].to_numpy()
@@ -128,7 +177,7 @@ def plot_retention_curve(
             else:
                 q = np.percentile(score, 100 - p)
                 mask = score >= q
-            m = filter_metrics(test_df, mask)
+            m = filter_metrics(test_df, mask, fee_coef)
             m["target_pct"] = p
             pts.append(m)
         return pts
@@ -142,14 +191,14 @@ def plot_retention_curve(
     rand_score = rng.random(test_df.height)
     rand_pts = sweep_by_score(rand_score)
 
-    frozen_res = filter_metrics(test_df, pred_edge >= frozen_thr)
-    baseline_all = filter_metrics(test_df, np.ones(test_df.height, dtype=bool))
+    frozen_res = filter_metrics(test_df, pred_edge >= frozen_thr, fee_coef)
+    baseline_all = filter_metrics(test_df, np.ones(test_df.height, dtype=bool), fee_coef)
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), dpi=150)
     ax = axes[0]
     ax.axhline(0, color="#666666", linestyle="--", linewidth=0.9)
     for pts, label, style in (
-        (ml_pts, "ML Filter (0.5*spread - pred AS)", "o-"),
+        (ml_pts, "ML Filter (0.5*spread - pred AS - fee)", "o-"),
         (imb_pts, "Maker-Side Imbalance Filter", "s--"),
         (spread_pts, "Simple Wide-Spread Filter", "^--"),
         (rand_pts, "Random Retention Benchmark", ":"),
@@ -235,6 +284,7 @@ def evaluate_test(
     test_metrics = {name: eval_regression(y_test, p, base_pred) for name, p in preds.items()}
     best_name = frozen_cfg["best_model_name"]
     frozen_thr = float(frozen_cfg["frozen_edge_threshold_cents"])
+    fee_coef = float(frozen_cfg.get("maker_fee_coef", MAKER_FEE_COEF))
     best_pred = preds[best_name]
 
     # Latency sensitivity check (features lagged by 100 ms)
@@ -257,21 +307,28 @@ def evaluate_test(
     deciles = compute_deciles(test_df, best_pred, n_bins=10)
     plot_decile_calibration(deciles, best_name, date_label, results_dir / "phase_d_decile_calibration.png")
 
-    pred_edge = 0.5 * test_df["spread_cents"].to_numpy() - best_pred
-    econ = plot_retention_curve(test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png")
+    pred_edge = predicted_edge_cents(test_df, best_pred, fee_coef)
+    econ = plot_retention_curve(
+        test_df, pred_edge, frozen_thr, date_label, results_dir / "phase_e_retention_edge_curve.png", fee_coef
+    )
+    placebo = random_filter_placebo(test_df, pred_edge >= frozen_thr, fee_coef)
 
-    # Labeled fee sensitivity scenarios on Policy A vs Policy B
+    # Fee scenarios: no maker fee (multiplier 0) vs Kalshi's maker schedule (multiplier 1).
+    # The policy mask stays frozen; only the realized fee charged changes.
+    frozen_mask = pred_edge >= frozen_thr
+    all_mask = np.ones(test_df.height, dtype=bool)
     fee_scenarios = []
-    for fee_c in (0.0, 0.25, 0.50):
-        pa = econ["policy_a_all"]
-        pb = econ["policy_b_frozen"]
+    for label, coef in (("no_maker_fee", 0.0), ("kalshi_maker_schedule", MAKER_FEE_COEF)):
+        pa = filter_metrics(test_df, all_mask, coef)
+        pb = filter_metrics(test_df, frozen_mask, coef)
         fee_scenarios.append(
             {
-                "assumed_maker_fee_cents": fee_c,
-                "policy_a_net_rs_tw": pa["rs_tw"] - fee_c,
-                "policy_b_net_rs_tw": pb["rs_tw"] - fee_c,
-                "policy_a_net_total_dollars": (pa["total_rs_contract_cents"] - fee_c * pa["total_contracts"]) / 100.0,
-                "policy_b_net_total_dollars": (pb["total_rs_contract_cents"] - fee_c * pb["total_contracts"]) / 100.0,
+                "scenario": label,
+                "maker_fee_coef": coef,
+                "policy_a_net_rs_tw": pa["net_rs_tw"],
+                "policy_b_net_rs_tw": pb["net_rs_tw"],
+                "policy_a_net_total_dollars": pa["total_net_rs_contract_cents"] / 100.0,
+                "policy_b_net_total_dollars": pb["total_net_rs_contract_cents"] / 100.0,
             }
         )
 
@@ -289,6 +346,9 @@ def evaluate_test(
         "deciles": deciles,
         "economic_evaluation": econ,
         "fee_scenarios": fee_scenarios,
+        "random_filter_placebo": placebo,
+        "features_version": frozen_cfg.get("features_version"),
+        "maker_fee_coef": fee_coef,
     }
     (results_dir / "phase_d_e_test_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
@@ -309,6 +369,11 @@ def main() -> None:
     pb = rep["economic_evaluation"]["policy_b_frozen"]
     print(f"Policy A (all fills): n={pa['n_trades']:,} RS_tw={pa['rs_tw']:+.3f}c Total$={pa['total_rs_contract_cents']/100:.2f}")
     print(f"Policy B (frozen):    n={pb['n_trades']:,} ({pb['retention_trades']*100:.1f}%) RS_tw={pb['rs_tw']:+.3f}c Total$={pb['total_rs_contract_cents']/100:.2f}")
+    print(f"Net of maker fee:     A={pa['net_rs_tw']:+.3f}c  B={pb['net_rs_tw']:+.3f}c")
+    pl_ = rep["random_filter_placebo"]
+    if "p_value_rs" in pl_:
+        print(f"Placebo: frozen RS {pl_['frozen_rs_tw']:+.3f}c vs random p95 {pl_['random_rs_tw_p95']:+.3f}c (p={pl_['p_value_rs']:.4f}); "
+              f"matched spread rule RS {pl_['matched_wide_spread_rule']['rs_tw']:+.3f}c")
 
 
 if __name__ == "__main__":

@@ -99,3 +99,18 @@ def test_features_strictly_prior_and_zero_fill_leakage() -> None:
     assert row["dir_ret_5s"] == pytest.approx(2.0)  # mid moved 50 -> 52 in taker's (+1) direction
     assert math.isnan(row["dir_ret_30s"])  # no BBO at <= 10_000 - 30_000
     assert row["time_to_close_s"] == pytest.approx(40.0)
+
+
+def test_ticker_close_ts_parses_eastern_time():
+    from datetime import datetime, timezone
+    from features import ticker_close_ts_ms
+
+    # 2026-10-03 05:15 ET (EDT, UTC-4) -> 09:15 UTC
+    ms = ticker_close_ts_ms("KXETH15M-26OCT030515-15")
+    assert ms == int(datetime(2026, 10, 3, 9, 15, tzinfo=timezone.utc).timestamp() * 1000)
+    # After DST ends: 2026-11-20 14:15 ET (EST, UTC-5) -> 19:15 UTC
+    ms2 = ticker_close_ts_ms("KXBTC15M-26NOV201415-15")
+    assert ms2 == int(datetime(2026, 11, 20, 19, 15, tzinfo=timezone.utc).timestamp() * 1000)
+    # No time of day in the ticker -> unknown
+    assert ticker_close_ts_ms("KXBTCY-26DEC31-B100000") is None
+    assert ticker_close_ts_ms("KXATPDOUBLES-26NOV20SMITHJONES") is None

@@ -19,10 +19,13 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 from batch import SCHEMA_VERSION, _iter_dates
-from features import FEATURE_COLUMNS, build_features_for_dates
+from features import FEATURES_VERSION, build_features_for_dates
+from fees import MAKER_FEE_COEF, maker_fee_cents_array
 
 # Side-symmetric / quote-aligned features (excludes raw directional quote_side,
-# raw mid_cents, and 98%-NaN time_to_close_s so models do not overfit multi-week drift).
+# raw mid_cents, and 98%-NaN metadata time_to_close_s so models do not overfit
+# multi-week drift). min_to_close comes from the ticker's scheduled close time
+# (NaN for tickers without a time of day; HistGradientBoosting handles NaN natively).
 MODEL_FEATURES: tuple[str, ...] = (
     "spread_cents",
     "mid_dist_from_50",
@@ -40,6 +43,7 @@ MODEL_FEATURES: tuple[str, ...] = (
     "log_prior_30s_trades",
     "log_prior_30s_volume",
     "prior_30s_aligned_signed_count",
+    "min_to_close",
     "is_15m_series",
 )
 
@@ -81,8 +85,26 @@ def _df_to_arrays(
     return x_num, s_col, y
 
 
-def filter_metrics(df: pl.DataFrame, mask: np.ndarray) -> dict[str, float]:
-    """Compute economic summary for retained fills under a boolean mask."""
+def quote_price_cents(df: pl.DataFrame) -> np.ndarray:
+    """Price of the hypothetical resting quote at decision time (bid for +1, ask for -1)."""
+    return df["mid_cents"].to_numpy() - df["quote_side"].to_numpy() * 0.5 * df["spread_cents"].to_numpy()
+
+
+def predicted_edge_cents(df: pl.DataFrame, pred_as: np.ndarray, fee_coef: float = MAKER_FEE_COEF) -> np.ndarray:
+    """Quote-time expected edge: half spread - predicted AS_30s - maker fee at the quote price."""
+    return 0.5 * df["spread_cents"].to_numpy() - pred_as - maker_fee_cents_array(quote_price_cents(df), fee_coef)
+
+
+def realized_fee_cents(df: pl.DataFrame, fee_coef: float = MAKER_FEE_COEF) -> np.ndarray:
+    return maker_fee_cents_array(df["yes_price_cents"].to_numpy(), fee_coef)
+
+
+def filter_metrics(df: pl.DataFrame, mask: np.ndarray, fee_coef: float = MAKER_FEE_COEF) -> dict[str, float]:
+    """Compute economic summary for retained fills under a boolean mask.
+
+    ``rs_*`` fields are pre-fee; ``net_rs_*`` subtract the maker fee schedule
+    (``fee_coef``) at each fill's trade price.
+    """
     n_tot = df.height
     n_ret = int(mask.sum())
     if n_ret == 0:
@@ -94,6 +116,7 @@ def filter_metrics(df: pl.DataFrame, mask: np.ndarray) -> dict[str, float]:
     as_vals = sub["as_30s_cents"].to_numpy()
     rs_vals = sub["rs_30s_cents"].to_numpy()
     w = sub["size_contracts"].to_numpy()
+    net_vals = rs_vals - realized_fee_cents(sub, fee_coef)
     return {
         "n_trades": n_ret,
         "retention_trades": n_ret / n_tot,
@@ -104,6 +127,9 @@ def filter_metrics(df: pl.DataFrame, mask: np.ndarray) -> dict[str, float]:
         "rs_tw": float(rs_vals.mean()),
         "rs_cw": float(np.average(rs_vals, weights=w)) if ret_w > 0 else 0.0,
         "total_rs_contract_cents": float(np.sum(rs_vals * w)),
+        "net_rs_tw": float(net_vals.mean()),
+        "net_rs_cw": float(np.average(net_vals, weights=w)) if ret_w > 0 else 0.0,
+        "total_net_rs_contract_cents": float(np.sum(net_vals * w)),
     }
 
 
@@ -115,7 +141,9 @@ def load_or_build_split(
     overwrite: bool = False,
 ) -> pl.DataFrame:
     suffix = "" if decision_lag_ms == 0 else f"_lag{decision_lag_ms}"
-    cache_path = processed_dir / "features" / f"split={split_name}{suffix}_{SCHEMA_VERSION}" / "data.parquet"
+    cache_path = (
+        processed_dir / "features" / f"split={split_name}{suffix}_{SCHEMA_VERSION}_{FEATURES_VERSION}" / "data.parquet"
+    )
     if cache_path.exists() and not overwrite:
         return pl.read_parquet(cache_path)
     df = build_features_for_dates(dates, processed_dir, decision_lag_ms=decision_lag_ms)
@@ -132,6 +160,7 @@ def train_and_freeze(
     val_start: str = "2026-11-07",
     val_end: str = "2026-11-14",
     overwrite_features: bool = False,
+    fee_coef: float = MAKER_FEE_COEF,
 ) -> dict:
     train_dates = _iter_dates(train_start, train_end)
     val_dates = _iter_dates(val_start, val_end)
@@ -225,22 +254,21 @@ def train_and_freeze(
     best_pred_va = preds_map[best_name]
 
     # Phase E threshold sweep on Validation using quote-time expected edge:
-    # quoted_half_spread (0.5 * spread_cents) - predicted AS_30s
-    half_spread_va = 0.5 * val_df["spread_cents"].to_numpy()
-    pred_edge_va = half_spread_va - best_pred_va
+    # quoted half spread - predicted AS_30s - maker fee at the quote price
+    pred_edge_va = predicted_edge_cents(val_df, best_pred_va, fee_coef)
 
-    thresholds = [-0.5, -0.25, 0.0, 0.1, 0.25, 0.5]
+    thresholds = [-0.5, -0.25, 0.0, 0.1, 0.25, 0.5, 0.75, 1.0]
     sweep = []
     for thr in thresholds:
-        m = filter_metrics(val_df, pred_edge_va >= thr)
+        m = filter_metrics(val_df, pred_edge_va >= thr, fee_coef)
         m["threshold_cents"] = thr
         sweep.append(m)
 
-    # Freeze threshold: choose threshold >= 0.0 with highest total_rs_contract_cents
+    # Freeze threshold: choose threshold >= 0.0 with highest fee-net total edge
     # among thresholds keeping at least 15% of validation trades, fallback to 0.0.
     candidates = [s for s in sweep if s["threshold_cents"] >= 0.0 and s["retention_trades"] >= 0.15]
     if candidates:
-        frozen_thr = max(candidates, key=lambda s: s["total_rs_contract_cents"])["threshold_cents"]
+        frozen_thr = max(candidates, key=lambda s: s["total_net_rs_contract_cents"])["threshold_cents"]
     else:
         frozen_thr = 0.0
 
@@ -256,12 +284,15 @@ def train_and_freeze(
         "ridge_pipe": ridge_pipe,
         "ord_enc": ord_enc,
         "gbdt": gbdt,
+        "fee_coef": fee_coef,
     }
     with (models_dir / "model_bundle.pkl").open("wb") as f:
         pickle.dump(bundle, f)
 
     frozen_config = {
         "schema_version": SCHEMA_VERSION,
+        "features_version": FEATURES_VERSION,
+        "maker_fee_coef": fee_coef,
         "train_range": [train_start, train_end],
         "val_range": [val_start, val_end],
         "train_rows": train_df.height,

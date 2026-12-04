@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "advisor-smoke",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/private/tmp/claude-501/s/961867016766/scratchpad/smoke/site"],
+      "port": 8765
+    },
+    {
+      "name": "advisor",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "advisor"],
+      "port": 8766
+    }
+  ]
+}

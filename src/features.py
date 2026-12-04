@@ -1,15 +1,25 @@
-"""Strictly historical, quote-time feature extraction for 30s adverse-selection modeling."""
+"""Strictly historical, quote-time feature extraction for 30s adverse-selection modeling.
+
+``MarketFeatureIndex`` holds one market-day's valid BBO and trade timelines and
+computes features for a hypothetical resting quote on either side at any decision
+time. ``compute_day_features`` applies it at each observed public fill (training
+labels); ``advisor.py`` applies it along the whole BBO timeline for both sides.
+"""
 
 from __future__ import annotations
 
 import bisect
-from collections import defaultdict, deque
+from datetime import datetime
 import math
 from pathlib import Path
+import re
 from typing import Sequence
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
+
+FEATURES_VERSION = "f2_ticker_expiry"
 
 FEATURE_COLUMNS: tuple[str, ...] = (
     "quote_side",
@@ -33,8 +43,263 @@ FEATURE_COLUMNS: tuple[str, ...] = (
     "prior_30s_aligned_signed_count",
     "time_to_close_s",
     "has_time_to_close",
+    "min_to_close",
     "is_15m_series",
 )
+
+_MONTHS = {m: i for i, m in enumerate(
+    ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"), start=1)}
+_TICKER_TIME_RE = re.compile(r"-(\d{2})([A-Z]{3})(\d{2})(\d{2})(\d{2})(?:-|$)")
+_ET = ZoneInfo("America/New_York")
+
+
+def ticker_close_ts_ms(market_ticker: str) -> int | None:
+    """Scheduled close time encoded in a Kalshi ticker, e.g. ``KXETH15M-26OCT030515-15``.
+
+    The ``YYMONDDHHMM`` block is the contract's close in US Eastern time. Checked
+    against exchange close timestamps on 35,757 markets (Oct 13-29): all matched
+    exactly. Hour-only blocks (``YYMONDDHH``) are not parsed: several series use
+    them with other date orders or half-hour closes, so they disagreed with the
+    exchange's close time on ~1.6% of markets. It is
+    part of the public contract terms, known from listing, so using it is
+    point-in-time safe. Returns None when the ticker carries no time of day.
+    """
+    m = _TICKER_TIME_RE.search(market_ticker)
+    if m is None:
+        return None
+    yy, mon, dd, hh, mm = m.groups()
+    month = _MONTHS.get(mon)
+    if month is None:
+        return None
+    try:
+        dt = datetime(2000 + int(yy), month, int(dd), int(hh), int(mm), tzinfo=_ET)
+    except ValueError:
+        return None
+    return int(dt.timestamp() * 1000)
+
+
+class MarketFeatureIndex:
+    """Point-in-time feature lookups for one market over one UTC day."""
+
+    def __init__(
+        self,
+        market_ticker: str,
+        series_ticker: str,
+        bbo_valid: pl.DataFrame,
+        trades: pl.DataFrame,
+        close_ts_ms: int | None = None,
+        metadata_observed_at_ms: int | None = None,
+    ) -> None:
+        self.market_ticker = market_ticker
+        self.series_ticker = series_ticker
+        self.b_ts: list[int] = bbo_valid["ts_ms"].to_list()
+        self.b_seg: list[int] = bbo_valid["segment_id"].to_list()
+        self.b_mid: list[float] = bbo_valid["midpoint_cents"].to_list()
+        self.b_bid: list[float] = bbo_valid["best_bid_cents"].to_list()
+        self.b_ask: list[float] = bbo_valid["best_ask_cents"].to_list()
+        self.b_bd: list[float] = bbo_valid["bid_depth_contracts"].to_list()
+        self.b_ad: list[float] = bbo_valid["ask_depth_contracts"].to_list()
+        self.t_ts: list[int] = trades["ts_ms"].to_list() if trades.height else []
+        t_sz: list[float] = trades["size_contracts"].to_list() if trades.height else []
+        t_dir: list[int] = trades["taker_direction"].to_list() if trades.height else []
+        self.meta_close_ms = close_ts_ms
+        self.meta_obs_ms = metadata_observed_at_ms
+        self.ticker_close_ms = ticker_close_ts_ms(market_ticker)
+        self.is_15m = 1.0 if series_ticker.endswith("15M") else 0.0
+
+        n_b = len(self.b_ts)
+        self.pref_b_sq = [0.0] * (n_b + 1)
+        self.seg_first_idx: dict[int, int] = {}
+        for i in range(n_b):
+            seg_i = self.b_seg[i]
+            if seg_i not in self.seg_first_idx:
+                self.seg_first_idx[seg_i] = i
+            if i > 0 and self.b_seg[i - 1] == seg_i:
+                d_m = self.b_mid[i] - self.b_mid[i - 1]
+                self.pref_b_sq[i + 1] = self.pref_b_sq[i] + d_m * d_m
+            else:
+                self.pref_b_sq[i + 1] = self.pref_b_sq[i]
+
+        n_t = len(self.t_ts)
+        self.pref_sz = [0.0] * (n_t + 1)
+        self.pref_signed_sz = [0.0] * (n_t + 1)
+        self.pref_signed_cnt = [0] * (n_t + 1)
+        for i in range(n_t):
+            self.pref_sz[i + 1] = self.pref_sz[i] + t_sz[i]
+            self.pref_signed_sz[i + 1] = self.pref_signed_sz[i] + t_dir[i] * t_sz[i]
+            self.pref_signed_cnt[i + 1] = self.pref_signed_cnt[i] + t_dir[i]
+
+    def state_index(self, decision_ts: int, decision_lag_ms: int = 0) -> tuple[int, int, int]:
+        """Return (bbo index, trade upper bound, cutoff ms) for data strictly usable at ``decision_ts``."""
+        if decision_lag_ms <= 0:
+            b_idx = bisect.bisect_left(self.b_ts, decision_ts) - 1
+            t_hi = bisect.bisect_left(self.t_ts, decision_ts)
+            cutoff_ms = decision_ts - 1
+        else:
+            cutoff_ms = decision_ts - decision_lag_ms
+            b_idx = bisect.bisect_right(self.b_ts, cutoff_ms) - 1
+            t_hi = bisect.bisect_right(self.t_ts, cutoff_ms)
+        return b_idx, t_hi, cutoff_ms
+
+    def features_at(
+        self,
+        decision_ts: int,
+        quote_side: int,
+        decision_lag_ms: int = 0,
+        state: tuple[int, int, int] | None = None,
+    ) -> dict[str, float] | None:
+        """Features for a resting quote on ``quote_side`` (+1 bid, -1 ask) at ``decision_ts``.
+
+        Uses only BBO states and trades received strictly before the decision
+        time (or at/before ``decision_ts - decision_lag_ms`` when lagged).
+        """
+        b_idx, t_hi, cutoff_ms = state if state is not None else self.state_index(decision_ts, decision_lag_ms)
+        if b_idx < 0:
+            return None
+        b_ts, b_seg, b_mid = self.b_ts, self.b_seg, self.b_mid
+
+        seg = b_seg[b_idx]
+        m_t = b_mid[b_idx]
+        yb = self.b_bid[b_idx]
+        ya = self.b_ask[b_idx]
+        bd = self.b_bd[b_idx]
+        ad = self.b_ad[b_idx]
+        spread = ya - yb
+        tot_d = bd + ad
+        imb = ((bd - ad) / tot_d) if tot_d > 0 else 0.0
+        micro = ((ya * bd + yb * ad) / tot_d) if tot_d > 0 else m_t
+        age_ms = max(decision_ts - b_ts[b_idx], 0)
+
+        maker_depth = bd if quote_side == 1 else ad
+        opp_depth = ad if quote_side == 1 else bd
+
+        idx_5s = bisect.bisect_right(b_ts, cutoff_ms - 5_000) - 1
+        if idx_5s >= 0 and b_seg[idx_5s] == seg:
+            ret_5s = m_t - b_mid[idx_5s]
+            dir_ret_5s = (-quote_side) * ret_5s
+            abs_ret_5s = abs(ret_5s)
+        else:
+            dir_ret_5s = float("nan")
+            abs_ret_5s = float("nan")
+
+        idx_30s = bisect.bisect_right(b_ts, cutoff_ms - 30_000) - 1
+        if idx_30s >= 0 and b_seg[idx_30s] == seg:
+            ret_30s = m_t - b_mid[idx_30s]
+            dir_ret_30s = (-quote_side) * ret_30s
+            abs_ret_30s = abs(ret_30s)
+        else:
+            dir_ret_30s = float("nan")
+            abs_ret_30s = float("nan")
+
+        idx_60s_lo = bisect.bisect_left(b_ts, cutoff_ms - 60_000)
+        seg_lo = max(idx_60s_lo, self.seg_first_idx[seg])
+        n_updates = max(b_idx - seg_lo + 1, 0)
+        if n_updates >= 2:
+            sq_diffs = self.pref_b_sq[b_idx + 1] - self.pref_b_sq[seg_lo + 1]
+            vol_60s = math.sqrt(max(sq_diffs, 0.0) / (n_updates - 1))
+        else:
+            vol_60s = 0.0
+
+        t_lo = bisect.bisect_left(self.t_ts, cutoff_ms - 30_000)
+        t_lo = min(t_lo, t_hi)
+        prior_cnt = t_hi - t_lo
+        prior_vol = self.pref_sz[t_hi] - self.pref_sz[t_lo]
+        prior_svol = self.pref_signed_sz[t_hi] - self.pref_signed_sz[t_lo]
+        prior_scnt = self.pref_signed_cnt[t_hi] - self.pref_signed_cnt[t_lo]
+
+        # Metadata close time only once observed (kept for continuity with v1 features)
+        c_ms, o_ms = self.meta_close_ms, self.meta_obs_ms
+        if c_ms is not None and o_ms is not None and o_ms <= decision_ts and c_ms >= decision_ts:
+            ttc = (c_ms - decision_ts) / 1000.0
+            has_ttc = 1.0
+        else:
+            ttc = float("nan")
+            has_ttc = 0.0
+
+        # Scheduled close from the ticker's public contract terms
+        if self.ticker_close_ms is not None and self.ticker_close_ms >= decision_ts:
+            min_to_close = (self.ticker_close_ms - decision_ts) / 60_000.0
+        else:
+            min_to_close = float("nan")
+
+        return {
+            "quote_side": float(quote_side),
+            "spread_cents": float(spread),
+            "mid_cents": float(m_t),
+            "mid_dist_from_50": abs(float(m_t) - 50.0),
+            "log_maker_depth": math.log1p(max(maker_depth, 0.0)),
+            "log_opp_depth": math.log1p(max(opp_depth, 0.0)),
+            "maker_side_imbalance": float(quote_side * imb),
+            "microprice_pressure": float((-quote_side) * (micro - m_t)),
+            "log_pretrade_age_ms": math.log1p(age_ms),
+            "dir_ret_5s": dir_ret_5s,
+            "abs_ret_5s": abs_ret_5s,
+            "dir_ret_30s": dir_ret_30s,
+            "abs_ret_30s": abs_ret_30s,
+            "vol_60s": vol_60s,
+            "bbo_updates_60s": float(n_updates),
+            "log_prior_30s_trades": math.log1p(prior_cnt),
+            "log_prior_30s_volume": math.log1p(max(prior_vol, 0.0)),
+            "prior_30s_aligned_signed_vol": float((-quote_side) * prior_svol),
+            "prior_30s_aligned_signed_count": float((-quote_side) * prior_scnt),
+            "time_to_close_s": ttc,
+            "has_time_to_close": has_ttc,
+            "min_to_close": min_to_close,
+            "is_15m_series": self.is_15m,
+        }
+
+
+def valid_bbo(bbo_df: pl.DataFrame) -> pl.DataFrame:
+    return (
+        bbo_df.filter(pl.col("valid_book") & pl.col("midpoint_cents").is_not_null())
+        .sort(["market_ticker", "ts_ms", "segment_id", "seq"])
+    )
+
+
+def build_market_indexes(
+    bbo_df: pl.DataFrame,
+    trades_df: pl.DataFrame,
+    metadata_df: pl.DataFrame,
+    markets: Sequence[str] | None = None,
+    series_by_market: dict[str, str] | None = None,
+) -> dict[str, MarketFeatureIndex]:
+    """Build a ``MarketFeatureIndex`` per market from one day's processed tables."""
+    bbo_v = valid_bbo(bbo_df)
+    tr_sorted = trades_df.sort(["market_ticker", "ts_ms", "seq"])
+    if markets is not None:
+        keep = list(markets)
+        bbo_v = bbo_v.filter(pl.col("market_ticker").is_in(keep))
+        tr_sorted = tr_sorted.filter(pl.col("market_ticker").is_in(keep))
+
+    tr_groups: dict[str, pl.DataFrame] = {}
+    for mt, grp in tr_sorted.group_by("market_ticker", maintain_order=True):
+        tr_groups[mt[0] if isinstance(mt, tuple) else mt] = grp
+
+    series_map = dict(series_by_market or {})
+    meta: dict[str, tuple[int | None, int | None]] = {}
+    if metadata_df.height > 0:
+        for row in metadata_df.iter_rows(named=True):
+            meta[row["market_ticker"]] = (row["close_ts_ms"], row["metadata_observed_at_ms"])
+            if row.get("series_ticker"):
+                series_map.setdefault(row["market_ticker"], row["series_ticker"])
+    for mt, grp in tr_groups.items():
+        if grp.height and "series_ticker" in grp.columns:
+            series_map.setdefault(mt, grp["series_ticker"][0])
+
+    out: dict[str, MarketFeatureIndex] = {}
+    empty_tr = tr_sorted.head(0)
+    for mt, grp in bbo_v.group_by("market_ticker", maintain_order=True):
+        key = mt[0] if isinstance(mt, tuple) else mt
+        c_ms, o_ms = meta.get(key, (None, None))
+        out[key] = MarketFeatureIndex(
+            key,
+            series_map.get(key, key.split("-")[0]),
+            grp,
+            tr_groups.get(key, empty_tr),
+            close_ts_ms=c_ms,
+            metadata_observed_at_ms=o_ms,
+        )
+    return out
 
 
 def compute_day_features(
@@ -57,195 +322,40 @@ def compute_day_features(
     if valid.height == 0:
         return pl.DataFrame()
 
-    # Index valid BBO timelines per market
-    bbo_valid = (
-        bbo_df.filter(pl.col("valid_book") & pl.col("midpoint_cents").is_not_null())
-        .sort(["market_ticker", "ts_ms", "segment_id", "seq"])
+    series_by_market = dict(zip(valid["market_ticker"].to_list(), valid["series_ticker"].to_list()))
+    indexes = build_market_indexes(
+        bbo_df, trades_df, metadata_df, markets=list(series_by_market), series_by_market=series_by_market
     )
-    bbo_by_mkt: dict[str, tuple[list[int], list[int], list[float], list[float], list[float], list[float], list[float]]] = {}
-    for mt, grp in bbo_valid.group_by("market_ticker", maintain_order=True):
-        key = mt[0] if isinstance(mt, tuple) else mt
-        bbo_by_mkt[key] = (
-            grp["ts_ms"].to_list(),
-            grp["segment_id"].to_list(),
-            grp["midpoint_cents"].to_list(),
-            grp["best_bid_cents"].to_list(),
-            grp["best_ask_cents"].to_list(),
-            grp["bid_depth_contracts"].to_list(),
-            grp["ask_depth_contracts"].to_list(),
-        )
-
-    # Index trades per market for strictly-prior activity windows
-    tr_sorted = trades_df.sort(["market_ticker", "ts_ms", "seq"])
-    tr_by_mkt: dict[str, tuple[list[int], list[float], list[int]]] = {}
-    for mt, grp in tr_sorted.group_by("market_ticker", maintain_order=True):
-        key = mt[0] if isinstance(mt, tuple) else mt
-        tr_by_mkt[key] = (
-            grp["ts_ms"].to_list(),
-            grp["size_contracts"].to_list(),
-            grp["taker_direction"].to_list(),
-        )
-
-    # Point-in-time market close metadata (only when observed at or before trade)
-    meta_by_mkt: dict[str, tuple[int | None, int | None]] = {}
-    if metadata_df.height > 0:
-        for row in metadata_df.iter_rows(named=True):
-            meta_by_mkt[row["market_ticker"]] = (row["close_ts_ms"], row["metadata_observed_at_ms"])
 
     out_rows: list[dict] = []
-    # Group valid fills by market so sliding windows are O(n)
     valid_sorted = valid.sort(["market_ticker", "ts_ms", "trade_id"])
-
     for mt_key, grp in valid_sorted.group_by("market_ticker", maintain_order=True):
         mt = mt_key[0] if isinstance(mt_key, tuple) else mt_key
-        bbo_data = bbo_by_mkt.get(mt)
-        if bbo_data is None:
+        idx = indexes.get(mt)
+        if idx is None:
             continue
-        b_ts, b_seg, b_mid, b_bid, b_ask, b_bd, b_ad = bbo_data
-        t_data = tr_by_mkt.get(mt, ([], [], []))
-        t_ts, t_sz, t_dir = t_data
-        close_ts_ms, obs_ms = meta_by_mkt.get(mt, (None, None))
-
-        # Precompute O(1) prefix sums for trailing 60s BBO volatility & update counts
-        n_b = len(b_ts)
-        pref_b_sq = [0.0] * (n_b + 1)
-        seg_first_idx: dict[int, int] = {}
-        for i in range(n_b):
-            seg_i = b_seg[i]
-            if seg_i not in seg_first_idx:
-                seg_first_idx[seg_i] = i
-            if i > 0 and b_seg[i - 1] == seg_i:
-                d_m = b_mid[i] - b_mid[i - 1]
-                pref_b_sq[i + 1] = pref_b_sq[i] + d_m * d_m
-            else:
-                pref_b_sq[i + 1] = pref_b_sq[i]
-
-        # Precompute cumulative trade sums per market for O(log N) window queries
-        n_t = len(t_ts)
-        pref_sz = [0.0] * (n_t + 1)
-        pref_signed_sz = [0.0] * (n_t + 1)
-        pref_signed_cnt = [0] * (n_t + 1)
-        for i in range(n_t):
-            pref_sz[i + 1] = pref_sz[i] + t_sz[i]
-            pref_signed_sz[i + 1] = pref_signed_sz[i] + t_dir[i] * t_sz[i]
-            pref_signed_cnt[i + 1] = pref_signed_cnt[i] + t_dir[i]
-
         for r in grp.iter_rows(named=True):
             trade_ts = int(r["ts_ms"])
-            # Decision cutoff: strictly < trade_ts (or <= trade_ts - decision_lag_ms when lag > 0)
-            if decision_lag_ms <= 0:
-                b_idx = bisect.bisect_left(b_ts, trade_ts) - 1
-                t_hi = bisect.bisect_left(t_ts, trade_ts)
-                cutoff_ms = trade_ts - 1
-            else:
-                cutoff_ms = trade_ts - decision_lag_ms
-                b_idx = bisect.bisect_right(b_ts, cutoff_ms) - 1
-                t_hi = bisect.bisect_right(t_ts, cutoff_ms)
-
-            if b_idx < 0:
-                continue
-
-            seg = b_seg[b_idx]
-            m_t = b_mid[b_idx]
-            yb = b_bid[b_idx]
-            ya = b_ask[b_idx]
-            bd = b_bd[b_idx]
-            ad = b_ad[b_idx]
-            spread = ya - yb
-            tot_d = bd + ad
-            imb = ((bd - ad) / tot_d) if tot_d > 0 else 0.0
-            micro = ((ya * bd + yb * ad) / tot_d) if tot_d > 0 else m_t
-            age_ms = max(trade_ts - b_ts[b_idx], 0)
-
             quote_side = -int(r["taker_direction"])  # +1 maker bid, -1 maker ask
-            maker_depth = bd if quote_side == 1 else ad
-            opp_depth = ad if quote_side == 1 else bd
-
-            # Trailing 5s and 30s midpoint in same segment
-            idx_5s = bisect.bisect_right(b_ts, cutoff_ms - 5_000) - 1
-            if idx_5s >= 0 and b_seg[idx_5s] == seg:
-                ret_5s = m_t - b_mid[idx_5s]
-                dir_ret_5s = (-quote_side) * ret_5s
-                abs_ret_5s = abs(ret_5s)
-            else:
-                dir_ret_5s = float("nan")
-                abs_ret_5s = float("nan")
-
-            idx_30s = bisect.bisect_right(b_ts, cutoff_ms - 30_000) - 1
-            if idx_30s >= 0 and b_seg[idx_30s] == seg:
-                ret_30s = m_t - b_mid[idx_30s]
-                dir_ret_30s = (-quote_side) * ret_30s
-                abs_ret_30s = abs(ret_30s)
-            else:
-                dir_ret_30s = float("nan")
-                abs_ret_30s = float("nan")
-
-            # Trailing 60s volatility in same segment (O(1) via prefix sums)
-            idx_60s_lo = bisect.bisect_left(b_ts, cutoff_ms - 60_000)
-            seg_lo = max(idx_60s_lo, seg_first_idx[seg])
-            n_updates = max(b_idx - seg_lo + 1, 0)
-            if n_updates >= 2:
-                sq_diffs = pref_b_sq[b_idx + 1] - pref_b_sq[seg_lo + 1]
-                vol_60s = math.sqrt(max(sq_diffs, 0.0) / (n_updates - 1))
-            else:
-                vol_60s = 0.0
-
-            # Trailing 30s trade activity strictly before cutoff
-            t_lo = bisect.bisect_left(t_ts, cutoff_ms - 30_000)
-            t_lo = min(t_lo, t_hi)
-            prior_cnt = t_hi - t_lo
-            prior_vol = pref_sz[t_hi] - pref_sz[t_lo]
-            prior_svol = pref_signed_sz[t_hi] - pref_signed_sz[t_lo]
-            prior_scnt = pref_signed_cnt[t_hi] - pref_signed_cnt[t_lo]
-
-            # Point-in-time close time
-            if close_ts_ms is not None and obs_ms is not None and obs_ms <= trade_ts and close_ts_ms >= trade_ts:
-                ttc = (close_ts_ms - trade_ts) / 1000.0
-                has_ttc = 1.0
-            else:
-                ttc = float("nan")
-                has_ttc = 0.0
-
-            series = r["series_ticker"]
-            out_rows.append(
-                {
-                    "date_utc": r["date_utc"],
-                    "trade_id": r["trade_id"],
-                    "market_ticker": mt,
-                    "series_ticker": series,
-                    "ts_ms": trade_ts,
-                    "size_contracts": float(r["size_contracts"]),
-                    "es_cents": float(r["es_cents"]),
-                    "as_30s_cents": float(r["as_30s_cents"]),
-                    "rs_30s_cents": float(r["rs_30s_cents"]),
-                    "quote_side": float(quote_side),
-                    "spread_cents": float(spread),
-                    "mid_cents": float(m_t),
-                    "mid_dist_from_50": abs(float(m_t) - 50.0),
-                    "log_maker_depth": math.log1p(max(maker_depth, 0.0)),
-                    "log_opp_depth": math.log1p(max(opp_depth, 0.0)),
-                    "maker_side_imbalance": float(quote_side * imb),
-                    "microprice_pressure": float((-quote_side) * (micro - m_t)),
-                    "log_pretrade_age_ms": math.log1p(age_ms),
-                    "dir_ret_5s": dir_ret_5s,
-                    "abs_ret_5s": abs_ret_5s,
-                    "dir_ret_30s": dir_ret_30s,
-                    "abs_ret_30s": abs_ret_30s,
-                    "vol_60s": vol_60s,
-                    "bbo_updates_60s": float(n_updates),
-                    "log_prior_30s_trades": math.log1p(prior_cnt),
-                    "log_prior_30s_volume": math.log1p(max(prior_vol, 0.0)),
-                    "prior_30s_aligned_signed_vol": float((-quote_side) * prior_svol),
-                    "prior_30s_aligned_signed_count": float((-quote_side) * prior_scnt),
-                    "time_to_close_s": ttc,
-                    "has_time_to_close": has_ttc,
-                    "is_15m_series": 1.0 if series.endswith("15M") else 0.0,
-                }
-            )
+            feats = idx.features_at(trade_ts, quote_side, decision_lag_ms=decision_lag_ms)
+            if feats is None:
+                continue
+            row = {
+                "date_utc": r["date_utc"],
+                "trade_id": r["trade_id"],
+                "market_ticker": mt,
+                "series_ticker": r["series_ticker"],
+                "ts_ms": trade_ts,
+                "yes_price_cents": float(r["yes_price_cents"]),
+                "size_contracts": float(r["size_contracts"]),
+                "es_cents": float(r["es_cents"]),
+                "as_30s_cents": float(r["as_30s_cents"]),
+                "rs_30s_cents": float(r["rs_30s_cents"]),
+            }
+            row.update(feats)
+            out_rows.append(row)
 
     return pl.DataFrame(out_rows)
-
-
 def build_features_for_dates(
     dates: Sequence[str],
     processed_dir: Path,
