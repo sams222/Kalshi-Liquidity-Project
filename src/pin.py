@@ -342,9 +342,13 @@ def run_pin(start: str, end: str, processed_dir: Path, results_dir: Path, label:
     series_df.write_csv(results_dir / f"{stem}_series.csv")
     markets_df.with_columns(pl.selectors.float().round(5)).write_csv(results_dir / f"{stem}_markets.csv")
     plot_pin_vs_as(link, f"{start} to {end}", results_dir / f"{stem}_vs_markout.png")
+    from batch import SCHEMA_VERSION
+
     report = {
+        "schema_version": SCHEMA_VERSION,
+        "regenerated_after_integration": True,
         "date_range": [start, end],
-        "period_definition": "one market's whole trading life",
+        "period_definition": "one market's observed trading window within the requested dates (not necessarily its complete lifetime)",
         "buy_sell": "taker bought YES = buy, taker sold YES = sell (exchange-reported taker side)",
         "eligibility": f">= {MIN_MARKETS} markets and >= {MIN_TRADES_PER_SERIES} trades per series",
         "n_series_fitted": series_df.height,

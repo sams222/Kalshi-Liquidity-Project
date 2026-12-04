@@ -165,7 +165,12 @@ def run_cost_tables(
     results_dir.mkdir(parents=True, exist_ok=True)
     stem = f"cost_tables_{label}"
     table.with_columns(pl.selectors.float().round(4)).write_csv(results_dir / f"{stem}.csv")
+    from batch import SCHEMA_VERSION
+    from accounting import FEE_ROUNDING_NOTE
+
     meta = {
+        "schema_version": SCHEMA_VERSION,
+        "fee_rounding_limitation": FEE_ROUNDING_NOTE,
         "date_range": [start, end],
         "n_days": len(dates),
         "fee_schedule_effective": FEE_SCHEDULE_EFFECTIVE,

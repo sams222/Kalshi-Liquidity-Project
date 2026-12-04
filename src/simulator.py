@@ -92,7 +92,7 @@ class MarketState:
     __slots__ = (
         "market", "series", "yes", "no", "valid", "close_ms", "determined", "result",
         "bbo_sig", "bbo_hist", "last_bbo_ms", "trades", "last_mid", "mid_before_ms",
-        "mid_before_val", "segment",
+        "mid_before_val", "segment", "history_start_ms",
     )
 
     def __init__(self, market: str) -> None:
@@ -112,6 +112,7 @@ class MarketState:
         self.mid_before_ms: tuple[int, float | None] = (-1, None)  # (ms, mid valid at end of an earlier ms)
         self.mid_before_val: float | None = None
         self.segment = 0
+        self.history_start_ms = -1
 
     # --- book -----------------------------------------------------------
     def best_bid(self) -> int | None:
@@ -140,10 +141,23 @@ class MarketState:
 
     def pretrade_mid(self, ts_ms: int) -> float | None:
         """Last valid mid observed in a receipt millisecond strictly before ``ts_ms``."""
+        if self.last_bbo_ms is None:
+            return None
         ms, val = self.mid_before_ms
         if ms < ts_ms:
             return self.last_mid
         return self.mid_before_val
+
+    def reset_history(self) -> None:
+        """Drop unavailable feature history while retaining last_mid for final valuation."""
+        self.segment += 1
+        self.bbo_hist.clear()
+        self.trades.clear()
+        self.bbo_sig = None
+        self.last_bbo_ms = None
+        self.mid_before_val = None
+        self.mid_before_ms = (-1, None)
+        self.history_start_ms = -1
 
     def note_mid(self, ts_ms: int) -> None:
         """Record the mid after applying a record at ``ts_ms`` (for pre-trade mids and features)."""
@@ -151,11 +165,16 @@ class MarketState:
         if ms != ts_ms:
             # Entering a new millisecond: the value at the end of the previous one becomes the
             # strictly-earlier mid for any trade received in this millisecond.
-            self.mid_before_val = self.last_mid
+            self.mid_before_val = self.last_mid if self.last_bbo_ms is not None else None
             self.mid_before_ms = (ts_ms, None)
         q = self.bbo()
         if q is None:
+            if self.last_bbo_ms is not None:
+                self.reset_history()
             return
+        if self.history_start_ms < 0:
+            self.history_start_ms = ts_ms
+            self.trades.clear()
         sig = q
         mid = (q[0] + q[1]) / 2 / TICKS_PER_CENT
         self.last_mid = mid
@@ -230,7 +249,7 @@ class MarketState:
             out["vol_60s"] = float(math.sqrt(float(np.sum(diffs * diffs)) / (len(w) - 1)))
         else:
             out["vol_60s"] = 0.0
-        tr = [t for t in self.trades if now_ms - 30_000 <= t[0] <= now_ms]
+        tr = [t for t in self.trades if max(now_ms - 30_000, self.history_start_ms + 1) <= t[0] <= now_ms]
         vol = sum(t[1] for t in tr)
         out["log_prior_30s_trades"] = math.log1p(len(tr))
         out["log_prior_30s_volume"] = math.log1p(vol)
@@ -376,6 +395,9 @@ class Simulator:
             del self.working[key]
         for key in [k for k in self.pending if k[1] == m]:
             del self.pending[key]
+        for cache in (self.dec_pending, self.trade_credit):
+            for key in [key for key in cache if key[0] == m]:
+                del cache[key]
         if self.probe is not None:
             self.probe.kill_market(m, self.now_ns)
 
@@ -605,6 +627,7 @@ class Simulator:
                 for mm, st in self.mkts.items():
                     if st.valid:
                         st.valid = False
+                        st.reset_history()
                         self._kill_all(mm)
                 i += 1
                 continue
@@ -630,7 +653,7 @@ class Simulator:
                     (st.yes if side[j] == 0 else st.no)[int(px[j])] = int(qty[j])
                     j += 1
                 st.valid = True
-                st.segment += 1
+                st.reset_history()
                 self._kill_all(m)
                 st.note_mid(ts_ms)
                 i = j
@@ -639,6 +662,7 @@ class Simulator:
             if e == EV_RESET:
                 if st.valid:
                     st.valid = False
+                    st.reset_history()
                     self._kill_all(m)
             elif e == EV_DELTA:
                 if st.valid:

@@ -1,14 +1,16 @@
 {
+  "schema_version": "v4_continuous_valid_book",
+  "regenerated_after_integration": true,
   "date_range": [
     "2026-10-13",
     "2026-11-06"
   ],
-  "period_definition": "one market's whole trading life",
+  "period_definition": "one market's observed trading window within the requested dates (not necessarily its complete lifetime)",
   "buy_sell": "taker bought YES = buy, taker sold YES = sell (exchange-reported taker side)",
   "eligibility": ">= 15 markets and >= 200 trades per series",
   "n_series_fitted": 39,
   "n_markets": 1187,
-  "pooled_trade_weighted_pin": 0.30182671765076646,
+  "pooled_trade_weighted_pin": 0.30182514936613425,
   "outcome_test": {
     "n_markets": 1115,
     "n_dates": 25,
@@ -23,29 +25,29 @@
         ]
       },
       "open_price+news": {
-        "brier": 0.12553168314948154,
-        "logloss": 0.3882568602022777,
-        "auc": 0.8931572586124282,
+        "brier": 0.12553168369269058,
+        "logloss": 0.38825686090745554,
+        "auc": 0.8931518948414827,
         "coef": [
-          1.1167516578955048,
-          0.36893068059294615
+          1.1167516610390014,
+          0.36893067182949535
         ]
       },
       "last_price": {
         "brier": 0.06594253107534027,
-        "logloss": 0.20974289417286787,
+        "logloss": 0.20974289417286784,
         "auc": 0.9688829768213577,
         "coef": [
           1.460642528283841
         ]
       },
       "last_price+news": {
-        "brier": 0.06673105718662875,
-        "logloss": 0.21203648759804317,
-        "auc": 0.9682983257882954,
+        "brier": 0.0667310569762678,
+        "logloss": 0.2120364879920536,
+        "auc": 0.9683001137119441,
         "coef": [
-          1.4677646983317827,
-          -0.1094710661035803
+          1.467764690335584,
+          -0.1094709768886733
         ]
       }
     },
@@ -53,17 +55,17 @@
     "confident_news_hit_rate": 0.5268817204301075,
     "open_price_hit_rate_same_markets": 0.6801075268817204,
     "news_coef_open_spec_ci95": [
-      0.11476344275393498,
-      0.6330902587953063
+      0.1147634720718418,
+      0.633090004162371
     ]
   },
   "cost_link": {
     "available": true,
     "n_series": 26,
-    "spearman_pin_vs_as": -0.1822222222222222,
-    "p_value_pin_vs_as": 0.3729558888797084,
-    "spearman_pin_vs_net_rs": 0.15829059829059827,
-    "p_value_pin_vs_net_rs": 0.4399250583834971
+    "spearman_pin_vs_as": -0.24376068376068374,
+    "p_value_pin_vs_as": 0.2301328748593555,
+    "spearman_pin_vs_net_rs": 0.23282051282051283,
+    "p_value_pin_vs_net_rs": 0.2523807380778745
   },
   "limitations": [
     "EKOP assumes constant uninformed arrival rates within a series; markets with very different activity levels can be read as news.",

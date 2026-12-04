@@ -2,70 +2,70 @@
   "n_tests": 51,
   "primary_fresh_holdout": {
     "test": "PRIMARY fresh holdout Nov 23-Dec 2, 30s: Spearman (one-sided, negative)",
-    "n_series": 13,
-    "estimate": 0.30769230769230765,
-    "p": 0.8467764737437355,
+    "n_series": 12,
+    "estimate": 0.2937062937062937,
+    "p": 0.8229261793835393,
     "p_holm": 1.0,
-    "p_bh": 0.899700003352719
+    "p_bh": 0.8929624499693725
   },
   "tests": [
     {
       "test": "in-sample 5s, all series: Spearman",
       "n_series": 37,
-      "estimate": -0.43907064959696535,
-      "p": 0.006554006908629503,
-      "p_holm": 0.32114633852284563,
-      "p_bh": 0.11141811744670155
+      "estimate": -0.44594594594594594,
+      "p": 0.0056693403226913425,
+      "p_holm": 0.2777976758118758,
+      "p_bh": 0.09637878548575284
     },
     {
       "test": "in-sample 5s, all series: partial Spearman | activity, spread",
       "n_series": 37,
-      "estimate": -0.3850967917319703,
-      "p": 0.022346506040804633,
-      "p_holm": 1.0,
-      "p_bh": 0.1689248161214258
+      "estimate": -0.39914914238565796,
+      "p": 0.017534108327441376,
+      "p_holm": 0.8241030913897447,
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 5s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 37,
-      "estimate": -2.8890031970959478,
-      "se_hc1": 1.5360073436272037,
-      "p": 0.06884090967314284,
-      "activity_coef": -0.03748619864024172,
-      "activity_p": 0.5063912788835389,
-      "spread_coef": 0.22725726282924116,
-      "spread_p": 0.005314254833058329,
+      "estimate": -2.8716276952465845,
+      "se_hc1": 1.5155329833954228,
+      "p": 0.06690930794009751,
+      "activity_coef": -0.031371335269709956,
+      "activity_p": 0.5439618485442163,
+      "spread_coef": 0.2226416188968944,
+      "spread_p": 0.002904534305282592,
       "p_holm": 1.0,
-      "p_bh": 0.24763334055287875
+      "p_bh": 0.2624903619188441
     },
     {
       "test": "in-sample 5s, excluding weather: Spearman",
       "n_series": 21,
-      "estimate": -0.14805194805194805,
-      "p": 0.5218737233561959,
+      "estimate": -0.174025974025974,
+      "p": 0.4505852392484295,
       "p_holm": 1.0,
-      "p_bh": 0.753851194305863
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 5s, excluding weather: partial Spearman | activity, spread",
       "n_series": 21,
-      "estimate": -0.059201354256603465,
-      "p": 0.809753267555008,
+      "estimate": -0.10736239040634928,
+      "p": 0.66176378546843,
       "p_holm": 1.0,
-      "p_bh": 0.8977699270718567
+      "p_bh": 0.78488262927651
     },
     {
       "test": "in-sample 5s, excluding weather: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 21,
-      "estimate": 1.181022374256029,
-      "se_hc1": 2.8931744718186505,
-      "p": 0.6882150870087775,
-      "activity_coef": -0.5208941410706741,
-      "activity_p": 0.11515175788882205,
-      "spread_coef": -0.019163360095405844,
-      "spread_p": 0.8435434157439341,
+      "estimate": 0.7910322132673532,
+      "se_hc1": 2.5735656325445273,
+      "p": 0.7622966441728892,
+      "activity_coef": -0.4642096735099781,
+      "activity_p": 0.09712239029334073,
+      "spread_coef": -0.002586062232570078,
+      "spread_p": 0.9743140279666886,
       "p_holm": 1.0,
-      "p_bh": 0.8162551031964571
+      "p_bh": 0.8478479357473323
     },
     {
       "test": "in-sample 5s, crypto only: Spearman",
@@ -73,7 +73,7 @@
       "estimate": -0.2606060606060606,
       "p": 0.46708905438634024,
       "p_holm": 1.0,
-      "p_bh": 0.7218649022334349
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 5s, crypto only: partial Spearman | activity, spread",
@@ -81,223 +81,223 @@
       "estimate": -0.36561327539091015,
       "p": 0.3731160597492203,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 5s, crypto only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 10,
-      "estimate": -1.6359241657467984,
-      "se_hc1": 1.0306804207711486,
-      "p": 0.16355856486982137,
-      "activity_coef": 0.07888149578585107,
-      "activity_p": 0.19877746432440965,
-      "spread_coef": 0.8575156695320978,
-      "spread_p": 1.839270752308752e-06,
+      "estimate": -1.458791014934842,
+      "se_hc1": 0.9679534299209223,
+      "p": 0.1825088651362627,
+      "activity_coef": 0.03519686427852592,
+      "activity_p": 0.5105074697064779,
+      "spread_coef": 0.7322489259887939,
+      "spread_p": 2.130341499364792e-06,
       "p_holm": 1.0,
-      "p_bh": 0.4634159337978272
+      "p_bh": 0.4898922169447051
     },
     {
       "test": "in-sample 5s, 15-minute only: Spearman",
       "n_series": 18,
-      "estimate": -0.11042311661506708,
-      "p": 0.6626984309773882,
+      "estimate": -0.12074303405572755,
+      "p": 0.6331873816566363,
       "p_holm": 1.0,
-      "p_bh": 0.8047052376154
+      "p_bh": 0.7688703920116299
     },
     {
       "test": "in-sample 5s, 15-minute only: partial Spearman | activity, spread",
       "n_series": 18,
-      "estimate": 0.2150813138644013,
-      "p": 0.4237301722986541,
+      "estimate": 0.17027910084200681,
+      "p": 0.5283693782291781,
       "p_holm": 1.0,
-      "p_bh": 0.67531996210098
+      "p_bh": 0.7282929267483265
     },
     {
       "test": "in-sample 5s, 15-minute only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 18,
-      "estimate": 3.3466445205004884,
-      "se_hc1": 1.7253267913543444,
-      "p": 0.07283333545672904,
-      "activity_coef": -0.663814571492488,
-      "activity_p": 0.07054068398355386,
-      "spread_coef": 0.10886606761938471,
-      "spread_p": 0.556341521368146,
+      "estimate": 2.867527778087257,
+      "se_hc1": 1.4918216217551084,
+      "p": 0.07517443378445936,
+      "activity_coef": -0.5921700823365553,
+      "activity_p": 0.057293262963889036,
+      "spread_coef": 0.10138494213588174,
+      "spread_p": 0.51789299422914,
       "p_holm": 1.0,
-      "p_bh": 0.24763334055287875
+      "p_bh": 0.2738497230719591
     },
     {
       "test": "in-sample 30s, all series: Spearman",
       "n_series": 37,
-      "estimate": -0.39355144618302507,
-      "p": 0.015958467086930512,
-      "p_holm": 0.7660064201726646,
-      "p_bh": 0.1689248161214258
+      "estimate": -0.3971076339497392,
+      "p": 0.01494892144441796,
+      "p_holm": 0.7175482293320621,
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 30s, all series: partial Spearman | activity, spread",
       "n_series": 37,
-      "estimate": -0.331408461805094,
-      "p": 0.05180020524165399,
+      "estimate": -0.3322877209759008,
+      "p": 0.05114460495285966,
       "p_holm": 1.0,
-      "p_bh": 0.22015087227702945
+      "p_bh": 0.21736457104965357
     },
     {
       "test": "in-sample 30s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 37,
-      "estimate": -3.598366051031401,
-      "se_hc1": 1.5226336528318756,
-      "p": 0.024159386328334,
-      "activity_coef": -0.018154276153933065,
-      "activity_p": 0.6605988301875212,
-      "spread_coef": 0.18250496471413846,
-      "spread_p": 0.04601890668372075,
+      "estimate": -3.672979377581837,
+      "se_hc1": 1.5583535480587785,
+      "p": 0.024510756488564156,
+      "activity_coef": -0.022028166340043807,
+      "activity_p": 0.604115507833585,
+      "spread_coef": 0.1946262838772571,
+      "spread_p": 0.04428158731281626,
       "p_holm": 1.0,
-      "p_bh": 0.1689248161214258
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 30s, excluding weather: Spearman",
       "n_series": 21,
-      "estimate": -0.22467532467532467,
-      "p": 0.3275102738815652,
+      "estimate": -0.20129870129870128,
+      "p": 0.3815806896030638,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 30s, excluding weather: partial Spearman | activity, spread",
       "n_series": 21,
-      "estimate": -0.15937684242465494,
-      "p": 0.5145748367397854,
+      "estimate": -0.13643633792776347,
+      "p": 0.5775593919343016,
       "p_holm": 1.0,
-      "p_bh": 0.753851194305863
+      "p_bh": 0.7363882247162346
     },
     {
       "test": "in-sample 30s, excluding weather: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 21,
-      "estimate": -1.6066283135118928,
-      "se_hc1": 1.4618999892739426,
-      "p": 0.28708910411395455,
-      "activity_coef": -0.19982817234779018,
-      "activity_p": 0.02168457682809484,
-      "spread_coef": 0.010900424755277065,
-      "spread_p": 0.8221582028790063,
+      "estimate": -1.2243711693786206,
+      "se_hc1": 1.5490184317591877,
+      "p": 0.4401717170612914,
+      "activity_coef": -0.262375297660703,
+      "activity_p": 0.05273099452025975,
+      "spread_coef": -0.0032006122945637807,
+      "spread_p": 0.9611960406057106,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 30s, crypto only: Spearman",
       "n_series": 10,
-      "estimate": -0.32121212121212117,
-      "p": 0.36546831043867045,
+      "estimate": -0.23636363636363633,
+      "p": 0.5108853175152003,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7282929267483265
     },
     {
       "test": "in-sample 30s, crypto only: partial Spearman | activity, spread",
       "n_series": 10,
-      "estimate": -0.13336756132346536,
-      "p": 0.7528852451704963,
+      "estimate": 0.006307981153864595,
+      "p": 0.9881728490809091,
       "p_holm": 1.0,
-      "p_bh": 0.8532699445265624
+      "p_bh": 0.997761765778413
     },
     {
       "test": "in-sample 30s, crypto only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 10,
-      "estimate": -0.6608445727444419,
-      "se_hc1": 2.9546911042970483,
-      "p": 0.8304431238492083,
-      "activity_coef": -0.49361917949285244,
-      "activity_p": 0.13708382802915584,
-      "spread_coef": -0.2161876916445757,
-      "spread_p": 0.3902763822356559,
+      "estimate": -1.038076428069811,
+      "se_hc1": 2.790576140819503,
+      "p": 0.722681918388084,
+      "activity_coef": -0.4605296449717603,
+      "activity_p": 0.15024643402799334,
+      "spread_coef": -0.07055574903577042,
+      "spread_p": 0.7632174117652342,
       "p_holm": 1.0,
-      "p_bh": 0.899700003352719
+      "p_bh": 0.8376540417680065
     },
     {
       "test": "in-sample 30s, 15-minute only: Spearman",
       "n_series": 18,
-      "estimate": -0.23013415892672856,
-      "p": 0.35825371050744315,
+      "estimate": -0.20330237358101136,
+      "p": 0.4184467334719627,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 30s, 15-minute only: partial Spearman | activity, spread",
       "n_series": 18,
-      "estimate": -0.002292138634969068,
-      "p": 0.9932781054754594,
+      "estimate": 0.052139730762306616,
+      "p": 0.8479221129906148,
       "p_holm": 1.0,
-      "p_bh": 0.9977617657784127
+      "p_bh": 0.9009172450525282
     },
     {
       "test": "in-sample 30s, 15-minute only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 18,
-      "estimate": -1.7877488478858243,
-      "se_hc1": 1.7276165764661953,
-      "p": 0.3183041735377149,
-      "activity_coef": -0.21014616525135635,
-      "activity_p": 0.242001827926814,
-      "spread_coef": 0.08390754769952362,
-      "spread_p": 0.54298760307088,
+      "estimate": -1.2136152144111085,
+      "se_hc1": 1.5819230709951404,
+      "p": 0.45572014374310027,
+      "activity_coef": -0.3361658346635539,
+      "activity_p": 0.0591070766111522,
+      "spread_coef": 0.06571784197281363,
+      "spread_p": 0.6234943102765663,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "in-sample 300s, all series: Spearman",
       "n_series": 34,
-      "estimate": -0.5229946524064171,
-      "p": 0.0015059608700076583,
-      "p_holm": 0.07680400437039057,
-      "p_bh": 0.07620608108905313
+      "estimate": -0.5095492742551565,
+      "p": 0.002083521259594238,
+      "p_holm": 0.10625958423930615,
+      "p_bh": 0.09637878548575284
     },
     {
       "test": "in-sample 300s, all series: partial Spearman | activity, spread",
       "n_series": 34,
-      "estimate": -0.5080989011851939,
-      "p": 0.002988473768198162,
-      "p_holm": 0.1494236884099081,
-      "p_bh": 0.07620608108905313
+      "estimate": -0.49645401061426914,
+      "p": 0.0038515794706193516,
+      "p_holm": 0.1925789735309676,
+      "p_bh": 0.09637878548575284
     },
     {
       "test": "in-sample 300s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 34,
-      "estimate": -9.667160481788061,
-      "se_hc1": 4.297420940025446,
-      "p": 0.031972816414507305,
-      "activity_coef": -0.1923886171293296,
-      "activity_p": 0.36627995934726426,
-      "spread_coef": 0.2126646795813245,
-      "spread_p": 0.3429034271958291,
+      "estimate": -9.735972128995641,
+      "se_hc1": 4.349514379104829,
+      "p": 0.032767186580422665,
+      "activity_coef": -0.19733472778492137,
+      "activity_p": 0.3599091863456462,
+      "spread_coef": 0.2265092033346347,
+      "spread_p": 0.32511486062698064,
       "p_holm": 1.0,
-      "p_bh": 0.1689248161214258
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 300s, excluding weather: Spearman",
       "n_series": 19,
-      "estimate": -0.5333333333333333,
-      "p": 0.018696680998711218,
-      "p_holm": 0.8787440069394272,
-      "p_bh": 0.1689248161214258
+      "estimate": -0.524561403508772,
+      "p": 0.021123061265022086,
+      "p_holm": 0.971660818191016,
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 300s, excluding weather: partial Spearman | activity, spread",
       "n_series": 19,
-      "estimate": -0.5181285281474698,
-      "p": 0.03312251296498545,
+      "estimate": -0.5203851425267282,
+      "p": 0.03223279324807038,
       "p_holm": 1.0,
-      "p_bh": 0.1689248161214258
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 300s, excluding weather: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 19,
-      "estimate": -19.955287358927556,
-      "se_hc1": 8.451552719561127,
-      "p": 0.03217348527690169,
-      "activity_coef": 0.6045550393057899,
-      "activity_p": 0.20399863597869994,
-      "spread_coef": 0.7508796012747,
-      "spread_p": 0.10225224544455537,
+      "estimate": -20.24268562955555,
+      "se_hc1": 8.440795131369125,
+      "p": 0.02993023491631002,
+      "activity_coef": 0.6319734748731635,
+      "activity_p": 0.19436964360719625,
+      "spread_coef": 0.7639837999586034,
+      "spread_p": 0.09718358479451249,
       "p_holm": 1.0,
-      "p_bh": 0.1689248161214258
+      "p_bh": 0.1671126515601556
     },
     {
       "test": "in-sample 300s, crypto only: Spearman",
@@ -310,52 +310,52 @@
     {
       "test": "in-sample 300s, crypto only: partial Spearman | activity, spread",
       "n_series": 9,
-      "estimate": -0.6291056189091678,
-      "p": 0.13012107306052526,
+      "estimate": -0.6291056189091679,
+      "p": 0.1301210730605252,
       "p_holm": 1.0,
-      "p_bh": 0.3940874688400112
+      "p_bh": 0.39036321918157557
     },
     {
       "test": "in-sample 300s, crypto only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 9,
-      "estimate": -21.564731906555682,
-      "se_hc1": 11.964900313083099,
-      "p": 0.13136248961333707,
-      "activity_coef": 0.48720130299213804,
-      "activity_p": 0.638669546005109,
-      "spread_coef": -2.062998205876626,
-      "spread_p": 0.5586969933435091,
+      "estimate": -21.844596167581532,
+      "se_hc1": 12.008785970802066,
+      "p": 0.12856605280854788,
+      "activity_coef": 0.4803356381155795,
+      "activity_p": 0.64908698562934,
+      "spread_coef": -2.2036116332256994,
+      "spread_p": 0.5390077678107454,
       "p_holm": 1.0,
-      "p_bh": 0.3940874688400112
+      "p_bh": 0.39036321918157557
     },
     {
       "test": "in-sample 300s, 15-minute only: Spearman",
       "n_series": 17,
-      "estimate": -0.4460784313725491,
-      "p": 0.07269184178908121,
+      "estimate": -0.4338235294117647,
+      "p": 0.08189345203365919,
       "p_holm": 1.0,
-      "p_bh": 0.24763334055287875
+      "p_bh": 0.27843773691444124
     },
     {
       "test": "in-sample 300s, 15-minute only: partial Spearman | activity, spread",
       "n_series": 17,
-      "estimate": -0.327467289326774,
-      "p": 0.23347571022707994,
+      "estimate": -0.3306837358618648,
+      "p": 0.22864319981357165,
       "p_holm": 1.0,
-      "p_bh": 0.5953630610790539
+      "p_bh": 0.5830401595246076
     },
     {
       "test": "in-sample 300s, 15-minute only: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 17,
-      "estimate": -14.48412682114029,
-      "se_hc1": 10.490872447400593,
-      "p": 0.19066609068689094,
-      "activity_coef": 1.2750937058501475,
-      "activity_p": 0.12407840119198672,
-      "spread_coef": 1.6277528149851275,
-      "spread_p": 0.010991974822996523,
+      "estimate": -14.919002133120843,
+      "se_hc1": 10.480048100399289,
+      "p": 0.1781291387022161,
+      "activity_coef": 1.3472750126270918,
+      "activity_p": 0.10906071901505869,
+      "spread_coef": 1.6545700179822755,
+      "spread_p": 0.010367009911630264,
       "p_holm": 1.0,
-      "p_bh": 0.5117879276332336
+      "p_bh": 0.4898922169447051
     },
     {
       "test": "OOS Nov 7-22 5s, all series: Spearman",
@@ -363,115 +363,115 @@
       "estimate": 0.14210526315789473,
       "p": 0.5616930467377018,
       "p_holm": 1.0,
-      "p_bh": 0.753851194305863
+      "p_bh": 0.7363882247162346
     },
     {
       "test": "OOS Nov 7-22 5s, all series: partial Spearman | activity, spread",
       "n_series": 19,
-      "estimate": 0.0007364669446827514,
-      "p": 0.9977617657784127,
+      "estimate": 0.0007364669446826569,
+      "p": 0.997761765778413,
       "p_holm": 1.0,
-      "p_bh": 0.9977617657784127
+      "p_bh": 0.997761765778413
     },
     {
       "test": "OOS Nov 7-22 5s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 19,
-      "estimate": -0.6659451194723415,
-      "se_hc1": 1.0612215859641152,
-      "p": 0.5397499063184223,
-      "activity_coef": 0.0015839407506426303,
-      "activity_p": 0.9827255894572585,
-      "spread_coef": 0.19716487917228118,
-      "spread_p": 0.004416510923002687,
+      "estimate": -0.7821376032495455,
+      "se_hc1": 1.0494169430021731,
+      "p": 0.4676049102865254,
+      "activity_coef": -0.0034456635769888333,
+      "activity_p": 0.962084460452415,
+      "spread_coef": 0.19602990139037493,
+      "spread_p": 0.0042536950727354046,
       "p_holm": 1.0,
-      "p_bh": 0.753851194305863
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "OOS Nov 7-22 30s, all series: Spearman",
       "n_series": 19,
-      "estimate": 0.23508771929824557,
-      "p": 0.33263189836380036,
+      "estimate": 0.27017543859649124,
+      "p": 0.2632762699286859,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.6393852269696658
     },
     {
       "test": "OOS Nov 7-22 30s, all series: partial Spearman | activity, spread",
       "n_series": 19,
-      "estimate": 0.0957235576035465,
-      "p": 0.7147705030673368,
+      "estimate": 0.2292946884569487,
+      "p": 0.37600872974912064,
       "p_holm": 1.0,
-      "p_bh": 0.8284839921916859
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "OOS Nov 7-22 30s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 19,
-      "estimate": -0.9565359851495456,
-      "se_hc1": 2.006840844615715,
-      "p": 0.6404892440772598,
-      "activity_coef": -0.07078936435728236,
-      "activity_p": 0.5005104589230311,
-      "spread_coef": 0.26401292591861364,
-      "spread_p": 0.01644265207416451,
+      "estimate": -0.6138558416235372,
+      "se_hc1": 2.014129773085873,
+      "p": 0.764725589105437,
+      "activity_coef": -0.04832472564383818,
+      "activity_p": 0.6464146710418842,
+      "spread_coef": 0.261714558625407,
+      "spread_p": 0.017586304596099916,
       "p_holm": 1.0,
-      "p_bh": 0.7967061328765915
+      "p_bh": 0.8478479357473323
     },
     {
       "test": "OOS Nov 7-22 300s, all series: Spearman",
       "n_series": 14,
-      "estimate": 0.03736263736263736,
-      "p": 0.8990930969739669,
+      "estimate": 0.01978021978021978,
+      "p": 0.9464892274080116,
       "p_holm": 1.0,
-      "p_bh": 0.9357907744014757
+      "p_bh": 0.9851214407716039
     },
     {
       "test": "OOS Nov 7-22 300s, all series: partial Spearman | activity, spread",
       "n_series": 14,
-      "estimate": -0.15667283013314345,
-      "p": 0.626781295008147,
+      "estimate": -0.1803225254019378,
+      "p": 0.5749224675466295,
       "p_holm": 1.0,
-      "p_bh": 0.7967061328765915
+      "p_bh": 0.7363882247162346
     },
     {
       "test": "OOS Nov 7-22 300s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 14,
-      "estimate": -6.142820227043912,
-      "se_hc1": 12.064775906920994,
-      "p": 0.6216902910429106,
-      "activity_coef": -0.17341010698622455,
-      "activity_p": 0.8536490107353407,
-      "spread_coef": 0.38255566683004444,
-      "spread_p": 0.3573556322907732,
+      "estimate": -6.227854976303028,
+      "se_hc1": 12.047860430689125,
+      "p": 0.6164467147446534,
+      "activity_coef": -0.19636380333864112,
+      "activity_p": 0.8346329565885269,
+      "spread_coef": 0.3793680775692221,
+      "spread_p": 0.36623594036084445,
       "p_holm": 1.0,
-      "p_bh": 0.7967061328765915
+      "p_bh": 0.7667995719994469
     },
     {
       "test": "PRIMARY fresh holdout Nov 23-Dec 2, 30s: Spearman (one-sided, negative)",
-      "n_series": 13,
-      "estimate": 0.30769230769230765,
-      "p": 0.8467764737437355,
+      "n_series": 12,
+      "estimate": 0.2937062937062937,
+      "p": 0.8229261793835393,
       "p_holm": 1.0,
-      "p_bh": 0.899700003352719
+      "p_bh": 0.8929624499693725
     },
     {
       "test": "fresh holdout 30s, all series: partial Spearman | activity, spread",
-      "n_series": 13,
-      "estimate": 0.3332391284052083,
-      "p": 0.316622655029272,
+      "n_series": 12,
+      "estimate": 0.2616459061489985,
+      "p": 0.46524869173364897,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "fresh holdout 30s, all series: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
-      "n_series": 13,
-      "estimate": 2.8808358824264246,
-      "se_hc1": 4.68432767217328,
-      "p": 0.5537876408474703,
-      "activity_coef": 0.012390825063147842,
-      "activity_p": 0.902115760272431,
-      "spread_coef": 0.03740119709574329,
-      "spread_p": 0.832308382805489,
+      "n_series": 12,
+      "estimate": 3.2976242769461086,
+      "se_hc1": 4.9070583639789636,
+      "p": 0.5205046152359354,
+      "activity_coef": -0.09159208112543558,
+      "activity_p": 0.7672129250325473,
+      "spread_coef": -0.017139770466198218,
+      "spread_p": 0.9432462320715244,
       "p_holm": 1.0,
-      "p_bh": 0.753851194305863
+      "p_bh": 0.7282929267483265
     },
     {
       "test": "fresh holdout 30s, excluding weather: Spearman",
@@ -479,28 +479,28 @@
       "estimate": 0.29090909090909095,
       "p": 0.3854569696913654,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     },
     {
       "test": "fresh holdout 30s, excluding weather: partial Spearman | activity, spread",
       "n_series": 11,
-      "estimate": 0.3911988631401743,
-      "p": 0.29782110052434413,
+      "estimate": 0.39119886314017444,
+      "p": 0.29782110052434374,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.6904034603064333
     },
     {
       "test": "fresh holdout 30s, excluding weather: OLS AS ~ PIN + activity + spread (PIN coef, cents per unit PIN)",
       "n_series": 11,
-      "estimate": 4.251171802121489,
-      "se_hc1": 4.138219269278484,
-      "p": 0.33846481601992146,
-      "activity_coef": -0.11920113100809332,
-      "activity_p": 0.6364920190146256,
-      "spread_coef": 0.1466320385107089,
-      "spread_p": 0.5706208719431871,
+      "estimate": 4.390757167748387,
+      "se_hc1": 4.100262620904637,
+      "p": 0.3197647310067098,
+      "activity_coef": -0.11545515883386676,
+      "activity_p": 0.6482684552235873,
+      "spread_coef": 0.15427995333846567,
+      "spread_p": 0.5545264551493228,
       "p_holm": 1.0,
-      "p_bh": 0.6341388856212786
+      "p_bh": 0.7014073654297881
     }
   ],
   "notes": [

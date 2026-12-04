@@ -218,7 +218,8 @@ def accounting_fee_scenarios(
         ("official", "maker_fee_cents", "net_rs_30s_cents"),
         ("stress_all_series_0.0175", "maker_fee_stress_cents", "net_rs_30s_stress_cents"),
     ):
-        row: dict = {"maker_fee_scenario": label, "fee_schedule_effective": FEE_SCHEDULE_EFFECTIVE, "unmatched_price_rows": n_unmatched}
+        from accounting import FEE_ROUNDING_NOTE
+        row: dict = {"fee_rounding_limitation": FEE_ROUNDING_NOTE, "maker_fee_scenario": label, "fee_schedule_effective": FEE_SCHEDULE_EFFECTIVE, "unmatched_price_rows": n_unmatched}
         for pol, sub in (("policy_a", df), ("policy_b", df.filter(pl.col("_policy_b")))):
             sub = sub.filter(pl.col(net_col).is_not_null())
             w = sub["size_contracts"]

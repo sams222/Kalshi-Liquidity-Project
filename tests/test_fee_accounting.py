@@ -116,14 +116,14 @@ def test_lip_reference_price_and_distance() -> None:
 
 def test_lip_side_share_and_snapshot_score() -> None:
     program = LIPProgram(target_size=500, discount_factor=0.5, reward_cents=10_000)
-    yes_levels = [(48.0, 40.0), (47.0, 60.0), (45.0, 200.0)]
-    no_levels = [(50.0, 100.0)]
+    yes_levels = [(48.0, 40.0), (47.0, 60.0), (45.0, 400.0)]
+    no_levels = [(50.0, 400.0)]
     # Adding our 50 @ 47: cumulative 40, 150 -> reference 47.
-    # Scores: 40*1 + 110*1 + 200*0.25 = 200; ours = 50 -> 0.25.
-    assert lip_side_share(47.0, 50.0, yes_levels, program) == pytest.approx(0.25)
-    # NO side: ours 100 @ 50 alongside 100 @ 50 -> 0.5.
+    # Scores: 40 + 110 + 400*0.25 = 250; ours = 50 -> 0.20.
+    assert lip_side_share(47.0, 50.0, yes_levels, program) == pytest.approx(0.2)
+    # NO side: ours 100 @ 50 alongside 400 @ 50 -> 0.20.
     score = lip_order_score((47.0, 50.0), (50.0, 100.0), yes_levels, no_levels, program)
-    assert score == pytest.approx(0.75)
+    assert score == pytest.approx(0.4)
     # One-sided book: snapshot excluded.
     assert lip_order_score((47.0, 50.0), None, yes_levels, [], program) == 0.0
 

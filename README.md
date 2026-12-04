@@ -65,8 +65,8 @@ All prices are normalized to **YES-contract cents** (`0–100¢`, internal `1e-4
 
 - **Markouts:** `compute_markout_metrics` (ES, AS_h, RS_h as above) and `account_fill`, which returns per-contract `net_edge_h = RS_h - maker_fee + incentive_credit`.
 - **Fees** (Kalshi fee schedule effective 2026-07-07): taker `0.07 x M_taker x C x P(1-P)`, maker `0.0175 x M_maker x C x P(1-P)`. Per-series multipliers come from the schedule's Non-Standard Fees table; unlisted series default to maker 0 and taker 1, so the 15-minute crypto and commodity series pay **no maker fee**. A stress scenario (`STRESS_MAKER_SCHEDULE`) charges the 0.0175 maker coefficient to every series.
-- **Rounding:** the fee for a whole trade print is rounded up to the centicent ($0.0001), then divided by contracts. Cent rounding per print would overcharge the ~15% of prints smaller than one contract; Kalshi's per-order rounding accumulator rebates sub-cent overcharges. `FeeSchedule(round_unit_cents=1.0)` or `rounding="contract"` reproduce cent and per-contract rounding.
-- **Incentives:** Liquidity Incentive Program scoring for hypothetical resting quotes (`lip_reference_price`, `lip_order_score`, `lip_period_reward_cents`): reference price at 1/5 of target size, discount factor per tick below it, YES + NO side shares per snapshot, payout floored to the cent with a $1 minimum. Observed historical fills carry zero incentive credit, because the program pays resting orders on snapshots, not fills. No historical program parameters are available, so no incentive income is assumed in the tables.
+- **Rounding approximation:** the model fee for a whole print is rounded to a centicent ($0.0001), then divided by contracts. Actual direct-member accounting also aligns signed execution revenue and accumulates/rebates rounding across an order. Public prints do not identify that order history, so these are schedule-based estimates, not exact historical account charges. See [Kalshi fee rounding](https://docs.kalshi.com/getting_started/fee_rounding). `FeeSchedule(round_unit_cents=1.0)` or `rounding="contract"` provide sensitivity scenarios.
+- **Incentives:** Liquidity Incentive Program scoring for hypothetical resting quotes (`lip_reference_price`, `lip_order_score`, `lip_period_reward_cents`): reference price at 1/5 of target size, discount factor per tick below it, and full target depth required on both sides including hypothetical quotes. Scoring retains levels through the target-depth cutoff, including the whole boundary price level as an explicit approximation because individual order priority is unavailable. Payout is floored to the cent with a $1 minimum. Observed historical fills carry zero incentive credit, because the program pays resting orders on snapshots, not fills. No historical program parameters are available, so no incentive income is assumed in the tables.
 - **Vectorized:** `add_fill_accounting(df)` adds `maker_fee_cents`, `taker_fee_cents`, `incentive_credit_cents`, `net_rs_{h}s_cents` and the `_stress` variants to a fills_with_markouts table.
 
 Per-series cost tables pool every expiring market in a series. Every series is listed; `low_sample` flags fewer than 500 valid fills at the horizon or fewer than 5 trading days. Means are contract-weighted (`_cw`, headline) and trade-weighted (`_tw`), with 95% cluster-bootstrap CIs over date x market.
@@ -78,9 +78,9 @@ uv run python src/cost_tables.py --label full --end 2026-11-22    # all 41 days 
 
 Outputs: `results/cost_tables_{train,full}.csv` (all series), `.json` (method notes plus non-low-sample rows) and `_net_edge_30s.png`. `src/evaluate.py` now also reports `accounting_fee_scenarios` (Policy A vs B net of official and stress maker fees) in `results/phase_d_e_test_report.json`.
 
-## Informed-Trader Share (PIN) Validated Against Settlement
+## PIN Diagnostics and Settlement Robustness
 
-`src/pin.py` estimates the Easley-Kiefer-O'Hara-Paperman probability of informed trading per series by maximum likelihood (log-sum-exp likelihood, multi-start L-BFGS-B). One period is one market's whole trading life; buys and sells are the exchange-reported taker side. Series need at least 15 markets and 200 trades.
+`src/pin.py` estimates the Easley-Kiefer-O'Hara-Paperman probability of informed trading per series by maximum likelihood (log-sum-exp likelihood, multi-start L-BFGS-B). One period is a market's observed trading window within the requested dates, which can be shorter than its complete lifetime; buys and sells are the exchange-reported taker side. Series need at least 15 markets and 200 trades.
 
 Validation: (1) grouped-by-date cross-validated logistic regressions of YES settlement on the opening price, with and without the model's per-market news score P(good) - P(bad), plus a stricter version using the last pre-close price; (2) Spearman correlation across series between PIN and the 30-second AS from the cost tables.
 
@@ -95,9 +95,9 @@ Robustness (`uv run python src/pin_robustness.py`, after building `cost_tables_{
 
 ## Backtesting and Quoting Simulation (Role 4)
 
-`src/backtest.py` replays the full order book (`src/l2_events.py`) through an event-level fill simulator (`src/simulator.py`) and compares naive, Avellaneda-Stoikov and model-guided quoting (`src/strategies.py`), with a logistic fill-probability model (`src/fill_model.py`). All fill math goes through `src/accounting.py`. Every parameter is fit on Oct 13 to Nov 6 and frozen in `results/backtest/frozen_backtest.json` before validation (Nov 7 to 14) and test (Nov 15 to 22) are run.
+`src/backtest.py` replays the full order book (`src/l2_events.py`) through an event-level fill simulator (`src/simulator.py`) and compares naive, Avellaneda-Stoikov and model-guided quoting (`src/strategies.py`), with a logistic fill-probability model (`src/fill_model.py`). All fill math goes through `src/accounting.py`. Fill-model and strategy parameters are fit on Oct 13 to Nov 6; the Role 3 markout model is selected on its validation window. The backtest configuration is frozen in `results/backtest/frozen_backtest.json` before validation (Nov 7 to 14) and test (Nov 15 to 22) are run.
 
-Test result: no strategy is profitable once queue position is simulated. Net edge per contract is −0.24¢ naive, −0.54¢ Avellaneda-Stoikov, and −0.08¢ model-guided, against +0.21¢ for real fills in the same week. The sign flips under an optimistic queue model. Results, no-lookahead checks, limitations and the reproduce commands are in [`results/backtest/README.md`](results/backtest/README.md).
+Under baseline queue and latency assumptions, regenerated test P&L is $-639.34 naive, $-75.11 Avellaneda-Stoikov, and $-117.06 model-guided. Common-valid-sample 30-second net edge is -0.240, -0.963, and -0.143 cents per contract, respectively. P&L settles resolved inventory and marks unresolved inventory to its last valid midpoint. Queue and latency scenarios, label coverage, limitations and reproduction commands are in [`results/backtest/README.md`](results/backtest/README.md). These results apply to the tested policies and assumptions; the public-fill benchmark is not a controlled estimate of queue cost.
 
 ## Rebuilding after the receipt-time fix
 
@@ -114,7 +114,7 @@ uv run python src/evaluate.py --overwrite-features
 
 This changes the measurement specification after the previous test results were inspected. Document that revision when reporting regenerated test results; the previous test period cannot establish a newly untouched holdout.
 
-Regeneration checks and provenance are recorded in `results/regeneration_audit.json`, including raw-file checksums, source hashes, software versions, and comparisons with the earlier checked-in reports. All 42 daily partitions passed receipt-clock, source-index, trade-count, and spread-accounting checks. The largest accounting residual was below `1e-12` cents. Tests: 30 passed, 1 skipped (the separate September 22 integration sample is absent); the October 3 pilot was reproduced from real raw data.
+Regeneration checks and provenance are recorded in `results/regeneration_audit.json`, including raw-file checksums, source hashes, software versions, and comparisons with the earlier checked-in reports. The 42 original daily partitions passed receipt-clock, source-index, trade-count, and spread-accounting checks. The largest accounting residual was below `1e-12` cents. Tests: 61 passed, 1 skipped (the separate September 22 integration sample is absent); the October 3 pilot was reproduced from real raw data.
 
 ## Matched-retention comparison
 
@@ -129,3 +129,19 @@ The updated test report contains `economic_evaluation.matched_retention`. The ma
 At the frozen-policy quota, all four rankings retain 51,900 of 210,647 observations (24.64%). Mean pre-fee 30-second realized spread is 0.780 cents for ML, 0.845 for spread-only, 0.675 for imbalance-only, and 0.311 for seeded random selection. ML minus spread is -0.066 cents (paired day-bootstrap 95% CI: -0.619 to 0.456); ML minus imbalance is 0.105 cents (CI: -0.131 to 0.367). Neither establishes an ML advantage over a simple filter. Total marked-edge differences versus both simple filters also have intervals spanning zero. Contract-weighted results and the market/day sensitivity are included in the report.
 
 The validation-selected model remains `hist_gbdt` with a 0.5-cent threshold. Its test-period RMSE is 12.2081 cents, versus 12.2027 for the series-average baseline and 12.1939 for the simple spread/imbalance regression. The complex model does not improve test-period RMSE over these baselines. This is a previously inspected period, and the new comparisons do not create a fresh holdout.
+
+## Integrated regeneration (PRs #1 and #2)
+
+Both PR histories are retained together with the v4 continuous-validity fixes and exact matched-retention comparisons. The accounting library is shared by research and simulation. Simulator histories restart after invalid quotes/resets; simulated future-price labels obey the same continuous-validity and date/segment limits as research labels. Spread components use a common valid horizon sample, with coverage counts reported separately from total P&L.
+
+The ten November 23-December 2 raw releases and derived partitions are included in the integration regeneration. This is the previously designated PR #1 holdout, already inspected before integration; it is not newly untouched data. On this window, pooled schedule-based 30s net realized spread is +0.142 cents per contract (95% CI -0.450 to +0.533), and the PIN-markout primary test remains insignificant (one-sided p = 0.823).
+
+```sh
+uv run python src/download.py --start 2026-11-23 --end 2026-12-02
+uv run python src/batch.py --start 2026-11-23 --end 2026-12-02 --workers 2
+uv run python src/l2_events.py --start 2026-10-13 --end 2026-11-22 --workers 3
+uv run python src/regenerate_integrated.py research
+uv run python src/regenerate_integrated.py simulation --workers 3
+```
+
+Python 3.14 is required by `compression.zstd` and enforced in `pyproject.toml`. The regeneration wrapper sets UTF-8 output and thread limits, logs each step under `data/integration_logs/`, and stops on failure. `--start-at STEP` resumes a lane after its prerequisites have finished. Existing freezes are archived under `data/backtest/archived_freezes/` before regeneration; the new freeze guards code, models, model configuration and training cost-table hashes. This rerun preserves the previous tuning rules and identifies all inspected evaluation periods explicitly.

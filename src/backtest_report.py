@@ -53,7 +53,7 @@ def chart_cumulative(split: str, path: Path) -> None:
                     va="center", fontsize=8.5, color=INK)
     ax.axhline(0, color=INK2, linewidth=0.8)
     ax.set_xticks(range(len(dates)), [d[5:] for d in dates], rotation=0)
-    ax.set_ylabel("Cumulative net P&L ($), settled", color=INK2, fontsize=9)
+    ax.set_ylabel("Cumulative net P&L ($), settlement/final-mid marks", color=INK2, fontsize=9)
     ax.set_title(f"Would our quotes have made money? {split} days {dates[0]} to {dates[-1]}", color=INK, fontsize=11,
                  loc="left")
     ax.legend(frameon=False, fontsize=8.5, loc="lower left")
@@ -134,7 +134,7 @@ def chart_sensitivity(split: str, path: Path) -> None:
         ax.bar(xs, vals, width=w * 0.92, color=COLORS[st], label=LABELS[st])
     ax.axhline(0, color=INK2, linewidth=0.8)
     ax.set_xticks(range(len(scen)), scen, fontsize=8.5)
-    ax.set_ylabel("Net P&L ($), settled", color=INK2, fontsize=9)
+    ax.set_ylabel("Net P&L ($), settlement/final-mid marks", color=INK2, fontsize=9)
     ax.set_title(f"How much the answer depends on queue and latency assumptions ({split})", color=INK, fontsize=11,
                  loc="left")
     ax.legend(frameon=False, fontsize=8.5)
@@ -163,6 +163,64 @@ def fill_model_out_of_sample() -> dict:
     return out
 
 
+def write_summary() -> None:
+    """Keep published numbers tied to the regenerated CSVs rather than a hand-edited headline."""
+    cfg = json.loads((OUT / "frozen_backtest.json").read_text())
+    lines = [
+        "# Role 4: Historical quoting simulation",
+        "",
+        f"Measurement schema: `{cfg['schema_version']}`. Simulator: `{cfg['simulator_version']}`.",
+        "",
+        "These periods were previously inspected. This integration rerun is not a fresh holdout.",
+        "",
+        "P&L values use settlement for resolved markets and the last valid midpoint for unresolved inventory. "
+        "They are hypothetical historical outcomes under the stated execution assumptions.",
+    ]
+    for split in ("val", "test"):
+        table = pl.read_csv(OUT / f"summary_{split}.csv")
+        lines += ["", f"## {split.title()} ({SPLITS[split][0]} to {SPLITS[split][1]})", "",
+            "| Strategy | Net P&L ($) | Mean daily P&L 95% CI ($) | Valid 30s fills / all fills | Net 30s edge (cents/contract) | Settled share of traded markets |",
+            "|---|---:|---:|---:|---:|---:|"]
+        for r in table.iter_rows(named=True):
+            lines.append(f"| {LABELS[r['strategy']]} | {r['net_pnl_usd']:+.2f} | "
+                f"[{r['daily_mean_ci_low']:+.2f}, {r['daily_mean_ci_high']:+.2f}] | "
+                f"{r['n_valid_30s_fills']:,} / {r['n_fills']:,} | {r['net_rs_30s_cents_cw']:+.3f} | "
+                f"{r['settled_share_of_markets']:.1%} |")
+    sensitivity = pl.read_csv(OUT / "sensitivity_test.csv")
+    lines += ["", "## Queue and latency sensitivity", "",
+        "| Strategy | Queue model | Latency (ms) | Net P&L ($) | Net 30s edge (cents/contract) |",
+        "|---|---|---:|---:|---:|"]
+    for r in sensitivity.iter_rows(named=True):
+        lines.append(f"| {LABELS[r['strategy']]} | {r['queue_model']} | {r['latency_ms']} | "
+                     f"{r['net_pnl_usd']:+.2f} | {r['net_rs_30s_cents_cw']:+.3f} |")
+    lines += ["", "## Method and limits", "",
+        f"- {len(cfg['series'])} series selected by training sample size; {cfg['quote_size']:g} contracts per quote, "
+        f"inventory setting {cfg['max_position']:g} per market, baseline latency {cfg['latency_ms']} ms.",
+        f"- FIFO queue with pro-rata cancellation allocation; A-S gamma {cfg['as_gamma']:g} chosen by the unchanged training-only Sharpe rule.",
+        "- The logistic fill model is trained on simulated probe outcomes. It validates consistency with the simulator, not actual order-level fills.",
+        "- Snapshots and sequence/session resets discard feature history and queued-order state. Temporary invalid quotes restart history. "
+        "Future-price labels require a continuous valid book within the same date and segment.",
+        "- ES, AS, RS and net 30s edge use the same valid 30s fill sample. Total P&L includes all fills and terminal inventory marks; "
+        "missing markout labels do not erase cash trades.",
+        "- Fee multipliers follow the July 7, 2026 schedule. Per-print rounding approximates direct-member charges; "
+        "signed revenue and per-order rounding/rebate history are not recoverable from public prints. Incentive income is zero.",
+        "- Queue allocation, latency, absent market impact, and uncertain executable fill quantities remain modeling assumptions. "
+        "The difference from average public-maker markouts is not an identified causal queue-position cost.",
+        "- The quote-time inventory setting is not a portfolio-wide capital budget. Pending fills and late cancellations can create additional exposure.",
+        "- The freeze records model, source, configuration and training-cost-table hashes. A changed dependency causes the run to fail.",
+        "", "## Reproduce", "", "```sh",
+        "uv sync",
+        "uv run python src/l2_events.py --start 2026-10-13 --end 2026-11-22 --workers 3",
+        "uv run python src/regenerate_integrated.py research",
+        "uv run python src/regenerate_integrated.py simulation --workers 3",
+        "```", "",
+        "The research command requires v4 daily partitions through December 2. See the root README for downloads and batch processing. "
+        "The simulation command archives an existing freeze before writing a new one. Step logs are under `data/integration_logs/`; "
+        "run manifests are `results/integration_research.json` and `results/integration_simulation.json`.",
+    ]
+    (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     fill_model_out_of_sample()
     for split in ("val", "test"):
@@ -173,6 +231,7 @@ def main() -> None:
             chart_sensitivity(split, OUT / f"sensitivity_{split}.png")
     if (OUT / "fill_model_train.json").exists():
         chart_fill_curve(OUT / "fill_curve_train.png")
+    write_summary()
     print("charts written to", OUT)
 
 

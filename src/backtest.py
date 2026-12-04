@@ -33,7 +33,8 @@ import time
 import numpy as np
 import polars as pl
 
-from accounting import OFFICIAL_SCHEDULE, STRESS_MAKER_SCHEDULE, add_fill_accounting, fee_cents_per_contract
+from batch import SCHEMA_VERSION
+from accounting import OFFICIAL_SCHEDULE, STRESS_MAKER_SCHEDULE, add_fill_accounting, add_midpoint_markouts, fee_cents_per_contract
 from simulator import (
     ASK,
     BID,
@@ -264,7 +265,7 @@ def run_group(job: dict) -> dict:
             if st.result is not None and m not in settle_day:
                 settle_day[m] = d
         if probe is not None and probe.rows:
-            df = pl.DataFrame(probe.rows, infer_schema_length=None).with_columns(pl.lit(d).alias("date_utc"))
+            df = pl.DataFrame(probe.rows, infer_schema_length=None).with_columns(pl.from_epoch("t_ns", time_unit="ns").dt.strftime("%Y-%m-%d").alias("date_utc"))
             probe_rows.append(df)
             probe.rows.clear()
     last_day = job["dates"][-1]
@@ -327,26 +328,45 @@ def add_fill_markouts(fills: pl.DataFrame, dates: list[str]) -> pl.DataFrame:
     """Join future mids (t+5s, 30s, 300s) for evaluation only, then fees/net edge via accounting.py."""
     if fills.height == 0:
         return fills
-    bbo = pl.concat([
-        pl.read_parquet(PROCESSED / "bbo" / f"date={d}" / "data.parquet",
-                        columns=["market_ticker", "ts_ms", "segment_id", "midpoint_cents", "valid_book"])
-        for d in dates
-    ]).filter(pl.col("valid_book") & pl.col("midpoint_cents").is_not_null()).sort("ts_ms")
-    f = fills.with_columns((pl.col("recv_ns") // NS_PER_MS).alias("ts_ms")).rename(
-        {"market": "market_ticker", "series": "series_ticker", "px_cents": "yes_price_cents",
-         "contracts": "size_contracts"})
-    for h in (5, 30, 300):
-        f = f.with_columns((pl.col("ts_ms") + h * 1000).alias("_t")).sort("_t")
-        f = f.join_asof(bbo.select("market_ticker", pl.col("ts_ms").alias("_t"), pl.col("midpoint_cents").alias(f"mid_{h}s")),
-                        on="_t", by="market_ticker", strategy="backward").drop("_t")
-    f = f.with_columns(
-        (pl.col("taker_direction") * (pl.col("yes_price_cents") - pl.col("pretrade_mid_cents"))).alias("es_cents"),
-        *[(pl.col("taker_direction") * (pl.col(f"mid_{h}s") - pl.col("pretrade_mid_cents"))).alias(f"as_{h}s_cents")
-          for h in (5, 30, 300)],
-        *[(pl.col("taker_direction") * (pl.col("yes_price_cents") - pl.col(f"mid_{h}s"))).alias(f"rs_{h}s_cents")
-          for h in (5, 30, 300)],
-    )
-    return add_fill_accounting(f)
+    # Preserve invalid states and isolate each UTC partition: never forward-fill
+    # a label across a reset, close, midnight, or a temporary one-sided book.
+    f = fills.with_columns(
+        (pl.col("recv_ns") // NS_PER_MS).alias("ts_ms"),
+        pl.from_epoch("recv_ns", time_unit="ns").dt.strftime("%Y-%m-%d").alias("date_utc"),
+    ).rename({"market": "market_ticker", "series": "series_ticker", "px_cents": "yes_price_cents",
+              "contracts": "size_contracts"})
+    mids = {h: [None] * f.height for h in (5, 30, 300)}
+    for d in dates:
+        bbo = pl.read_parquet(PROCESSED / "bbo" / f"date={d}" / "data.parquet").sort(
+            ["market_ticker", "ts_ms", "segment_id", "seq"])
+        groups = {}
+        for key, group in bbo.group_by("market_ticker", maintain_order=True):
+            groups[key[0]] = group
+        indices = np.flatnonzero((f["date_utc"] == d).to_numpy())
+        for i in indices:
+            row = f.row(int(i), named=True)
+            group = groups.get(row["market_ticker"])
+            if group is None:
+                continue
+            # Cached arrays below avoid repeatedly materializing a market timeline.
+            if isinstance(group, pl.DataFrame):
+                group = (group["ts_ms"].to_numpy(), group["segment_id"].to_numpy(),
+                         group["segment_end_ms"].to_numpy(), group["valid_book"].to_numpy(),
+                         group["midpoint_cents"].to_numpy(),
+                         np.r_[0, np.cumsum(~group["valid_book"].to_numpy())])
+                groups[row["market_ticker"]] = group
+            ts, seg, end, valid, mid, invalid = group
+            pre = int(np.searchsorted(ts, row["ts_ms"], side="left")) - 1
+            if pre < 0 or not valid[pre]:
+                continue
+            for h in (5, 30, 300):
+                target = row["ts_ms"] + h * 1000
+                future = int(np.searchsorted(ts, target, side="right")) - 1
+                if (target < end[pre] and future >= 0 and seg[future] == seg[pre]
+                        and valid[future] and invalid[future + 1] == invalid[pre + 1]):
+                    mids[h][i] = float(mid[future])
+    f = f.with_columns([pl.Series(f"mid_{h}s", values, dtype=pl.Float64) for h, values in mids.items()])
+    return add_fill_accounting(add_midpoint_markouts(f))
 
 
 def bootstrap_mean_ci(x: np.ndarray, n_boot: int = 2000, seed: int = 0) -> tuple[float, float]:
@@ -371,12 +391,13 @@ def summarize(pnl: pl.DataFrame, fills: pl.DataFrame, dates: list[str], stats: p
         lo, hi = bootstrap_mean_ci(dvals)
         f = fills.filter(pl.col("account") == strat) if fills.height else fills
         n_f = f.height
+        marked = f.filter(pl.all_horizontal([pl.col(c).is_not_null() for c in ("es_cents", "as_30s_cents", "rs_30s_cents")])) if n_f else f
         contracts = float(f["size_contracts"].sum()) if n_f else 0.0
 
         def cw(col: str) -> float:
             if not n_f:
                 return float("nan")
-            ff = f.filter(pl.col(col).is_not_null())
+            ff = marked.filter(pl.col(col).is_not_null())
             return float((ff[col] * ff["size_contracts"]).sum() / ff["size_contracts"].sum()) if ff.height else float("nan")
 
         srow = stats.filter(pl.col("strategy") == strat)
@@ -390,6 +411,8 @@ def summarize(pnl: pl.DataFrame, fills: pl.DataFrame, dates: list[str], stats: p
             "max_drawdown_usd": mdd,
             "fees_usd": float(g["fees_cents"].sum()) / 100.0,
             "n_fills": n_f,
+            "n_valid_30s_fills": marked.height,
+            "valid_30s_contracts": float(marked["size_contracts"].sum()) if marked.height else 0.0,
             "contracts_filled": contracts,
             "markets_traded": int(g.height),
             "settled_share_of_markets": float((g["mark_kind"] == "settled").mean()) if g.height else float("nan"),
@@ -412,7 +435,7 @@ def per_series(pnl: pl.DataFrame, fills: pl.DataFrame) -> pl.DataFrame:
     if fills.height:
         f = fills.group_by(pl.col("account").alias("strategy"), pl.col("series_ticker").alias("series")).agg(
             pl.len().alias("n_fills"), pl.col("size_contracts").sum().alias("contracts"),
-            ((pl.col("net_rs_30s_cents") * pl.col("size_contracts")).sum() / pl.col("size_contracts").sum()).alias("net_rs_30s_cw"))
+            ((pl.col("net_rs_30s_cents") * pl.col("size_contracts")).sum() / pl.col("size_contracts").filter(pl.col("net_rs_30s_cents").is_not_null()).sum()).alias("net_rs_30s_cw"))
         p = p.join(f, on=["strategy", "series"], how="left")
     return p.sort("strategy", "net_pnl_usd")
 
@@ -488,6 +511,12 @@ def cmd_freeze() -> None:
     gamma = float(best["strategy"].removeprefix("as_gamma_"))
     rep = json.loads((OUT / "fill_model_train.json").read_text())
     cfg = {
+        "schema_version": SCHEMA_VERSION,
+        "simulator_version": "continuous_validity_v2",
+        "test_status": "Previously inspected splits; integration regeneration is not a fresh holdout.",
+        "source_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path("src") / f"{name}.py" for name in ("accounting", "simulator", "strategies", "fill_model", "backtest")]},
+        "markout_config_sha256": hashlib.sha256((RESULTS / "models" / "frozen_config.json").read_bytes()).hexdigest(),
+        "train_cost_table_sha256": hashlib.sha256((RESULTS / "cost_tables_train.csv").read_bytes()).hexdigest(),
         "frozen_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "train_range": SPLITS["train"],
         "series": series_universe(),
@@ -511,9 +540,17 @@ def cmd_freeze() -> None:
 
 def frozen_specs() -> tuple[dict, list[dict]]:
     cfg = json.loads(FROZEN.read_text())
+    if cfg.get("schema_version") != SCHEMA_VERSION or cfg.get("simulator_version") != "continuous_validity_v2":
+        raise ValueError("Obsolete backtest freeze; regenerate probes, fit, tune and freeze for the current pipeline")
     for key, path in (("fill_model_sha256", cfg["fill_model"]), ("markout_bundle_sha256", cfg["markout_bundle"])):
         if hashlib.sha256(Path(path).read_bytes()).hexdigest() != cfg[key]:
             raise ValueError(f"{path} changed after the backtest was frozen")
+    for filename, expected in cfg.get("source_sha256", {}).items():
+        if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"{filename} changed after the backtest freeze")
+    for filename, key in ((cfg["markout_config"], "markout_config_sha256"), (str(RESULTS / "cost_tables_train.csv"), "train_cost_table_sha256")):
+        if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != cfg[key]:
+            raise ValueError(f"{filename} changed after the backtest freeze")
     ks = cfg["as_k_by_series"]
     specs = [
         {"kind": "naive", "name": "naive"},

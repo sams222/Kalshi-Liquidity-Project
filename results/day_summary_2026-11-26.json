@@ -1,0 +1,312 @@
+{
+  "date_utc": "2026-11-26",
+  "schema_version": "v4_continuous_valid_book",
+  "reconstruction_stats": {
+    "total_lines": 1617974,
+    "sessions_seen": 27,
+    "snapshots_applied": 4061,
+    "deltas_applied": 1168621,
+    "deltas_without_snapshot": 9436,
+    "seq_gaps": 0,
+    "trades_parsed": 41200,
+    "duplicate_trade_ids": 0,
+    "bbo_rows_emitted": 182378,
+    "metadata_markets": 192906
+  },
+  "ticker_validation": {
+    "checked": 34827,
+    "matched": 34155,
+    "mismatched": 672,
+    "match_rate": 0.980704625721423,
+    "skipped_no_book": 6412,
+    "skipped_empty_ticker": 109
+  },
+  "exclusions": {
+    "no_prior_book": 27,
+    "matched_pretrade": 40097,
+    "pretrade_one_sided": 1076
+  },
+  "valid_30s_overall": {
+    "n_trades": 36711,
+    "es_mean": 0.34071531693497864,
+    "as_mean": 0.08473209664678163,
+    "rs_mean": 0.2559832202881969
+  },
+  "top_series": [
+    {
+      "series_ticker": "KXBTC15M",
+      "total_trades": 21837,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 21249,
+      "valid_30s_trades": 19520,
+      "valid_30s_contracts": 2752694.88,
+      "es_30s_mean": 0.05150102459016392,
+      "as_30s_mean": -0.15609631147540984,
+      "rs_30s_mean": 0.20759733606557376
+    },
+    {
+      "series_ticker": "KXGOLD15M",
+      "total_trades": 8195,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 8125,
+      "valid_30s_trades": 7784,
+      "valid_30s_contracts": 449558.35,
+      "es_30s_mean": 0.3663090955806783,
+      "as_30s_mean": 0.09757194244604316,
+      "rs_30s_mean": 0.2687371531346352
+    },
+    {
+      "series_ticker": "KXETH15M",
+      "total_trades": 2078,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 1989,
+      "valid_30s_trades": 1892,
+      "valid_30s_contracts": 93061.29,
+      "es_30s_mean": 0.2843551797040169,
+      "as_30s_mean": 0.8115486257928118,
+      "rs_30s_mean": -0.5271934460887949
+    },
+    {
+      "series_ticker": "KXZEC15M",
+      "total_trades": 2206,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 2140,
+      "valid_30s_trades": 1859,
+      "valid_30s_contracts": 34309.22,
+      "es_30s_mean": 0.5048682087143626,
+      "as_30s_mean": 0.20169445938676706,
+      "rs_30s_mean": 0.3031737493275955
+    },
+    {
+      "series_ticker": "KXWTI15M",
+      "total_trades": 2171,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 2163,
+      "valid_30s_trades": 1818,
+      "valid_30s_contracts": 72329.66,
+      "es_30s_mean": 0.5381463146314633,
+      "as_30s_mean": -0.02109460946094584,
+      "rs_30s_mean": 0.5592409240924091
+    },
+    {
+      "series_ticker": "KXNEAR15M",
+      "total_trades": 1223,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 1192,
+      "valid_30s_trades": 1121,
+      "valid_30s_contracts": 15691.82,
+      "es_30s_mean": 0.6631132917038363,
+      "as_30s_mean": 0.13951828724353307,
+      "rs_30s_mean": 0.5235950044603033
+    },
+    {
+      "series_ticker": "KXDOGE15M",
+      "total_trades": 556,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 556,
+      "valid_30s_trades": 499,
+      "valid_30s_contracts": 6342.44,
+      "es_30s_mean": 0.9178356713426854,
+      "as_30s_mean": 1.622244488977956,
+      "rs_30s_mean": -0.7044088176352705
+    },
+    {
+      "series_ticker": "KXPLATINUM15M",
+      "total_trades": 548,
+      "unique_markets": 3,
+      "pretrade_valid_trades": 532,
+      "valid_30s_trades": 498,
+      "valid_30s_contracts": 9374.630000000001,
+      "es_30s_mean": 1.034136546184739,
+      "as_30s_mean": 0.7178714859437751,
+      "rs_30s_mean": 0.31626506024096385
+    },
+    {
+      "series_ticker": "KXBRENT15M",
+      "total_trades": 523,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 523,
+      "valid_30s_trades": 408,
+      "valid_30s_contracts": 7522.63,
+      "es_30s_mean": 1.4105392156862746,
+      "as_30s_mean": 0.022058823529411766,
+      "rs_30s_mean": 1.3884803921568627
+    },
+    {
+      "series_ticker": "KXTEMPNYCHS",
+      "total_trades": 302,
+      "unique_markets": 4,
+      "pretrade_valid_trades": 280,
+      "valid_30s_trades": 250,
+      "valid_30s_contracts": 4056.45,
+      "es_30s_mean": 4.618,
+      "as_30s_mean": 3.318,
+      "rs_30s_mean": 1.3
+    },
+    {
+      "series_ticker": "KXNATGAS15M",
+      "total_trades": 232,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 232,
+      "valid_30s_trades": 194,
+      "valid_30s_contracts": 2484.88,
+      "es_30s_mean": 1.3634020618556701,
+      "as_30s_mean": 1.208762886597938,
+      "rs_30s_mean": 0.15463917525773196
+    },
+    {
+      "series_ticker": "KXHIGHLAX",
+      "total_trades": 147,
+      "unique_markets": 9,
+      "pretrade_valid_trades": 147,
+      "valid_30s_trades": 147,
+      "valid_30s_contracts": 4295.42,
+      "es_30s_mean": 1.2414965986394557,
+      "as_30s_mean": 1.0680272108843538,
+      "rs_30s_mean": 0.17346938775510204
+    },
+    {
+      "series_ticker": "KXPALLADIUM15M",
+      "total_trades": 287,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 261,
+      "valid_30s_trades": 108,
+      "valid_30s_contracts": 2276.27,
+      "es_30s_mean": 1.0648148148148149,
+      "as_30s_mean": 0.3194444444444444,
+      "rs_30s_mean": 0.7453703703703703
+    },
+    {
+      "series_ticker": "KXSSHIELDMATCH",
+      "total_trades": 103,
+      "unique_markets": 4,
+      "pretrade_valid_trades": 103,
+      "valid_30s_trades": 103,
+      "valid_30s_contracts": 1800.15,
+      "es_30s_mean": 3.79126213592233,
+      "as_30s_mean": 0.9660194174757282,
+      "rs_30s_mean": 2.825242718446602
+    },
+    {
+      "series_ticker": "KXAFCCL2GAME",
+      "total_trades": 103,
+      "unique_markets": 6,
+      "pretrade_valid_trades": 82,
+      "valid_30s_trades": 82,
+      "valid_30s_contracts": 7811.64,
+      "es_30s_mean": 0.7378048780487805,
+      "as_30s_mean": 0.12195121951219512,
+      "rs_30s_mean": 0.6158536585365854
+    },
+    {
+      "series_ticker": "KXHIGHAUS",
+      "total_trades": 75,
+      "unique_markets": 4,
+      "pretrade_valid_trades": 75,
+      "valid_30s_trades": 75,
+      "valid_30s_contracts": 734.21,
+      "es_30s_mean": 1.6533333333333333,
+      "as_30s_mean": 0.8066666666666666,
+      "rs_30s_mean": 0.8466666666666667
+    },
+    {
+      "series_ticker": "KXTEMPLAXHS",
+      "total_trades": 54,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 47,
+      "valid_30s_trades": 38,
+      "valid_30s_contracts": 235.01,
+      "es_30s_mean": 6.7894736842105265,
+      "as_30s_mean": 7.0,
+      "rs_30s_mean": -0.21052631578947367
+    },
+    {
+      "series_ticker": "KXTSAW",
+      "total_trades": 25,
+      "unique_markets": 3,
+      "pretrade_valid_trades": 24,
+      "valid_30s_trades": 24,
+      "valid_30s_contracts": 469.65999999999997,
+      "es_30s_mean": 2.0208333333333335,
+      "as_30s_mean": 0.8125,
+      "rs_30s_mean": 1.2083333333333333
+    },
+    {
+      "series_ticker": "KXAAAGASCDNC",
+      "total_trades": 31,
+      "unique_markets": 5,
+      "pretrade_valid_trades": 25,
+      "valid_30s_trades": 22,
+      "valid_30s_contracts": 245.0,
+      "es_30s_mean": 4.886363636363637,
+      "as_30s_mean": 12.659090909090908,
+      "rs_30s_mean": -7.7727272727272725
+    },
+    {
+      "series_ticker": "KXEFOOTBALLGAME",
+      "total_trades": 58,
+      "unique_markets": 4,
+      "pretrade_valid_trades": 43,
+      "valid_30s_trades": 19,
+      "valid_30s_contracts": 57.580000000000005,
+      "es_30s_mean": 39.28947368421053,
+      "as_30s_mean": 6.0,
+      "rs_30s_mean": 33.28947368421053
+    },
+    {
+      "series_ticker": "KXNVDAMENTION",
+      "total_trades": 14,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 14,
+      "valid_30s_trades": 14,
+      "valid_30s_contracts": 73.25,
+      "es_30s_mean": 1.7857142857142858,
+      "as_30s_mean": 0.5714285714285714,
+      "rs_30s_mean": 1.2142857142857142
+    },
+    {
+      "series_ticker": "KXROLEINPRODUCTIONDOOMSDAY",
+      "total_trades": 13,
+      "unique_markets": 6,
+      "pretrade_valid_trades": 13,
+      "valid_30s_trades": 13,
+      "valid_30s_contracts": 94.17,
+      "es_30s_mean": 1.0769230769230769,
+      "as_30s_mean": 0.07692307692307693,
+      "rs_30s_mean": 1.0
+    },
+    {
+      "series_ticker": "KXANTHSHARE",
+      "total_trades": 11,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 11,
+      "valid_30s_trades": 11,
+      "valid_30s_contracts": 3387.78,
+      "es_30s_mean": -4.7272727272727275,
+      "as_30s_mean": -11.818181818181818,
+      "rs_30s_mean": 7.090909090909091
+    },
+    {
+      "series_ticker": "KXDST",
+      "total_trades": 11,
+      "unique_markets": 1,
+      "pretrade_valid_trades": 11,
+      "valid_30s_trades": 11,
+      "valid_30s_contracts": 1520.28,
+      "es_30s_mean": 1.2363636363636363,
+      "as_30s_mean": 1.2545454545454549,
+      "rs_30s_mean": -0.01818181818181832
+    },
+    {
+      "series_ticker": "KXBTCMINMON",
+      "total_trades": 10,
+      "unique_markets": 2,
+      "pretrade_valid_trades": 10,
+      "valid_30s_trades": 10,
+      "valid_30s_contracts": 226.69,
+      "es_30s_mean": 0.75,
+      "as_30s_mean": 0.1,
+      "rs_30s_mean": 0.65
+    }
+  ]
+}

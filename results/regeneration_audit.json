@@ -1,985 +1,1034 @@
 {
   "schema_version": "v4_continuous_valid_book",
+  "completed_at_utc": "2026-12-04T15:15:05.840123+00:00",
+  "git_base_revision": "a03257a33bae4754b16e54359c2f842018611112",
+  "merged_pr_heads": {
+    "1": "c688bf7b7766e8ae6cc790661546d73fc2ccd3d9",
+    "2": "33ce693826598b421bd365a8ee3a8fb6944dc8e8"
+  },
+  "tests": {
+    "passed": 61,
+    "skipped": 1
+  },
   "daily_checks": [
     {
       "date": "2026-10-03",
       "trades": 51484,
       "valid_30s": 41562,
-      "bbo_rows": 482872,
+      "labels_checked": 97347,
       "invalid_interval_exclusions": {
         "5": 272,
         "30": 1175,
         "300": 189
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9691490353248206,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-13",
       "trades": 7066,
       "valid_30s": 5380,
-      "bbo_rows": 78415,
+      "labels_checked": 12675,
       "invalid_interval_exclusions": {
         "5": 10,
         "30": 52,
         "300": 0
-      },
-      "max_accounting_residual_cents": 8.881784197001252e-16,
-      "receipt_ticker_match_rate": 0.9555831752469418,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-14",
       "trades": 10984,
       "valid_30s": 9720,
-      "bbo_rows": 223745,
+      "labels_checked": 24756,
       "invalid_interval_exclusions": {
         "5": 36,
         "30": 109,
         "300": 92
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9830303406341131,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-15",
       "trades": 30205,
       "valid_30s": 26917,
-      "bbo_rows": 390685,
+      "labels_checked": 66204,
       "invalid_interval_exclusions": {
         "5": 90,
         "30": 193,
         "300": 276
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9780224206216017,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-16",
       "trades": 23114,
       "valid_30s": 19574,
-      "bbo_rows": 264080,
+      "labels_checked": 50773,
       "invalid_interval_exclusions": {
         "5": 86,
         "30": 437,
         "300": 408
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9797483674848008,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-17",
       "trades": 34982,
       "valid_30s": 28386,
-      "bbo_rows": 200274,
+      "labels_checked": 68973,
       "invalid_interval_exclusions": {
         "5": 125,
         "30": 265,
         "300": 35
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9820553294010136,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-18",
       "trades": 32764,
       "valid_30s": 28794,
-      "bbo_rows": 226254,
+      "labels_checked": 71883,
       "invalid_interval_exclusions": {
         "5": 202,
         "30": 245,
         "300": 49
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.982674637440496,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-19",
       "trades": 20229,
       "valid_30s": 16587,
-      "bbo_rows": 350959,
+      "labels_checked": 42497,
       "invalid_interval_exclusions": {
         "5": 50,
         "30": 24,
         "300": 15
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9756471431750192,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-20",
       "trades": 21209,
       "valid_30s": 17175,
-      "bbo_rows": 311091,
+      "labels_checked": 40697,
       "invalid_interval_exclusions": {
         "5": 92,
         "30": 88,
         "300": 126
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9788212721995375,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-21",
       "trades": 53616,
       "valid_30s": 46549,
-      "bbo_rows": 335585,
+      "labels_checked": 114371,
       "invalid_interval_exclusions": {
         "5": 238,
         "30": 239,
         "300": 168
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.982427690716173,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-22",
       "trades": 42455,
       "valid_30s": 34732,
-      "bbo_rows": 289009,
+      "labels_checked": 81994,
       "invalid_interval_exclusions": {
         "5": 49,
         "30": 144,
         "300": 60
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9779150414675382,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-23",
       "trades": 41268,
       "valid_30s": 35510,
-      "bbo_rows": 341519,
+      "labels_checked": 91934,
       "invalid_interval_exclusions": {
         "5": 41,
         "30": 186,
         "300": 275
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9724434213519988,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-24",
       "trades": 12700,
       "valid_30s": 10654,
-      "bbo_rows": 145251,
+      "labels_checked": 25846,
       "invalid_interval_exclusions": {
         "5": 55,
         "30": 100,
         "300": 21
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.980129635532887,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-25",
       "trades": 94085,
       "valid_30s": 83857,
-      "bbo_rows": 282055,
+      "labels_checked": 209043,
       "invalid_interval_exclusions": {
         "5": 6,
         "30": 1262,
         "300": 644
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9733679829617616,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-26",
       "trades": 19957,
       "valid_30s": 16450,
-      "bbo_rows": 271432,
+      "labels_checked": 41469,
       "invalid_interval_exclusions": {
         "5": 67,
         "30": 45,
         "300": 27
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9709612440576908,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-27",
       "trades": 32857,
       "valid_30s": 27265,
-      "bbo_rows": 352999,
+      "labels_checked": 66051,
       "invalid_interval_exclusions": {
         "5": 71,
         "30": 135,
         "300": 120
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.973355102403483,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-28",
       "trades": 16013,
       "valid_30s": 12593,
-      "bbo_rows": 207421,
+      "labels_checked": 30551,
       "invalid_interval_exclusions": {
         "5": 49,
         "30": 115,
         "300": 61
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9751876299846279,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-29",
       "trades": 17129,
       "valid_30s": 15352,
-      "bbo_rows": 187631,
+      "labels_checked": 38982,
       "invalid_interval_exclusions": {
         "5": 101,
         "30": 190,
         "300": 138
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.976294559472241,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-30",
       "trades": 64849,
       "valid_30s": 55369,
-      "bbo_rows": 407061,
+      "labels_checked": 127894,
       "invalid_interval_exclusions": {
         "5": 38,
         "30": 428,
         "300": 399
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.968224342673168,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-10-31",
       "trades": 6166,
       "valid_30s": 4523,
-      "bbo_rows": 90969,
+      "labels_checked": 11630,
       "invalid_interval_exclusions": {
         "5": 8,
         "30": 34,
         "300": 42
-      },
-      "max_accounting_residual_cents": 0.0,
-      "receipt_ticker_match_rate": 0.9801330456670263,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-01",
       "trades": 14219,
       "valid_30s": 12087,
-      "bbo_rows": 221860,
+      "labels_checked": 29101,
       "invalid_interval_exclusions": {
         "5": 26,
         "30": 115,
         "300": 402
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9724722611588671,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-02",
       "trades": 45628,
       "valid_30s": 39368,
-      "bbo_rows": 236399,
+      "labels_checked": 99403,
       "invalid_interval_exclusions": {
         "5": 21,
         "30": 119,
         "300": 49
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9719238851272473,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-03",
       "trades": 59899,
       "valid_30s": 52776,
-      "bbo_rows": 296475,
+      "labels_checked": 134528,
       "invalid_interval_exclusions": {
         "5": 23,
         "30": 45,
         "300": 72
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9744809109176156,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-04",
       "trades": 51455,
       "valid_30s": 44011,
-      "bbo_rows": 310491,
+      "labels_checked": 109044,
       "invalid_interval_exclusions": {
         "5": 43,
         "30": 57,
         "300": 29
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9710244438341115,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-05",
       "trades": 71473,
       "valid_30s": 65695,
-      "bbo_rows": 351152,
+      "labels_checked": 169712,
       "invalid_interval_exclusions": {
         "5": 70,
         "30": 151,
         "300": 193
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9684446053107828,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-06",
       "trades": 13997,
       "valid_30s": 10172,
-      "bbo_rows": 293476,
+      "labels_checked": 25486,
       "invalid_interval_exclusions": {
         "5": 32,
         "30": 184,
         "300": 25
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9555823986194996,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-07",
       "trades": 78366,
       "valid_30s": 68261,
-      "bbo_rows": 225357,
+      "labels_checked": 180418,
       "invalid_interval_exclusions": {
         "5": 69,
         "30": 31,
         "300": 14
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9807515529680493,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-08",
       "trades": 7500,
       "valid_30s": 6645,
-      "bbo_rows": 132863,
+      "labels_checked": 17745,
       "invalid_interval_exclusions": {
         "5": 53,
         "30": 23,
         "300": 22
-      },
-      "max_accounting_residual_cents": 1.7763568394002505e-15,
-      "receipt_ticker_match_rate": 0.9800951507264309,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-09",
       "trades": 30356,
       "valid_30s": 19300,
-      "bbo_rows": 242389,
+      "labels_checked": 49931,
       "invalid_interval_exclusions": {
         "5": 37,
         "30": 59,
         "300": 76
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9741872243097534,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-10",
       "trades": 32758,
       "valid_30s": 24236,
-      "bbo_rows": 265073,
+      "labels_checked": 60192,
       "invalid_interval_exclusions": {
         "5": 210,
         "30": 241,
         "300": 159
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9733308403589883,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-11",
       "trades": 67302,
       "valid_30s": 58537,
-      "bbo_rows": 295203,
+      "labels_checked": 146016,
       "invalid_interval_exclusions": {
         "5": 100,
         "30": 121,
         "300": 228
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9743810842088543,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-12",
       "trades": 28925,
       "valid_30s": 22983,
-      "bbo_rows": 255480,
+      "labels_checked": 57949,
       "invalid_interval_exclusions": {
         "5": 37,
         "30": 29,
         "300": 16
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9756490239484806,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-13",
       "trades": 52358,
       "valid_30s": 43566,
-      "bbo_rows": 254071,
+      "labels_checked": 100653,
       "invalid_interval_exclusions": {
         "5": 7,
         "30": 5,
         "300": 8
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9707157232055318,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-14",
       "trades": 48712,
       "valid_30s": 41932,
-      "bbo_rows": 215736,
+      "labels_checked": 103632,
       "invalid_interval_exclusions": {
         "5": 19,
         "30": 14,
         "300": 7
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9693252894468349,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-15",
       "trades": 15368,
       "valid_30s": 13335,
-      "bbo_rows": 196983,
+      "labels_checked": 34099,
       "invalid_interval_exclusions": {
         "5": 36,
         "30": 100,
         "300": 72
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.981973484253,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-16",
       "trades": 25581,
       "valid_30s": 20337,
-      "bbo_rows": 234971,
+      "labels_checked": 52030,
       "invalid_interval_exclusions": {
         "5": 196,
         "30": 181,
         "300": 54
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9658896269373772,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-17",
       "trades": 50684,
       "valid_30s": 40716,
-      "bbo_rows": 294874,
+      "labels_checked": 100881,
       "invalid_interval_exclusions": {
         "5": 131,
         "30": 251,
         "300": 177
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9734090105823406,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-18",
       "trades": 40811,
       "valid_30s": 35574,
-      "bbo_rows": 374655,
+      "labels_checked": 90051,
       "invalid_interval_exclusions": {
         "5": 66,
         "30": 25,
         "300": 87
-      },
-      "max_accounting_residual_cents": 1.4210854715202004e-14,
-      "receipt_ticker_match_rate": 0.9691409622209737,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-19",
       "trades": 25347,
       "valid_30s": 21562,
-      "bbo_rows": 215763,
+      "labels_checked": 55086,
       "invalid_interval_exclusions": {
         "5": 50,
         "30": 256,
         "300": 13
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9754597701149426,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-20",
       "trades": 26039,
       "valid_30s": 21131,
-      "bbo_rows": 224309,
+      "labels_checked": 50367,
       "invalid_interval_exclusions": {
         "5": 56,
         "30": 36,
         "300": 29
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9785953752256512,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-21",
       "trades": 11739,
       "valid_30s": 9644,
-      "bbo_rows": 128852,
+      "labels_checked": 24307,
       "invalid_interval_exclusions": {
         "5": 10,
         "30": 20,
         "300": 36
-      },
-      "max_accounting_residual_cents": 3.552713678800501e-15,
-      "receipt_ticker_match_rate": 0.9765692407247627,
-      "all_valid_labels_continuous": true
+      }
     },
     {
       "date": "2026-11-22",
       "trades": 55653,
       "valid_30s": 48348,
-      "bbo_rows": 168713,
+      "labels_checked": 126786,
       "invalid_interval_exclusions": {
         "5": 88,
         "30": 448,
         "300": 1246
-      },
-      "max_accounting_residual_cents": 7.105427357601002e-15,
-      "receipt_ticker_match_rate": 0.9822957530274603,
-      "all_valid_labels_continuous": true
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "trades": 60506,
+      "valid_30s": 51431,
+      "labels_checked": 117773,
+      "invalid_interval_exclusions": {
+        "5": 100,
+        "30": 160,
+        "300": 326
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "trades": 86518,
+      "valid_30s": 74508,
+      "labels_checked": 178940,
+      "invalid_interval_exclusions": {
+        "5": 26,
+        "30": 33,
+        "300": 71
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "trades": 27674,
+      "valid_30s": 22686,
+      "labels_checked": 54574,
+      "invalid_interval_exclusions": {
+        "5": 107,
+        "30": 169,
+        "300": 116
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "trades": 41200,
+      "valid_30s": 36711,
+      "labels_checked": 87177,
+      "invalid_interval_exclusions": {
+        "5": 242,
+        "30": 128,
+        "300": 817
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "trades": 48702,
+      "valid_30s": 43428,
+      "labels_checked": 100558,
+      "invalid_interval_exclusions": {
+        "5": 121,
+        "30": 172,
+        "300": 104
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "trades": 4791,
+      "valid_30s": 4220,
+      "labels_checked": 10686,
+      "invalid_interval_exclusions": {
+        "5": 1,
+        "30": 12,
+        "300": 10
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "trades": 4479,
+      "valid_30s": 4085,
+      "labels_checked": 10956,
+      "invalid_interval_exclusions": {
+        "5": 9,
+        "30": 82,
+        "300": 153
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "trades": 12374,
+      "valid_30s": 9935,
+      "labels_checked": 25331,
+      "invalid_interval_exclusions": {
+        "5": 20,
+        "30": 50,
+        "300": 62
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "trades": 49226,
+      "valid_30s": 40309,
+      "labels_checked": 93381,
+      "invalid_interval_exclusions": {
+        "5": 151,
+        "30": 216,
+        "300": 42
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "trades": 49125,
+      "valid_30s": 44090,
+      "labels_checked": 105800,
+      "invalid_interval_exclusions": {
+        "5": 110,
+        "30": 107,
+        "300": 24
+      }
     }
   ],
-  "completed_at_utc": "2026-12-03T02:43:42.864662+00:00",
-  "time_basis": "Collector receipt milliseconds; strictly earlier pretrade millisecond; continuous valid labels and history windows; exclusive segment ends.",
-  "study_dates": [
-    "2026-10-13",
-    "2026-11-22"
-  ],
-  "pilot_date": "2026-10-03",
-  "test_status": "Previously inspected period; regenerated after measurement corrections, not a fresh holdout.",
-  "git_base_revision": "72a6feaf02dc76526b6b7a8619d00e6806fcd0c1",
-  "source_sha256": {
-    "pyproject.toml": "7bcb479ca5dbfe53f83dc7da77e0b6423ad1f297997a3a8baaf488d9287acc8c",
-    "README.md": "e118cc3378f55d3489a5a9bbd304c451b010f07060fd4066906e343618f63b93",
-    "src/batch.py": "25e9655f1fa1222ab17e156c192430b2d3331da676785fc639192d1592b44ed7",
-    "src/charts.py": "03957dd9f98cd005b41361a3352b21ed56fe29ca2f542a21993474d39054b802",
-    "src/comparison.py": "ff330c58f65a65c3ae5c4f22c9125f979235024f055fde3977252202139efaa2",
-    "src/download.py": "d21239121cf9999255872858ed2424eedb7627eab467eff3a89e718245d98ca1",
-    "src/evaluate.py": "94079eb428768f1da15b819d0308996c148facc4439fd272cde7b7085d29effc",
-    "src/features.py": "0c1f5876421d2623047118a3dd09e6225e0623c05a2068af6a4f1354ede950a3",
-    "src/markouts.py": "7559d4b9b2be40f949f8a6d681babf84df573f4af18aa1751218d57857bf0057",
-    "src/pilot.py": "46e194dac1cc55e8a49baa02060050bdabb8c71a46e81e449d7bda6e210808b0",
-    "src/reconstruct.py": "82c1bfd3eab480526fed844afba2963e4af5079d7e2038ece681f0f2ad60e330",
-    "src/research.py": "b531b5583f5e8fb9500d3b88887ef1d6bf112b48cd7ab2d7edbf3f928d6f2069",
-    "src/train.py": "150df91c6613507145d239114435860ab8edff0f8e1e97f507945062cc91d108",
-    "tests/test_accounting.py": "4b591e3bcbd0ef18aa9a237df4b7ebcd52b9f28004a05d9d381632810ea8380d",
-    "tests/test_batch.py": "fe9cfe26de48cc80e5abb3ea65d4153b5c7636382cf3ad90c18d5bb06b1448ab",
-    "tests/test_comparison.py": "591ab8e395dcbb8b32fc17085552991d584e6c58e5fc2728ea6ae79bc8d9f20b",
-    "tests/test_features.py": "d3211f6e551f1fad4ce80a67d046e8f62cfb3a1db8d65b26c530679e6a95b34a",
-    "tests/test_integration_pilot.py": "16909a7ba31f9222e5cf59a75fb6ec4a60bdb6390098ec4d8a499dd8487bccf9",
-    "tests/test_models.py": "6f33c5ffedf9861b28cfceb9da4380365c5e8beac88b5a132c88134f63820584",
-    "tests/test_receipt_replay.py": "374ae24219eb3c1f1e9d4501cd8f3d665be0932f3d929161017ee4d9b1652194",
-    "tests/test_research.py": "e7179faa68702a980036873298feb662e57dc234f33be5fc84432f06f8241e78",
-    "tests/test_valid_intervals.py": "dd09c2b653f313a7f14a847597ce11e5393275ea52fc1d9d1100ff8e69e93462",
-    "uv.lock": "58265b0208d6e6be939e8136c48c4ddf64c924e5daeb03b028865568df85860e"
-  },
-  "software": {
-    "python": "3.14.7",
-    "numpy": "2.5.5",
-    "polars": "2.2.0",
-    "pyarrow": "26.0.1",
-    "matplotlib": "3.11.2",
-    "scikit-learn": "1.9.1",
-    "pytest": "9.2.0"
-  },
-  "batch_workers": 3,
-  "training_and_evaluation_thread_limits": {
-    "OMP_NUM_THREADS": 2,
-    "OPENBLAS_NUM_THREADS": 2,
-    "MKL_NUM_THREADS": 2,
-    "POLARS_MAX_THREADS": 2
-  },
   "raw_files_sha256_verified": [
     {
       "date": "2026-10-03",
-      "bytes": 58410315,
-      "sha256": "819a42b935f59c6d33b6feab873facbeecc72e00b5639ca9d943ca3716ac8f2d"
+      "sha256": "819a42b935f59c6d33b6feab873facbeecc72e00b5639ca9d943ca3716ac8f2d",
+      "bytes": 58410315
     },
     {
       "date": "2026-10-13",
-      "bytes": 10701909,
-      "sha256": "ad499a926c9d106d985fe937e9e666694728bde6976c16b9f825c05b4ea86541"
+      "sha256": "ad499a926c9d106d985fe937e9e666694728bde6976c16b9f825c05b4ea86541",
+      "bytes": 10701909
     },
     {
       "date": "2026-10-14",
-      "bytes": 34506406,
-      "sha256": "42b6f9acc2f338d267d57603f701801f8e3d47598ca5a75ca9aaffe4403fb0c8"
+      "sha256": "42b6f9acc2f338d267d57603f701801f8e3d47598ca5a75ca9aaffe4403fb0c8",
+      "bytes": 34506406
     },
     {
       "date": "2026-10-15",
-      "bytes": 43316250,
-      "sha256": "4fce79cbdc89d36f8101f095c32ee821217f535282714b024c9a388108089a51"
+      "sha256": "4fce79cbdc89d36f8101f095c32ee821217f535282714b024c9a388108089a51",
+      "bytes": 43316250
     },
     {
       "date": "2026-10-16",
-      "bytes": 40184952,
-      "sha256": "80b9dcd83b7b4aa6a7f9e5c71d8acb7422e4f51e5c1b76622aa2fbfc3a8aefa7"
+      "sha256": "80b9dcd83b7b4aa6a7f9e5c71d8acb7422e4f51e5c1b76622aa2fbfc3a8aefa7",
+      "bytes": 40184952
     },
     {
       "date": "2026-10-17",
-      "bytes": 32233354,
-      "sha256": "2d02d16e7442cf5c66d266d6f17a629937c47323b8990b23e023983332868ce9"
+      "sha256": "2d02d16e7442cf5c66d266d6f17a629937c47323b8990b23e023983332868ce9",
+      "bytes": 32233354
     },
     {
       "date": "2026-10-18",
-      "bytes": 37848323,
-      "sha256": "618845e0aeeb70fe4d6b904c4f5a192b90e62377ed5ca12189d2493e3c8d4815"
+      "sha256": "618845e0aeeb70fe4d6b904c4f5a192b90e62377ed5ca12189d2493e3c8d4815",
+      "bytes": 37848323
     },
     {
       "date": "2026-10-19",
-      "bytes": 50848458,
-      "sha256": "0827a983fe282cf3041707d726b7e0254f4d02f1f524713b0453ae922c2f7503"
+      "sha256": "0827a983fe282cf3041707d726b7e0254f4d02f1f524713b0453ae922c2f7503",
+      "bytes": 50848458
     },
     {
       "date": "2026-10-20",
-      "bytes": 47728376,
-      "sha256": "2e145a952b0a8aad1de5a8989991e3b61aaf5f448658c022c5abaca7c7e6a138"
+      "sha256": "2e145a952b0a8aad1de5a8989991e3b61aaf5f448658c022c5abaca7c7e6a138",
+      "bytes": 47728376
     },
     {
       "date": "2026-10-21",
-      "bytes": 49008158,
-      "sha256": "57c40e6151f0bdf05538608ce9cb37eb9a5ece85ce1c8c8c5321258b9b705961"
+      "sha256": "57c40e6151f0bdf05538608ce9cb37eb9a5ece85ce1c8c8c5321258b9b705961",
+      "bytes": 49008158
     },
     {
       "date": "2026-10-22",
-      "bytes": 44451015,
-      "sha256": "d95332598abd0c8b1ee615dc5fdac0f6500dbcd0fabf93cf4fc182638f4c9c2b"
+      "sha256": "d95332598abd0c8b1ee615dc5fdac0f6500dbcd0fabf93cf4fc182638f4c9c2b",
+      "bytes": 44451015
     },
     {
       "date": "2026-10-23",
-      "bytes": 47327640,
-      "sha256": "9a19c363bd9fe5537bb65a9f8638c9b5734cca68fdf208a9d7e8010e11e7e42c"
+      "sha256": "9a19c363bd9fe5537bb65a9f8638c9b5734cca68fdf208a9d7e8010e11e7e42c",
+      "bytes": 47327640
     },
     {
       "date": "2026-10-24",
-      "bytes": 26058587,
-      "sha256": "8bc5e4207723f0ff5275604c5a67ea4ff35c862a6116b86f1eee0d71863b0f2c"
+      "sha256": "8bc5e4207723f0ff5275604c5a67ea4ff35c862a6116b86f1eee0d71863b0f2c",
+      "bytes": 26058587
     },
     {
       "date": "2026-10-25",
-      "bytes": 47606496,
-      "sha256": "267b74e7e668a5cd5d246b87e63fb9ffbacad53628aa2fb15c942031c8cec43c"
+      "sha256": "267b74e7e668a5cd5d246b87e63fb9ffbacad53628aa2fb15c942031c8cec43c",
+      "bytes": 47606496
     },
     {
       "date": "2026-10-26",
-      "bytes": 40882566,
-      "sha256": "d25b34ce635eaa536520da5d76f18111614846b83d9f04a85723838f1b5ff953"
+      "sha256": "d25b34ce635eaa536520da5d76f18111614846b83d9f04a85723838f1b5ff953",
+      "bytes": 40882566
     },
     {
       "date": "2026-10-27",
-      "bytes": 43194056,
-      "sha256": "0e7303b77ba394b324b209d0ef3ad15cb8b853dd812d5107a8110eedfafeeb16"
+      "sha256": "0e7303b77ba394b324b209d0ef3ad15cb8b853dd812d5107a8110eedfafeeb16",
+      "bytes": 43194056
     },
     {
       "date": "2026-10-28",
-      "bytes": 29031848,
-      "sha256": "6ea9f2f2490ccb643f85761808e525e7103f7c9b33b9671dda6e94ec14237df0"
+      "sha256": "6ea9f2f2490ccb643f85761808e525e7103f7c9b33b9671dda6e94ec14237df0",
+      "bytes": 29031848
     },
     {
       "date": "2026-10-29",
-      "bytes": 44863429,
-      "sha256": "deee1622dd4335ac9b75d27bc79663664cb29ffc6208f1bcb42799d4a699e70f"
+      "sha256": "deee1622dd4335ac9b75d27bc79663664cb29ffc6208f1bcb42799d4a699e70f",
+      "bytes": 44863429
     },
     {
       "date": "2026-10-30",
-      "bytes": 96126144,
-      "sha256": "c293f55bc28e7af52a40b3bf3464ac99988dbea8f5b2c9c6964ca3736dd22e57"
+      "sha256": "c293f55bc28e7af52a40b3bf3464ac99988dbea8f5b2c9c6964ca3736dd22e57",
+      "bytes": 96126144
     },
     {
       "date": "2026-10-31",
-      "bytes": 26622993,
-      "sha256": "53685915d1e7b9d6208da2581182d13ebbf1e61c7b0c029f59f3542142fd9f85"
+      "sha256": "53685915d1e7b9d6208da2581182d13ebbf1e61c7b0c029f59f3542142fd9f85",
+      "bytes": 26622993
     },
     {
       "date": "2026-11-01",
-      "bytes": 61525055,
-      "sha256": "21a0f826431e98c95d53080230a5e172ebb851bd6a67ce91da25496aed7918ac"
+      "sha256": "21a0f826431e98c95d53080230a5e172ebb851bd6a67ce91da25496aed7918ac",
+      "bytes": 61525055
     },
     {
       "date": "2026-11-02",
-      "bytes": 75162548,
-      "sha256": "da1d28c5148efbe79bca652fbaa79913da62086341d1d29381c6eca803085d6a"
+      "sha256": "da1d28c5148efbe79bca652fbaa79913da62086341d1d29381c6eca803085d6a",
+      "bytes": 75162548
     },
     {
       "date": "2026-11-03",
-      "bytes": 85410538,
-      "sha256": "3d0c9d154758164747cb0cf67e6f0b6d1b8fb9595849197f23992ed476846799"
+      "sha256": "3d0c9d154758164747cb0cf67e6f0b6d1b8fb9595849197f23992ed476846799",
+      "bytes": 85410538
     },
     {
       "date": "2026-11-04",
-      "bytes": 88282288,
-      "sha256": "7c48ab3d77f7c291cb49154a70c3684cd39abb393e308c0646fae7003a375dde"
+      "sha256": "7c48ab3d77f7c291cb49154a70c3684cd39abb393e308c0646fae7003a375dde",
+      "bytes": 88282288
     },
     {
       "date": "2026-11-05",
-      "bytes": 97188343,
-      "sha256": "8765e154dd48bcdbe5cebe6007b878f52d0498a65341a8359131a095702a0bf7"
+      "sha256": "8765e154dd48bcdbe5cebe6007b878f52d0498a65341a8359131a095702a0bf7",
+      "bytes": 97188343
     },
     {
       "date": "2026-11-06",
-      "bytes": 67695794,
-      "sha256": "852d93cc99c3ec9bc20c4d6a56ca0ba63af87c8cde20cd58d8521236a6f72814"
+      "sha256": "852d93cc99c3ec9bc20c4d6a56ca0ba63af87c8cde20cd58d8521236a6f72814",
+      "bytes": 67695794
     },
     {
       "date": "2026-11-07",
-      "bytes": 78206162,
-      "sha256": "346256e8f04902f9824fa863735758cc160b8042b80a07d6973ed0f8fd22f513"
+      "sha256": "346256e8f04902f9824fa863735758cc160b8042b80a07d6973ed0f8fd22f513",
+      "bytes": 78206162
     },
     {
       "date": "2026-11-08",
-      "bytes": 47055926,
-      "sha256": "2649c01f822fa45dca24ae6f59436acc14cbc83df7816a769e5777716e29e398"
+      "sha256": "2649c01f822fa45dca24ae6f59436acc14cbc83df7816a769e5777716e29e398",
+      "bytes": 47055926
     },
     {
       "date": "2026-11-09",
-      "bytes": 81430912,
-      "sha256": "c075f06850db816b99bc63202abb87e2f0c7984f0e3195a10abdea36b191084f"
+      "sha256": "c075f06850db816b99bc63202abb87e2f0c7984f0e3195a10abdea36b191084f",
+      "bytes": 81430912
     },
     {
       "date": "2026-11-10",
-      "bytes": 80298089,
-      "sha256": "89d0622544682089cd3052fd3fe2191b2e574ec59e8f67340984f8cc4079017c"
+      "sha256": "89d0622544682089cd3052fd3fe2191b2e574ec59e8f67340984f8cc4079017c",
+      "bytes": 80298089
     },
     {
       "date": "2026-11-11",
-      "bytes": 88647122,
-      "sha256": "f83da6d7ea3a725d26ff292856f93d359e3040c237281e40db11f8c9568cdf45"
+      "sha256": "f83da6d7ea3a725d26ff292856f93d359e3040c237281e40db11f8c9568cdf45",
+      "bytes": 88647122
     },
     {
       "date": "2026-11-12",
-      "bytes": 42674449,
-      "sha256": "adbef6c7132f17808bc114418acf1d8950a30376ec21f2c0b42cf6031b0cdc31"
+      "sha256": "adbef6c7132f17808bc114418acf1d8950a30376ec21f2c0b42cf6031b0cdc31",
+      "bytes": 42674449
     },
     {
       "date": "2026-11-13",
-      "bytes": 42927864,
-      "sha256": "44652ade21033744235f2a28424745993b67fe795ce79ae45b062d48276e9d66"
+      "sha256": "44652ade21033744235f2a28424745993b67fe795ce79ae45b062d48276e9d66",
+      "bytes": 42927864
     },
     {
       "date": "2026-11-14",
-      "bytes": 66195234,
-      "sha256": "54d25bd3440b8d49c2483c19d2702c779dc83fb0c8bc3bfebcc09844ca137e62"
+      "sha256": "54d25bd3440b8d49c2483c19d2702c779dc83fb0c8bc3bfebcc09844ca137e62",
+      "bytes": 66195234
     },
     {
       "date": "2026-11-15",
-      "bytes": 52990577,
-      "sha256": "fd27533e8b16b36729cdbe6d8797d5993fdb581b03f267edfd6e3cf7e13c638b"
+      "sha256": "fd27533e8b16b36729cdbe6d8797d5993fdb581b03f267edfd6e3cf7e13c638b",
+      "bytes": 52990577
     },
     {
       "date": "2026-11-16",
-      "bytes": 68196624,
-      "sha256": "926025d878f49a55987407504128e69cc939c6d75f230afe4c5ccbc0b5e89ec0"
+      "sha256": "926025d878f49a55987407504128e69cc939c6d75f230afe4c5ccbc0b5e89ec0",
+      "bytes": 68196624
     },
     {
       "date": "2026-11-17",
-      "bytes": 85232490,
-      "sha256": "00e6c437913a9e43eeb9ee66047a212a11c5996760ca5f9b8abb5d647122d0cb"
+      "sha256": "00e6c437913a9e43eeb9ee66047a212a11c5996760ca5f9b8abb5d647122d0cb",
+      "bytes": 85232490
     },
     {
       "date": "2026-11-18",
-      "bytes": 106923432,
-      "sha256": "d6f78209f9a2405dcb60aa3cfb3cfc96cf89d86a109412e18d10000284e1c318"
+      "sha256": "d6f78209f9a2405dcb60aa3cfb3cfc96cf89d86a109412e18d10000284e1c318",
+      "bytes": 106923432
     },
     {
       "date": "2026-11-19",
-      "bytes": 39494416,
-      "sha256": "b1d183360c38b8132bdcb2b66d49f26a677e291e9e5c423d2ba4bbe405580aab"
+      "sha256": "b1d183360c38b8132bdcb2b66d49f26a677e291e9e5c423d2ba4bbe405580aab",
+      "bytes": 39494416
     },
     {
       "date": "2026-11-20",
-      "bytes": 42887152,
-      "sha256": "831f8080d1c513b46008250c43ceef44513b6697052b042dcf706bbff358329a"
+      "sha256": "831f8080d1c513b46008250c43ceef44513b6697052b042dcf706bbff358329a",
+      "bytes": 42887152
     },
     {
       "date": "2026-11-21",
-      "bytes": 52165795,
-      "sha256": "353d08ae43329dfb1589ee44a6d9ae206fdb8bf0537ec63f7fe2488c4722e8b5"
+      "sha256": "353d08ae43329dfb1589ee44a6d9ae206fdb8bf0537ec63f7fe2488c4722e8b5",
+      "bytes": 52165795
     },
     {
       "date": "2026-11-22",
-      "bytes": 59081764,
-      "sha256": "feb690d2f28566fe63653a90131948c6b7e02c2daceb5e33856a07209b57d984"
+      "sha256": "feb690d2f28566fe63653a90131948c6b7e02c2daceb5e33856a07209b57d984",
+      "bytes": 59081764
+    },
+    {
+      "date": "2026-11-23",
+      "sha256": "8d0762e13bb4bde6e851b5c45880fc6d2cd5d9f6ca7176c79a169a97bb71bbfd",
+      "bytes": 54473620
+    },
+    {
+      "date": "2026-11-24",
+      "sha256": "5015ebecbe3d3b1532d16701cc0a1a4cc413b246ab8e78c80f54047f7e38aeac",
+      "bytes": 66402808
+    },
+    {
+      "date": "2026-11-25",
+      "sha256": "25d13768362eeca588afb95a2c2c0bfb48092d0c86aa6984a1b033355d36cc20",
+      "bytes": 60596147
+    },
+    {
+      "date": "2026-11-26",
+      "sha256": "77cd423758e2cdb1c0a0ebf68c1a03d35d4bc027543e5c96097892bf8e6a9aec",
+      "bytes": 33918018
+    },
+    {
+      "date": "2026-11-27",
+      "sha256": "7264bfc92a181e693ae397a9de7a38042d83ee21ff1a7c6bad6a1b39c7f216c7",
+      "bytes": 49641079
+    },
+    {
+      "date": "2026-11-28",
+      "sha256": "55aafb74353ceefa041a7f64625bc6ca2e30d221bdc0b73f8808784efb8bc508",
+      "bytes": 45531552
+    },
+    {
+      "date": "2026-11-29",
+      "sha256": "83ebf85e3e8978c64387cc455342841bb7d41993b9a9f9ac38dc13c7d23ac795",
+      "bytes": 41605351
+    },
+    {
+      "date": "2026-11-30",
+      "sha256": "37a829737b3f481cfd3e055b4cc5fa63fb30284d0b98a542889a43c3e42f96c1",
+      "bytes": 56671282
+    },
+    {
+      "date": "2026-12-01",
+      "sha256": "27b5958e1773258ff1cff8d8e6e7232a7723e5cf6de05e50112ff101e36eb3a0",
+      "bytes": 77904653
+    },
+    {
+      "date": "2026-12-02",
+      "sha256": "c9a5e0ddd7449ef71e40d9123e6ab5f88a9b7f544efc24332e97b67a0d96c0dd",
+      "bytes": 93165006
     }
   ],
-  "tests": {
-    "passed": 30,
-    "skipped": 1,
-    "skip_reason": "Separate September 22 integration sample absent; real October 3 pilot regenerated."
+  "simulated_labels_checked": {
+    "fills_test.parquet": 113718,
+    "fills_test_latency_0.parquet": 115091,
+    "fills_test_latency_500.parquet": 98873,
+    "fills_test_queue_optimistic.parquet": 201073,
+    "fills_test_queue_pessimistic.parquet": 91425,
+    "fills_val.parquet": 96148
   },
-  "continuous_validity_checks": {
-    "all_valid_labels_verified_against_persisted_bbo": true,
-    "invalid_interval_exclusions": {
-      "5": 3066,
-      "30": 7977,
-      "300": 6159
-    }
-  },
-  "empirical_comparison": {
-    "previous_receipt_time_v3": {
-      "valid_30s": 724458,
-      "es_tw": 0.7488795347694375,
-      "as_tw": 0.47677791535189074,
-      "rs_tw": 0.2721016194175504,
-      "rs_cw": 0.3488978144772573
+  "backtest_freeze_sha256": "511e5b29c2143f7cf7a742235ba37225e072be785ee3deda170b037cd2fd15a5",
+  "backtest_model_hashes": {
+    "source_sha256": {
+      "src\\accounting.py": "8808b9c56231bf52ad0b50d0583f1b40cbe316c8a94a6d92f90377ff07e31c93",
+      "src\\simulator.py": "856c60bb08e1fd6872c11721cf62636919977203b32d000dae88d66139cbb2cb",
+      "src\\strategies.py": "852ca9dfb5307f1b07e2644c894090db68969b718eafd2071f5b094de683872b",
+      "src\\fill_model.py": "5a5877fdfe20bb32680dab9899b72a0a54b51d20c9cc73b76c87bf9955204f0b",
+      "src\\backtest.py": "0b39860e4272c215229d634012b4eebe5745df3d180ecd4acd172fcffb0b9b4c"
     },
-    "regenerated_continuous_validity_v4": {
-      "valid_30s": 719496,
-      "es_tw": 0.7468621368291096,
-      "as_tw": 0.47715981047844613,
-      "rs_tw": 0.2697023263506674,
-      "rs_cw": 0.346113113173591
-    }
+    "markout_config_sha256": "4c302a23686084c6fb1613a382fc0c3fd7eb2b81df7384995ee699b28c8cf3f1",
+    "train_cost_table_sha256": "985dc00d1a5ac024b10ecf92f678169275226e69c6360f74ea8daf69d8927448",
+    "fill_model_sha256": "c2d64707878c3bd4063e625a33ace54554c85eff01ba3079d50ce8bd5bbcacf8",
+    "markout_bundle_sha256": "4d3a1f2b874c8ea7838434eea832f7759be5b1c0080786bca073c441e55cc91c"
   },
-  "evaluation_comparison": {
-    "previous_receipt_time_v3": {
-      "test_rows": 211964,
-      "frozen_model": "hist_gbdt",
-      "frozen_threshold_cents": 0.5,
-      "selected_model_rmse": 12.181361531507088,
-      "series_baseline_rmse": 12.188106165704081,
-      "r2_vs_series_baseline": 0.001106450491654365,
-      "all_fills_rs_tw": 0.34516403728935113,
-      "filtered_rs_tw": 0.8328792077672914,
-      "retention_trades": 0.24344228265177106,
-      "all_total_marked_edge_dollars": 23679.26789500001,
-      "filtered_total_marked_edge_dollars": 10901.512870000002
-    },
-    "regenerated_continuous_validity_v4": {
-      "test_rows": 210647,
-      "frozen_model": "hist_gbdt",
-      "frozen_threshold_cents": 0.5,
-      "selected_model_rmse": 12.208065664341815,
-      "series_baseline_rmse": 12.20273375566916,
-      "r2_vs_series_baseline": -0.0008740784895604481,
-      "all_fills_rs_tw": 0.3468978907841081,
-      "filtered_rs_tw": 0.7799084778420039,
-      "retention_trades": 0.24638376050928806,
-      "all_total_marked_edge_dollars": 23432.732795000014,
-      "filtered_total_marked_edge_dollars": 10108.630860000003
-    }
+  "source_sha256": {
+    "src\\accounting.py": "8808b9c56231bf52ad0b50d0583f1b40cbe316c8a94a6d92f90377ff07e31c93",
+    "src\\audit_integrated.py": "e5d100f7e66ec2cb5633aa044de155c8dda8484557a5e52c88be5519c03563ee",
+    "src\\backtest.py": "0b39860e4272c215229d634012b4eebe5745df3d180ecd4acd172fcffb0b9b4c",
+    "src\\backtest_report.py": "2c44047565ee52a425f9b5583b34c32babb0e2704334326c0fe031bdaf96be96",
+    "src\\batch.py": "25e9655f1fa1222ab17e156c192430b2d3331da676785fc639192d1592b44ed7",
+    "src\\charts.py": "03957dd9f98cd005b41361a3352b21ed56fe29ca2f542a21993474d39054b802",
+    "src\\comparison.py": "ff330c58f65a65c3ae5c4f22c9125f979235024f055fde3977252202139efaa2",
+    "src\\cost_tables.py": "e691f428a85f6d86a987d79d274b745be75b7f54516690b465dc4538ab3b7af3",
+    "src\\download.py": "d21239121cf9999255872858ed2424eedb7627eab467eff3a89e718245d98ca1",
+    "src\\evaluate.py": "3e63e76fcdb321611e246dfca199c8311d324c26c4d327edefcbf6146fb22747",
+    "src\\features.py": "0c1f5876421d2623047118a3dd09e6225e0623c05a2068af6a4f1354ede950a3",
+    "src\\fill_model.py": "5a5877fdfe20bb32680dab9899b72a0a54b51d20c9cc73b76c87bf9955204f0b",
+    "src\\l2_events.py": "3595427432007b2468b5ee13a9fbfabb1a9d75b72c89bf20c63acc66579a5315",
+    "src\\markouts.py": "112225decaf05bbf2a210b4c0915f92fa12963510975737b80f0978e14b32899",
+    "src\\pilot.py": "46e194dac1cc55e8a49baa02060050bdabb8c71a46e81e449d7bda6e210808b0",
+    "src\\pin.py": "c5628b1f58c9626916831abbc23ebf1b0b9b7d3ce82f2e84aa474affc1cc3f58",
+    "src\\pin_robustness.py": "e6b0f97161b6924d461e899585f4b360f1d66707542445da261c59e3bff20a17",
+    "src\\reconstruct.py": "82c1bfd3eab480526fed844afba2963e4af5079d7e2038ece681f0f2ad60e330",
+    "src\\regenerate_integrated.py": "a172a221b04689f0b634302b3ce859f87a02031380dbbd1fd3e044df2d2d404a",
+    "src\\research.py": "b531b5583f5e8fb9500d3b88887ef1d6bf112b48cd7ab2d7edbf3f928d6f2069",
+    "src\\simulator.py": "856c60bb08e1fd6872c11721cf62636919977203b32d000dae88d66139cbb2cb",
+    "src\\strategies.py": "852ca9dfb5307f1b07e2644c894090db68969b718eafd2071f5b094de683872b",
+    "src\\train.py": "150df91c6613507145d239114435860ab8edff0f8e1e97f507945062cc91d108",
+    "tests\\test_accounting.py": "4b591e3bcbd0ef18aa9a237df4b7ebcd52b9f28004a05d9d381632810ea8380d",
+    "tests\\test_batch.py": "fe9cfe26de48cc80e5abb3ea65d4153b5c7636382cf3ad90c18d5bb06b1448ab",
+    "tests\\test_comparison.py": "591ab8e395dcbb8b32fc17085552991d584e6c58e5fc2728ea6ae79bc8d9f20b",
+    "tests\\test_features.py": "d3211f6e551f1fad4ce80a67d046e8f62cfb3a1db8d65b26c530679e6a95b34a",
+    "tests\\test_fee_accounting.py": "327710ee9c714787fb3a55196263516fd52f7eabccbf04dd80c477c241ce9d5b",
+    "tests\\test_integration_pilot.py": "16909a7ba31f9222e5cf59a75fb6ec4a60bdb6390098ec4d8a499dd8487bccf9",
+    "tests\\test_merged_pipeline.py": "966a6f533ec9bc11ea03ee1c0a9992f39fb78dcdf9072aaefcd75a7245e8c655",
+    "tests\\test_models.py": "6f33c5ffedf9861b28cfceb9da4380365c5e8beac88b5a132c88134f63820584",
+    "tests\\test_pin.py": "bb0213b77192c6a524582562a06630a186f6c12b9e6b7254c32d71381616a828",
+    "tests\\test_receipt_replay.py": "374ae24219eb3c1f1e9d4501cd8f3d665be0932f3d929161017ee4d9b1652194",
+    "tests\\test_research.py": "e7179faa68702a980036873298feb662e57dc234f33be5fc84432f06f8241e78",
+    "tests\\test_simulator.py": "2584cd85424a4a6624b980602d8c00727e9816949eec942c50ab1c3c48c4c150",
+    "tests\\test_valid_intervals.py": "dd09c2b653f313a7f14a847597ce11e5393275ea52fc1d9d1100ff8e69e93462",
+    "README.md": "9502064db0bca84ef7683d5e32708714ac01af66e9556f76b823f35f57fabfeb",
+    "pyproject.toml": "711e734ad344a9c33f345d1ed00eaf85beee2f8bb6db6233189215955d79c133",
+    "uv.lock": "4bfc8fdaeb86fe0fa15ea5db8378534e5a4897429739af7eb56ae5980a30d38b"
   },
-  "matched_retention_checks": {
-    "all_points_have_exact_equal_counts": true,
-    "full_retention_differences_zero": true,
-    "primary_count": 51900,
-    "day_clusters": 8,
-    "market_day_clusters": 1191,
-    "n_boot": 1000,
-    "seed": 42
-  },
-  "remaining_limitations": [
-    "Public-trade filtering does not model queue position, fill probability, inventory or executable P&L.",
-    "Bootstrap conditions on fitted models and fixed selections; only eight independent day blocks are available.",
-    "Single-day block resampling does not model cross-day dependence; test outcomes were previously inspected.",
-    "Receipt-time quote-feed agreement differs from event-time agreement because feeds arrive separately."
+  "test_status": "All reported evaluation periods were previously inspected; integration regeneration is not a fresh holdout.",
+  "limitations": [
+    "Public prints do not identify exact per-order fee rounding/rebates.",
+    "Queue allocation, latency, and absent market impact remain simulator assumptions.",
+    "P&L uses settlement or final valid midpoint marks; valid-horizon coverage is reported separately."
   ],
   "artifact_sha256": {
-    "results/day_summary_2026-10-03.json": "1b42aa15880da8d792c4ee3368ac07da13c4d5440a8b589788bad3ea7ef4dd26",
-    "results/day_summary_2026-10-13.json": "4a9cb23ab9e18f96e20f5eb1694143339597a89c248d054eb1eaaf7372ac4f7c",
-    "results/day_summary_2026-10-14.json": "7292eb6884b6dd371d120fd781af7ad124ba89cb5a540508382891dc927c97bd",
-    "results/day_summary_2026-10-15.json": "c6167f89e2449d6f207ff14cd8748d8995d03e930d25ea02a821e8047bc893a5",
-    "results/day_summary_2026-10-16.json": "aff8a89ab74f2e912ffe6594bd5cb7fc97bc8928bad36fe1e309a4eddc043f0c",
-    "results/day_summary_2026-10-17.json": "1e0a5954415aef6228874ec4f8438e6840fe963a9d828c9b0283e41f308541eb",
-    "results/day_summary_2026-10-18.json": "de6eeb4b31d72a8ca8454b831d172e00e0ba4d7efafe18e50b222b0978319247",
-    "results/day_summary_2026-10-19.json": "e38b2d4eca0c27069cdb5d530c7a2454d4b944786e3f27d48a7e2103ddc6e1cb",
-    "results/day_summary_2026-10-20.json": "0017b28026b860906b0aa4172c2bc0f05a091c5d32dd94a5afdc51a87b64f448",
-    "results/day_summary_2026-10-21.json": "f403ffc220003926b8e7fb6fd811666c8c70c47371b8d5a002ddffd52a7d3f6c",
-    "results/day_summary_2026-10-22.json": "b03a584dc5faddc5c0948709be61edad2621fb9b0c9b4a3f32fa29769bef7300",
-    "results/day_summary_2026-10-23.json": "f24b2f6f55ee997656e68509a29486cfddd11c6ab28646f444f65bc7d898a7b8",
-    "results/day_summary_2026-10-24.json": "2ef76953b056a540157099161399b7105ff1d368cb37581b4b954412035468fc",
-    "results/day_summary_2026-10-25.json": "74545981d29889fff3e35ef4f253482e5f7cd03142e7cecf2c02e43d8026c77a",
-    "results/day_summary_2026-10-26.json": "f0a0bd3d1f358f26b458234d15176b9e97b785aabb88f9a54f2120a4d1fab945",
-    "results/day_summary_2026-10-27.json": "65bf641ab41f3d0bd2d283e20e5baefe23377665c4305492b928078c29d08073",
-    "results/day_summary_2026-10-28.json": "2332cda3b1d9c95fe31dabf53822356d01c5ea0683a2af2570140af69427da13",
-    "results/day_summary_2026-10-29.json": "58675472c8bed84aff1604412d6758e475e1340e062f38b5f7c9a740da030568",
-    "results/day_summary_2026-10-30.json": "37be518d538fcbb4e1e35a87b9d34ba02e733968f716c952f205bc655fb4d86b",
-    "results/day_summary_2026-10-31.json": "3d55cb83356b0676afa2b205f571002558042eddabc9c83a5b7ea80b23983129",
-    "results/day_summary_2026-11-01.json": "f17f51a32c5bd3650d5fec4c77a8159721f4fa85ba5ddfbe3aae8890d2f367fa",
-    "results/day_summary_2026-11-02.json": "491e1ec7d5f2efb574c463ea694b11b0d529c442207f576e1b9662d30227dc57",
-    "results/day_summary_2026-11-03.json": "9d2a7feaecd51fb9e9477dd8fce3b7a56ba29f25356cd9326cf2fd4dc99c5e79",
-    "results/day_summary_2026-11-04.json": "7a0b1cf91e85d7b56a5fa691907755305d9f0223d0c3ef0f38e54dfbde247228",
-    "results/day_summary_2026-11-05.json": "3b907f874340bd48bf7179d66fe8b957e22d8434f01333c2288a09bb5771cc9f",
-    "results/day_summary_2026-11-06.json": "ca7ed52f0fd787c5509c693027196f9c15337f6c7cf44cc471426820b6899cea",
-    "results/day_summary_2026-11-07.json": "a4e01053b7dddc5d32d7d35b6ed8948127afdce94547cabc39ea17e76a5cfd1c",
-    "results/day_summary_2026-11-08.json": "be53a116b115d78f9b41650daf8acfcf3da88cfdd83f5ba06033916fdd4cd57f",
-    "results/day_summary_2026-11-09.json": "f84601ac083798424608bdad651465342d32ea9a263ee517aacc9ec38c75603e",
-    "results/day_summary_2026-11-10.json": "abbd5cee5a603035779dc2945f30697d0b9b96c4ce144885f6b43917fa845c3e",
-    "results/day_summary_2026-11-11.json": "635e548e9d6556698a7678ee08ad2e2017f92d78d9d19080d2cb83e027ea0dc6",
-    "results/day_summary_2026-11-12.json": "da7ed5ae16438893501b620e484563512afb7634e46f0ac2bf6868def0d29450",
-    "results/day_summary_2026-11-13.json": "a43bd813b9fb3bb9b4b20519223c8fdb048282df421d28c9416e892265269fc6",
-    "results/day_summary_2026-11-14.json": "168fd38f405837f2a0a8c0f4e37c32eb45addeda71f22f2fff357ccfd894c167",
-    "results/day_summary_2026-11-15.json": "d48718d14eb2a4da8cd382e14c882e60d006816e0ebbc66097779bba56803cb1",
-    "results/day_summary_2026-11-16.json": "fcfa23ecf60ed1172c5da57dc19ef0e40865405d2ee07e4d3ba574b376b24e15",
-    "results/day_summary_2026-11-17.json": "ad353a0b5547539eac340e805122f9a4c0175c92094d217cbc92f386671bee3e",
-    "results/day_summary_2026-11-18.json": "fb0df21e60dc1fe6b4bc60b2a9d4b49f68d54be85152420387f2162c039fca92",
-    "results/day_summary_2026-11-19.json": "9c94105c85a0527125b9f49876a6b76371be2345a6f3d4bc3f2aa5a53341bb59",
-    "results/day_summary_2026-11-20.json": "61c4159c3d6b473a20830c26b1a1b7fef21131dd30979332b93b500040ed221b",
-    "results/day_summary_2026-11-21.json": "0b627c85d0b70c82fb607bfcb6a01e11e0af94bdd380e07a9fac07a1769c8626",
-    "results/day_summary_2026-11-22.json": "2a1265aaeb21ce285ace61ad99e515382a61a4fbe764bcb7ce2bd7b0faec9d3a",
-    "results/models/frozen_config.json": "4c302a23686084c6fb1613a382fc0c3fd7eb2b81df7384995ee699b28c8cf3f1",
-    "results/models/model_bundle.pkl": "4d3a1f2b874c8ea7838434eea832f7759be5b1c0080786bca073c441e55cc91c",
-    "results/phase_c_markout_curves.png": "70593159132632e00099782d2f482d35f3b9f1f3cc448b0c4a708a5bdd573436",
-    "results/phase_c_quality_coverage.png": "b78f5c3bf59c3c22b1032b07e36c2f3bc57b52b51755296ff7fbbe5d37041e81",
-    "results/phase_c_report.json": "1eb18ea64692f7ee26d915301d222cf5ba9c2641fc5b0093d8a5661ec98a9089",
-    "results/phase_c_spread_decomp_by_series.png": "b5986c64c596f928da8793395e09925efa5a47f5e58f9a69e39f29ed59239827",
-    "results/phase_c_state_dependence.png": "11ff2142bd1541343d75e188155ca2941204e4e2ae26cd1815c17c72ce1cb65e",
-    "results/phase_d_decile_calibration.png": "eb5ef2f44d765b66caebe33b459fdd0a4581e52a373885b074275b21f5efe053",
-    "results/phase_d_e_test_report.json": "a970073810b6b14403b3f8d9f27b39e2a4a718480a39f6c928574f1a54663f61",
-    "results/phase_e_matched_differences.png": "425f88e79b663b6e08785b6627cbc0f8ab7be7ab9890a4c448d8fd7037fb4b9c",
-    "results/phase_e_retention_edge_curve.png": "7f8193f996b1188a5a5e3e38a69bad0946a31be86ebdfa98d5adec3b9b438126",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15.parquet": "ff80adaa146ebde8d1c0c220284b5c904ce94c993529da6bb6b83e5febc2caf0",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_markouts.png": "436a606e44f4c895321077321a1b1ea18fe6e6466ea09f5917394d453a9e14f1",
-    "results/pilot_2026-10-03_KXETH15M-26OCT030515-15_summary.json": "067699e70fcf1ddc02918813481d5150b449e5e1290be0eb7b43f2fcf99ce2bd"
+    "results\\backtest\\cumulative_pnl_test.png": "1eee3cd7536adc1d4b8757b0e6b57bb22554dae4a43e2734c31acd23fce3de33",
+    "results\\backtest\\cumulative_pnl_val.png": "32f8a56aab8c9ba2c7be13e880abd8c2f34464310fe9c77710dbfc957b9a9e0a",
+    "results\\backtest\\edge_decomposition_test.png": "d7f8a90d595149a03c33cc1165b739aa8867589cf3d635ee71b4a8222965cc52",
+    "results\\backtest\\edge_decomposition_val.png": "a7eca1f3ead3ec1629d9c4bf7314187c3df0b3a89c5131d9d914329f20961f16",
+    "results\\backtest\\fill_curve_train.png": "9df29943eb65a07217d9b1a8e3c48a44092504bd5a254c91bc48badc9f30a4c5",
+    "results\\backtest\\fill_model_out_of_sample.json": "0080a1a22ad48a7bcbc64dbe0f2422bfd921aa12d115dadcc783459137698a4c",
+    "results\\backtest\\fill_model_train.json": "c61b0dbfca1a95edaf43238fbefb23c88bfa12965ad5fcca05ce728120b6ac9e",
+    "results\\backtest\\frozen_backtest.json": "511e5b29c2143f7cf7a742235ba37225e072be785ee3deda170b037cd2fd15a5",
+    "results\\backtest\\per_series_test.csv": "ad6f85be447a78954d1ceeb082f4f9938fc6cd48f1c258bcda0267d976d91a5a",
+    "results\\backtest\\per_series_test_latency_0.csv": "8965e6769182d3c576df47fccd7f7845cbca9dd62f7a0f5731c0bc483eda0d37",
+    "results\\backtest\\per_series_test_latency_500.csv": "10181cea86c564ee10fa846bbe89b5307b6be34ecb2d4bd4524dc77f891cf6a3",
+    "results\\backtest\\per_series_test_queue_optimistic.csv": "46959b9df7a98ce666709e267bd97e5e17b5e6276db0b04290485d454b956542",
+    "results\\backtest\\per_series_test_queue_pessimistic.csv": "157c493fbd6723f09ab2ac04ebc5d915d2c86473a69fa9a608716ffa25921efb",
+    "results\\backtest\\per_series_val.csv": "8c92a265f4634574b66e6d7ea3ac76c1f94d77183f8982bfb6cf41370c1d4642",
+    "results\\backtest\\README.md": "bd226dc6d6ab8771586a0b074a5897413719fa34747fc85ee15eef78edd56f38",
+    "results\\backtest\\sensitivity_test.csv": "e5adc0f6221c11b1f53a06b693e42661e41662e22deeafe9215128ef1d3c6dda",
+    "results\\backtest\\sensitivity_test.png": "d84203d218db0e3937296a84b130e3bb2524802bd6828e9be64372dfb0b84815",
+    "results\\backtest\\summary_test.csv": "e6c91caf387a5d15abb49b2e6459a346b4f38ac520af11c4f07fe33fb8abd66c",
+    "results\\backtest\\summary_test_latency_0.csv": "6145d72a692970c4b09e3275e5fcddaff3d5c1bd4923c67e3f85ef95c7f1295d",
+    "results\\backtest\\summary_test_latency_500.csv": "c97592f06dcbcf68662869d66740b99c05cc36404c133606d2779515a6508fcf",
+    "results\\backtest\\summary_test_queue_optimistic.csv": "5473fa0a6e991acb35120f8f2573d7bab9f6432f17d5e6a53c000c335d736d72",
+    "results\\backtest\\summary_test_queue_pessimistic.csv": "d7a2ffd5dd11097f523f729f97aecd3331297b3877b9d313fb39dd2865227bc6",
+    "results\\backtest\\summary_val.csv": "b103c5dc9551cfbddf44387b10f66ef9de73f0b9681952eb0f6dc6438336bb43",
+    "results\\backtest\\train_tuning_summary.csv": "7dfc1fb2c8dd6a228a77f1f563aac695b1fa4602fa0e6545abde481b4c25b2c0",
+    "results\\cost_tables_fresh.csv": "a9c06db3935c034310c0f29cc5220e1d8a200d601807b73c0ba802c2ac7e5ace",
+    "results\\cost_tables_fresh.json": "155e71a2ff69c0f2422dfea1e3b36ee4221deaf843808267d58c19b187f22d2e",
+    "results\\cost_tables_fresh_net_edge_30s.png": "bd6b9b05d6a9970f1c89a5d9d83608df5d375de7388aa88206a5cbe2d6993c7a",
+    "results\\cost_tables_full.csv": "cd8e04ed5db75b151fbb3e1b91ac8b392d036d06ed03c47718ea08dcda52d20b",
+    "results\\cost_tables_full.json": "740c870eef886616e6b07706f720a674d3a34baa74391b5282d23ef871aee753",
+    "results\\cost_tables_full_net_edge_30s.png": "5043261e89e56327ee8172e06f88833c95a8f93c6b5442f27df7630bff1df58c",
+    "results\\cost_tables_holdout.csv": "dacb3ebb894c302749bcb3db851880a4302129629885d0dbebe23d39a29a64ee",
+    "results\\cost_tables_holdout.json": "336436cab53a893cce08d3f2fb2e8cb723f6f7b370f7e0192dc9c58d515b7f91",
+    "results\\cost_tables_holdout_net_edge_30s.png": "95e1c3bbb7828b78b0befc7f418faa1b477eb130ffe3ad49de6a075a55aa8bf7",
+    "results\\cost_tables_train.csv": "985dc00d1a5ac024b10ecf92f678169275226e69c6360f74ea8daf69d8927448",
+    "results\\cost_tables_train.json": "6564285c845af854f2fbe710ae7d3f635c82636a48725e654c9f2397690de23d",
+    "results\\cost_tables_train_net_edge_30s.png": "1aa0fe44ee6f9275ee98a6a31d6b55967616ff8660655ef97cea179396a5d9e5",
+    "results\\day_summary_2026-10-03.json": "1b42aa15880da8d792c4ee3368ac07da13c4d5440a8b589788bad3ea7ef4dd26",
+    "results\\day_summary_2026-10-13.json": "4a9cb23ab9e18f96e20f5eb1694143339597a89c248d054eb1eaaf7372ac4f7c",
+    "results\\day_summary_2026-10-14.json": "7292eb6884b6dd371d120fd781af7ad124ba89cb5a540508382891dc927c97bd",
+    "results\\day_summary_2026-10-15.json": "c6167f89e2449d6f207ff14cd8748d8995d03e930d25ea02a821e8047bc893a5",
+    "results\\day_summary_2026-10-16.json": "aff8a89ab74f2e912ffe6594bd5cb7fc97bc8928bad36fe1e309a4eddc043f0c",
+    "results\\day_summary_2026-10-17.json": "1e0a5954415aef6228874ec4f8438e6840fe963a9d828c9b0283e41f308541eb",
+    "results\\day_summary_2026-10-18.json": "de6eeb4b31d72a8ca8454b831d172e00e0ba4d7efafe18e50b222b0978319247",
+    "results\\day_summary_2026-10-19.json": "e38b2d4eca0c27069cdb5d530c7a2454d4b944786e3f27d48a7e2103ddc6e1cb",
+    "results\\day_summary_2026-10-20.json": "0017b28026b860906b0aa4172c2bc0f05a091c5d32dd94a5afdc51a87b64f448",
+    "results\\day_summary_2026-10-21.json": "f403ffc220003926b8e7fb6fd811666c8c70c47371b8d5a002ddffd52a7d3f6c",
+    "results\\day_summary_2026-10-22.json": "b03a584dc5faddc5c0948709be61edad2621fb9b0c9b4a3f32fa29769bef7300",
+    "results\\day_summary_2026-10-23.json": "f24b2f6f55ee997656e68509a29486cfddd11c6ab28646f444f65bc7d898a7b8",
+    "results\\day_summary_2026-10-24.json": "2ef76953b056a540157099161399b7105ff1d368cb37581b4b954412035468fc",
+    "results\\day_summary_2026-10-25.json": "74545981d29889fff3e35ef4f253482e5f7cd03142e7cecf2c02e43d8026c77a",
+    "results\\day_summary_2026-10-26.json": "f0a0bd3d1f358f26b458234d15176b9e97b785aabb88f9a54f2120a4d1fab945",
+    "results\\day_summary_2026-10-27.json": "65bf641ab41f3d0bd2d283e20e5baefe23377665c4305492b928078c29d08073",
+    "results\\day_summary_2026-10-28.json": "2332cda3b1d9c95fe31dabf53822356d01c5ea0683a2af2570140af69427da13",
+    "results\\day_summary_2026-10-29.json": "58675472c8bed84aff1604412d6758e475e1340e062f38b5f7c9a740da030568",
+    "results\\day_summary_2026-10-30.json": "37be518d538fcbb4e1e35a87b9d34ba02e733968f716c952f205bc655fb4d86b",
+    "results\\day_summary_2026-10-31.json": "3d55cb83356b0676afa2b205f571002558042eddabc9c83a5b7ea80b23983129",
+    "results\\day_summary_2026-11-01.json": "f17f51a32c5bd3650d5fec4c77a8159721f4fa85ba5ddfbe3aae8890d2f367fa",
+    "results\\day_summary_2026-11-02.json": "491e1ec7d5f2efb574c463ea694b11b0d529c442207f576e1b9662d30227dc57",
+    "results\\day_summary_2026-11-03.json": "9d2a7feaecd51fb9e9477dd8fce3b7a56ba29f25356cd9326cf2fd4dc99c5e79",
+    "results\\day_summary_2026-11-04.json": "7a0b1cf91e85d7b56a5fa691907755305d9f0223d0c3ef0f38e54dfbde247228",
+    "results\\day_summary_2026-11-05.json": "3b907f874340bd48bf7179d66fe8b957e22d8434f01333c2288a09bb5771cc9f",
+    "results\\day_summary_2026-11-06.json": "ca7ed52f0fd787c5509c693027196f9c15337f6c7cf44cc471426820b6899cea",
+    "results\\day_summary_2026-11-07.json": "a4e01053b7dddc5d32d7d35b6ed8948127afdce94547cabc39ea17e76a5cfd1c",
+    "results\\day_summary_2026-11-08.json": "be53a116b115d78f9b41650daf8acfcf3da88cfdd83f5ba06033916fdd4cd57f",
+    "results\\day_summary_2026-11-09.json": "f84601ac083798424608bdad651465342d32ea9a263ee517aacc9ec38c75603e",
+    "results\\day_summary_2026-11-10.json": "abbd5cee5a603035779dc2945f30697d0b9b96c4ce144885f6b43917fa845c3e",
+    "results\\day_summary_2026-11-11.json": "635e548e9d6556698a7678ee08ad2e2017f92d78d9d19080d2cb83e027ea0dc6",
+    "results\\day_summary_2026-11-12.json": "da7ed5ae16438893501b620e484563512afb7634e46f0ac2bf6868def0d29450",
+    "results\\day_summary_2026-11-13.json": "a43bd813b9fb3bb9b4b20519223c8fdb048282df421d28c9416e892265269fc6",
+    "results\\day_summary_2026-11-14.json": "168fd38f405837f2a0a8c0f4e37c32eb45addeda71f22f2fff357ccfd894c167",
+    "results\\day_summary_2026-11-15.json": "d48718d14eb2a4da8cd382e14c882e60d006816e0ebbc66097779bba56803cb1",
+    "results\\day_summary_2026-11-16.json": "fcfa23ecf60ed1172c5da57dc19ef0e40865405d2ee07e4d3ba574b376b24e15",
+    "results\\day_summary_2026-11-17.json": "ad353a0b5547539eac340e805122f9a4c0175c92094d217cbc92f386671bee3e",
+    "results\\day_summary_2026-11-18.json": "fb0df21e60dc1fe6b4bc60b2a9d4b49f68d54be85152420387f2162c039fca92",
+    "results\\day_summary_2026-11-19.json": "9c94105c85a0527125b9f49876a6b76371be2345a6f3d4bc3f2aa5a53341bb59",
+    "results\\day_summary_2026-11-20.json": "61c4159c3d6b473a20830c26b1a1b7fef21131dd30979332b93b500040ed221b",
+    "results\\day_summary_2026-11-21.json": "0b627c85d0b70c82fb607bfcb6a01e11e0af94bdd380e07a9fac07a1769c8626",
+    "results\\day_summary_2026-11-22.json": "2a1265aaeb21ce285ace61ad99e515382a61a4fbe764bcb7ce2bd7b0faec9d3a",
+    "results\\day_summary_2026-11-23.json": "6aa4bfac1c094c34240578553a9d733bd58ab39bfc437aa1180bdd5f8132f9e0",
+    "results\\day_summary_2026-11-24.json": "ee60cf590a87a12ac7d5369fd774264d18fe1a7aebec547f998120160a04c739",
+    "results\\day_summary_2026-11-25.json": "267828cc550575593c003a523183b0a11b3f335429e2ca132fa81dc9f8fd66c5",
+    "results\\day_summary_2026-11-26.json": "27d6d54f2b6a34e5f435022e51ddc580e02148934f475a00b2376dae865da85d",
+    "results\\day_summary_2026-11-27.json": "45ab6d1758f6f290860ab7ec957a25eb5aac4fff75cd711c5012e49ab8bc4cc6",
+    "results\\day_summary_2026-11-28.json": "6503c0e2a4e01b99faab7aa3d3d0ccf25d43e57269302b9577bcc7c7818ecf35",
+    "results\\day_summary_2026-11-29.json": "952af0fdded33641bbbfe67c07a29aa4ebbbfa605eae82d718c1bb7761bf09aa",
+    "results\\day_summary_2026-11-30.json": "869e88ff89cce2e8b11e384fed16cae46d028d6eebe2b57ef0eceb789fbe55d9",
+    "results\\day_summary_2026-12-01.json": "dad03a612e8397a9a882ac7376051aae95c88659b5288586897592d223da1a36",
+    "results\\day_summary_2026-12-02.json": "af690e83fd5cb191ba077852f8afc075228c8c243cbf3c3991ae32de510af174",
+    "results\\integration_research.json": "12811dd357145b1d701d95ae214790fb51fa3e8e5500e69b4f38d913b994013a",
+    "results\\integration_simulation.json": "799b4c7ff6d7ac683b1b44ac32dd8e9a0cce3a35c9cece76c0803d9cdfed0b26",
+    "results\\models\\frozen_config.json": "4c302a23686084c6fb1613a382fc0c3fd7eb2b81df7384995ee699b28c8cf3f1",
+    "results\\models\\model_bundle.pkl": "4d3a1f2b874c8ea7838434eea832f7759be5b1c0080786bca073c441e55cc91c",
+    "results\\phase_c_markout_curves.png": "70593159132632e00099782d2f482d35f3b9f1f3cc448b0c4a708a5bdd573436",
+    "results\\phase_c_quality_coverage.png": "b78f5c3bf59c3c22b1032b07e36c2f3bc57b52b51755296ff7fbbe5d37041e81",
+    "results\\phase_c_report.json": "1eb18ea64692f7ee26d915301d222cf5ba9c2641fc5b0093d8a5661ec98a9089",
+    "results\\phase_c_spread_decomp_by_series.png": "b5986c64c596f928da8793395e09925efa5a47f5e58f9a69e39f29ed59239827",
+    "results\\phase_c_state_dependence.png": "11ff2142bd1541343d75e188155ca2941204e4e2ae26cd1815c17c72ce1cb65e",
+    "results\\phase_d_decile_calibration.png": "eb5ef2f44d765b66caebe33b459fdd0a4581e52a373885b074275b21f5efe053",
+    "results\\phase_d_e_test_report.json": "fa9a0faf0bffe1f2f850ae7721819db7321513e0f11a323375a696e907ed572b",
+    "results\\phase_e_matched_differences.png": "425f88e79b663b6e08785b6627cbc0f8ab7be7ab9890a4c448d8fd7037fb4b9c",
+    "results\\phase_e_retention_edge_curve.png": "7f8193f996b1188a5a5e3e38a69bad0946a31be86ebdfa98d5adec3b9b438126",
+    "results\\pilot_2026-10-03_KXETH15M-26OCT030515-15.parquet": "ff80adaa146ebde8d1c0c220284b5c904ce94c993529da6bb6b83e5febc2caf0",
+    "results\\pilot_2026-10-03_KXETH15M-26OCT030515-15_markouts.png": "436a606e44f4c895321077321a1b1ea18fe6e6466ea09f5917394d453a9e14f1",
+    "results\\pilot_2026-10-03_KXETH15M-26OCT030515-15_summary.json": "067699e70fcf1ddc02918813481d5150b449e5e1290be0eb7b43f2fcf99ce2bd",
+    "results\\pin_fresh_outcome_test.json": "5fb5f9fc0499212e0998cd1ca44099748bae1452a8dd5d010c6fab44d4981a0f",
+    "results\\pin_full.json": "0703d7061bd1e6f324bd6f426109ab77f39eb1c302f2cf20125a1d82fa539c0a",
+    "results\\pin_full_markets.csv": "5ca3cdea4f4ec81c722fc4796662e024c625d02413bd2d83545b52963f687e53",
+    "results\\pin_full_series.csv": "fe77f50c1b878f09949c588af5540d0d83caee6c2dc5a97c61c7a9172888d3e7",
+    "results\\pin_full_vs_markout.png": "6b1377a96794c4fd760b1c774705eeb5b8d5816914e477936fa7e17f77a6e4cf",
+    "results\\pin_robustness.json": "5ce213fbd4b11f90979fe5a3fba71b153344a83d16fe4d306b99fba80241af76",
+    "results\\pin_train.json": "a5ee11c0ccbeba8428ce3925f8b8e29f5dc2dfaf459fa59680e2dc8fbbd01b55",
+    "results\\pin_train_markets.csv": "9cc60807bdce74cc6407fc31bcba34ca80de3e7a68d7ea45ce17ed33f2aca15b",
+    "results\\pin_train_series.csv": "6740193bdb7b083a456703f582f968c9eb6dc8a2c9ce1865b24a7d416fd2ff82",
+    "results\\pin_train_vs_markout.png": "b253fe64d44fb171817d49e048c713cd1c3894dff79fea0340d9c1db58a3b41c"
   }
 }

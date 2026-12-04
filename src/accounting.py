@@ -23,7 +23,9 @@ for this project (Sophia, Dec 3 2026):
 - Fees are rounded up to the centicent ($0.0001 = 0.01 cents) on the whole trade
   print, then divided by contract count to get a per-contract fee. The schedule rounds
   "fee + positionCost ... to a centicent", and Kalshi's per-order rounding accumulator
-  rebates sub-cent overcharges across fills (docs.kalshi.com fee_rounding). Cent
+  rebates sub-cent overcharges across fills (docs.kalshi.com fee_rounding). This per-print model
+  approximates account charges: signed execution revenue and per-order accumulator state are
+  unknown from public prints. Cent
   rounding per print would grossly overcharge the ~15% of prints under 1 contract.
 - Liquidity Incentive Program credit is scored for resting quotes only.
   Observed historical fills carry zero incentive credit.
@@ -43,6 +45,12 @@ import polars as pl
 TAKER_FEE_COEF = 0.07
 MAKER_FEE_COEF = 0.0175
 FEE_SCHEDULE_EFFECTIVE = "2026-07-07"
+FEE_ROUNDING_NOTE = (
+    "Direct-member per-print approximation: round model fee to $0.0001. "
+    "Actual balance rounding also depends on signed execution revenue and per-order "
+    "rounding/rebates, which public prints do not identify. Not exact historical account charges. "
+    "Source: https://docs.kalshi.com/getting_started/fee_rounding"
+)
 _CEIL_EPS = 1e-9  # guards ceil() against float noise such as 1.7500000000000002
 
 # Non-Standard Fees table, Kalshi fee schedule effective 2026-07-07: series -> (maker, taker) multipliers.
@@ -254,6 +262,16 @@ def account_fill(
 # ---------------------------------------------------------------------------
 
 
+def add_midpoint_markouts(df: pl.DataFrame, horizons_sec: Sequence[int] = (5, 30, 300)) -> pl.DataFrame:
+    """Shared vector accounting after callers have validated future midpoint coverage."""
+    d, price, mid = pl.col("taker_direction"), pl.col("yes_price_cents"), pl.col("pretrade_mid_cents")
+    return df.with_columns(
+        (d * (price - mid)).alias("es_cents"),
+        *[(d * (pl.col(f"mid_{h}s") - mid)).alias(f"as_{h}s_cents") for h in horizons_sec],
+        *[(d * (price - pl.col(f"mid_{h}s"))).alias(f"rs_{h}s_cents") for h in horizons_sec],
+    )
+
+
 def _fee_expr(price: pl.Expr, size: pl.Expr, coef: float, mult: pl.Expr, schedule: FeeSchedule) -> pl.Expr:
     p = price / 100.0
     per_raw = mult * coef * p * (1.0 - p) * 100.0
@@ -389,6 +407,20 @@ def lip_side_share(
     levels = [(p, s) for p, s in side_bid_levels if s > 0]
     if not order_in_book:
         levels.append((order_price, order_size))
+    if sum(s for _, s in levels) < program.target_size - 1e-12:
+        return 0.0
+    # L2 aggregates do not identify individual orders at the boundary price.
+    # Include the full boundary price level as an explicit scoring approximation.
+    cumulative = 0.0
+    cutoff = None
+    for price, size in sorted(levels, reverse=True):
+        cumulative += size
+        if cumulative >= program.target_size - 1e-12:
+            cutoff = price
+            break
+    levels = [(p, s) for p, s in levels if p >= cutoff]
+    if order_price < cutoff:
+        return 0.0
     ref = lip_reference_price(levels, program.target_size)
     if ref is None or order_size <= 0:
         return 0.0
@@ -412,7 +444,9 @@ def lip_order_score(
     """
     yes_levels = list(yes_bid_levels)
     no_levels = list(no_bid_levels)
-    if not yes_levels or not no_levels:
+    yes_depth = sum(s for _, s in yes_levels) + (yes_order[1] if yes_order and not orders_in_book else 0)
+    no_depth = sum(s for _, s in no_levels) + (no_order[1] if no_order and not orders_in_book else 0)
+    if min(yes_depth, no_depth) < program.target_size - 1e-12:
         return 0.0
     score = 0.0
     if yes_order is not None:
