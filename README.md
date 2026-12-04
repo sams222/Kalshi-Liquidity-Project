@@ -93,6 +93,12 @@ Outputs: `results/pin_{label}.json` (fit summary, outcome test, cost link, limit
 
 Robustness (`uv run python src/pin_robustness.py`, after building `cost_tables_{train,full,holdout,fresh}` and `pin_{train,full}`): controls for activity and spread, crypto-only and 15-minute-only subsets, 5/30/300 s horizons, PIN from Oct 13 to Nov 6 against Nov 7 to 22 markouts, and a fresh holdout (Nov 23 to Dec 2) with the test specified in advance. 51 p-values are Holm- and BH-adjusted in `results/pin_robustness.json`; the settlement test on the fresh holdout is in `results/pin_fresh_outcome_test.json`. Result: neither the cross-series PIN-markout correlation nor the settlement-prediction effect survives out of sample, so both are reported as in-sample only.
 
+## Backtesting and Quoting Simulation (Role 4)
+
+`src/backtest.py` replays the full order book (`src/l2_events.py`) through an event-level fill simulator (`src/simulator.py`) and compares naive, Avellaneda-Stoikov and model-guided quoting (`src/strategies.py`), with a logistic fill-probability model (`src/fill_model.py`). All fill math goes through `src/accounting.py`. Every parameter is fit on Oct 13 to Nov 6 and frozen in `results/backtest/frozen_backtest.json` before validation (Nov 7 to 14) and test (Nov 15 to 22) are run.
+
+Test result: no strategy is profitable once queue position is simulated. Net edge per contract is −0.24¢ naive, −0.54¢ Avellaneda-Stoikov, and −0.08¢ model-guided, against +0.21¢ for real fills in the same week. The sign flips under an optimistic queue model. Results, no-lookahead checks, limitations and the reproduce commands are in [`results/backtest/README.md`](results/backtest/README.md).
+
 ## Rebuilding after the receipt-time fix
 
 Schema `v4_continuous_valid_book` adds continuous-validity requirements to the receipt-time basis. It supersedes `v3_receipt_time`. The 41-day study window (October 13 through November 22), full October 3 pilot day, pilot chart, empirical charts, frozen models, and test-period evaluation have now been regenerated from checksum-verified raw releases. Do not combine older event-time partitions or models with these outputs. Batch processing automatically rebuilds obsolete daily partitions when raw files are available; research/training reject obsolete markout schemas, feature caches use a new versioned directory, and evaluation rejects an old model configuration.
