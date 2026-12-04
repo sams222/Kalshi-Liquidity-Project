@@ -4773,5 +4773,37 @@
       "policy_a_net_total_dollars": -32187.89160499998,
       "policy_b_net_total_dollars": 345.7569100000022
     }
+  ],
+  "accounting_fee_scenarios": [
+    {
+      "maker_fee_scenario": "official",
+      "fee_schedule_effective": "2026-07-07",
+      "unmatched_price_rows": 0,
+      "policy_a_n_trades": 211964,
+      "policy_a_mean_maker_fee_cw": 0.00026023242256135055,
+      "policy_a_net_rs_tw": 0.3447723761343785,
+      "policy_a_net_rs_cw": 0.20674785521647665,
+      "policy_a_net_total_dollars": 23649.500395000014,
+      "policy_b_n_trades": 51601,
+      "policy_b_mean_maker_fee_cw": 0.0006815379446131538,
+      "policy_b_net_rs_tw": 0.8320452847025628,
+      "policy_b_net_rs_cw": 0.5578698475411933,
+      "policy_b_net_total_dollars": 10888.210970000006
+    },
+    {
+      "maker_fee_scenario": "stress_all_series_0.0175",
+      "fee_schedule_effective": "2026-07-07",
+      "unmatched_price_rows": 0,
+      "policy_a_n_trades": 211964,
+      "policy_a_mean_maker_fee_cw": 0.14799250152611768,
+      "policy_a_net_rs_tw": 0.07697907879899445,
+      "policy_a_net_rs_cw": 0.059015586112920286,
+      "policy_a_net_total_dollars": 6750.682495000011,
+      "policy_b_n_trades": 51601,
+      "policy_b_mean_maker_fee_cw": 0.27151409280891986,
+      "policy_b_net_rs_tw": 0.5113557677727022,
+      "policy_b_net_rs_cw": 0.28703729267688644,
+      "policy_b_net_total_dollars": 5602.243270000002
+    }
   ]
 }

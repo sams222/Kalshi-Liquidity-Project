@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Sequence
 
+from accounting import compute_markout_metrics  # noqa: F401  (fill math lives in accounting.py)
 from reconstruct import (
     BBOState,
     ReconstructedDay,
@@ -64,24 +65,6 @@ class TickerValidationSummary:
     mismatched: int
     skipped_no_book: int
     skipped_empty_ticker: int
-
-
-def compute_markout_metrics(
-    taker_direction: int,
-    exec_price: float,
-    pretrade_mid: float,
-    future_mid: float,
-) -> tuple[float, float, float]:
-    """Return one-way (ES, AS, RS) in consistent price units (e.g. cents).
-
-    ES = d * (p - m_t)
-    AS = d * (m_{t+h} - m_t)
-    RS = d * (p - m_{t+h}) = ES - AS
-    """
-    es = taker_direction * (exec_price - pretrade_mid)
-    as_val = taker_direction * (future_mid - pretrade_mid)
-    rs = taker_direction * (exec_price - future_mid)
-    return es, as_val, rs
 
 
 def _lookup_asof(

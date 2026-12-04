@@ -11,10 +11,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
+from accounting import FEE_SCHEDULE_EFFECTIVE, OFFICIAL_SCHEDULE, STRESS_MAKER_SCHEDULE, add_fill_accounting
 from batch import SCHEMA_VERSION, _iter_dates
 from comparison import matched_comparison, plot_matched_differences
 from features import FEATURE_COLUMNS
-from research import cluster_bootstrap_mean
+from research import cluster_bootstrap_mean, load_partitioned_markouts
 from train import _df_to_arrays, eval_regression, filter_metrics, load_or_build_split
 
 
@@ -191,6 +192,45 @@ def plot_retention_curve(
     }
 
 
+def accounting_fee_scenarios(
+    test_df: pl.DataFrame,
+    policy_b_mask: np.ndarray,
+    processed_dir: Path,
+    dates: list[str],
+) -> list[dict]:
+    """Net-of-fee Policy A vs B using the accounting library (official and stress maker fees).
+
+    Feature rows do not carry the execution price, so it is joined back from fills_with_markouts
+    on (date_utc, trade_id). Rows that fail to match are reported, not dropped silently.
+    """
+    prices = (
+        load_partitioned_markouts(processed_dir, dates)
+        .select("date_utc", "trade_id", "yes_price_cents")
+        .unique(subset=["date_utc", "trade_id"], keep="first")
+    )
+    df = test_df.with_columns(pl.Series("_policy_b", policy_b_mask)).join(
+        prices, on=["date_utc", "trade_id"], how="left"
+    )
+    n_unmatched = int(df["yes_price_cents"].is_null().sum())
+    df = add_fill_accounting(df, horizons_sec=(30,))
+    out = []
+    for label, fee_col, net_col in (
+        ("official", "maker_fee_cents", "net_rs_30s_cents"),
+        ("stress_all_series_0.0175", "maker_fee_stress_cents", "net_rs_30s_stress_cents"),
+    ):
+        row: dict = {"maker_fee_scenario": label, "fee_schedule_effective": FEE_SCHEDULE_EFFECTIVE, "unmatched_price_rows": n_unmatched}
+        for pol, sub in (("policy_a", df), ("policy_b", df.filter(pl.col("_policy_b")))):
+            sub = sub.filter(pl.col(net_col).is_not_null())
+            w = sub["size_contracts"]
+            row[f"{pol}_n_trades"] = sub.height
+            row[f"{pol}_mean_maker_fee_cw"] = float((sub[fee_col] * w).sum() / w.sum()) if sub.height else float("nan")
+            row[f"{pol}_net_rs_tw"] = float(sub[net_col].mean()) if sub.height else float("nan")
+            row[f"{pol}_net_rs_cw"] = float((sub[net_col] * w).sum() / w.sum()) if sub.height else float("nan")
+            row[f"{pol}_net_total_dollars"] = float((sub[net_col] * w).sum() / 100.0)
+        out.append(row)
+    return out
+
+
 def evaluate_test(
     processed_dir: Path,
     results_dir: Path,
@@ -259,6 +299,8 @@ def evaluate_test(
             }
         )
 
+    accounting_scenarios = accounting_fee_scenarios(test_df, pred_edge >= frozen_thr, processed_dir, test_dates)
+
     report = {
         "schema_version": SCHEMA_VERSION,
         "time_basis": "collector receipt milliseconds",
@@ -273,6 +315,7 @@ def evaluate_test(
         "deciles": deciles,
         "economic_evaluation": econ,
         "fee_scenarios": fee_scenarios,
+        "accounting_fee_scenarios": accounting_scenarios,
     }
     (results_dir / "phase_d_e_test_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
@@ -293,6 +336,11 @@ def main() -> None:
     pb = rep["economic_evaluation"]["policy_b_frozen"]
     print(f"Policy A (all fills): n={pa['n_trades']:,} RS_tw={pa['rs_tw']:+.3f}c Total$={pa['total_rs_contract_cents']/100:.2f}")
     print(f"Policy B (frozen):    n={pb['n_trades']:,} ({pb['retention_trades']*100:.1f}%) RS_tw={pb['rs_tw']:+.3f}c Total$={pb['total_rs_contract_cents']/100:.2f}")
+    for sc in rep["accounting_fee_scenarios"]:
+        print(
+            f"  maker fee {sc['maker_fee_scenario']:26s} A net RS_cw={sc['policy_a_net_rs_cw']:+.3f}c "
+            f"B net RS_cw={sc['policy_b_net_rs_cw']:+.3f}c (unmatched prices: {sc['unmatched_price_rows']})"
+        )
 
 
 if __name__ == "__main__":

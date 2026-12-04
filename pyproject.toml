@@ -10,6 +10,7 @@ dependencies = [
     "polars>=1.10",
     "pyarrow>=18.0",
     "scikit-learn>=1.5",
+    "scipy>=1.13",
 ]
 
 [dependency-groups]
